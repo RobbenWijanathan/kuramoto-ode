@@ -18,14 +18,16 @@
 ]
 
 = Mathematical modelling
-Two electronic timing signals can run at the same rate but start at different points in their cycles. We model how an interaction brings their phases together. A phase $theta_i$ tells us where signal $i$ is in its cycle; an increase of $2 pi$ radians completes one cycle.
+*Step 1: Describe the problem.* Two electronic timing signals can run at the same rate but start at different points in their cycles. Can an interaction bring them into step? A phase $theta_i$ tells us where signal $i$ is in its cycle; an increase of $2 pi$ radians completes one cycle.
 
-Without interaction, $dif theta_i / dif t = omega_i$, where $omega_i$ is the natural angular frequency. We add a correction based on the sine of the phase difference:
+*Step 2: Write the equations.* Without interaction, $(dif theta_i)/(dif t) = omega_i$, where $omega_i$ is the natural angular frequency. Add a correction based on the sine of the phase difference:
 $
   (dif theta_1)/(dif t) = omega_1 + K/2 sin(theta_2 - theta_1), quad
   (dif theta_2)/(dif t) = omega_2 + K/2 sin(theta_1 - theta_2).
 $
 When the second signal is slightly ahead, the correction speeds up the first and slows down the second. The factor $K/2$ is the interaction coefficient used throughout.
+
+*Step 3: Choose one example.* Use the values below in both the hand calculation and Python simulation.
 
 #table(
   columns: (auto, 1fr, auto), inset: 4pt, stroke: 0.3pt,
@@ -45,15 +47,17 @@ The model consists of two first-order ODEs: only first derivatives with respect 
 $ (dif delta)/(dif t) = (omega_2 - omega_1) - K sin(delta). $
 For our equal-frequency example this becomes $delta' = -K sin(delta)$, with $delta(0) = pi/2$.
 
-*Step 2: Separate the variables.* The chosen solution stays between zero and $pi$ at every finite time, so
+*Step 2: Separate and integrate.* The chosen solution stays between zero and $pi$ at every finite time. Put the phase terms on one side and the time terms on the other, then integrate:
 $
   (dif delta)/sin(delta) = -K dif t
   => ln(abs(tan(delta/2))) = -K t + C.
 $
-Since $tan(delta(0)/2) = tan(pi/4) = 1$, we have $C = 0$. Therefore
+At $t = 0$, $delta = pi/2$ and $tan(pi/4) = 1$, so $C = 0$. Taking the exponential and then the inverse tangent gives
 $ delta(t) = 2 arctan(e^(-K t)) = 2 arctan(e^(-t)). $
 
-*Step 3: Recover both phases.* Define their average $m = (theta_1 + theta_2)/2$. Adding the original equations cancels the interaction, giving $m' = 1$. Since $m(0) = pi/4$, we obtain $m(t) = t + pi/4$. Thus the complete solution is
+*Step 3: Find the average phase.* Define $m = (theta_1 + theta_2)/2$. Adding the original equations cancels the interaction, giving $m' = 1$. Since $m(0) = pi/4$, we obtain $m(t) = t + pi/4$.
+
+*Step 4: Recover both clocks.* Use $theta_1 = m - delta/2$ and $theta_2 = m + delta/2$. Substituting the average and difference gives
 $
   theta_1(t) = t + pi/4 - arctan(e^(-t)), quad
   theta_2(t) = t + pi/4 + arctan(e^(-t)).
@@ -64,12 +68,12 @@ Because $e^(-t)$ tends to zero, the phase difference tends to zero while both si
 
 #pagebreak()
 = Numerical solution
-The notebook implements the original two-equation system in Python using NumPy. Write it as $bold(theta)' = F(bold(theta))$. Starting from the initial phases, each method estimates the next phase pair using a small time step $h$.
+The notebook implements the original two-equation system in Python using NumPy. Write it as $bold(theta)' = F(bold(theta))$: $bold(theta)$ is the pair of phases, and $F$ returns their two rates of change. Each method starts with the initial phases and estimates the next pair using a small time step $h$.
 
 *Euler's method* uses the slope at the start of the step:
 $ bold(theta)_(n+1) = bold(theta)_n + h F(bold(theta)_n). $
 
-*Fourth-order Runge-Kutta (RK4)* uses four slopes:
+*Fourth-order Runge-Kutta (RK4)* uses four slopes: one at the start, two at estimated halfway points, and one at an estimated endpoint:
 $
   k_1 &= F(bold(theta)_n), \
   k_2 &= F(bold(theta)_n + h k_1/2), \
@@ -79,9 +83,15 @@ $
 $
 Euler uses one slope calculation per step; RK4 uses four. Both are suitable for this smooth ODE system. Comparing them with the analytical solution lets us check their accuracy directly.
 
-The notebook has four short functions: `kuramoto` evaluates the two derivatives; `euler` and `rk4` apply the formulas above; and `exact_solution` evaluates the analytical answer for equal frequencies. Each numerical method stores the initial phases, advances through equally spaced time points, and returns both phase trajectories. No library ODE solver is used.
+Read the notebook code in this order:
++ `kuramoto` calculates the two derivatives from the model.
++ `euler` stores the initial phases, calculates a slope, and fills the next row. It repeats this until the final time.
++ `rk4` uses the same storage and loop, but combines four slopes for each update.
++ Compare their results with `exact_solution`, which evaluates the formula from Section 2.
 
-For the main simulation, use $h = 0.1$ s from $t = 0$ to $t = 10$ s. Evaluate the exact solution at the same time points. Only NumPy and Matplotlib are needed for the calculations and plots.
+Every result is an array with one row per time point and two columns: column `0` is clock 1, and column `1` is clock 2. The notebook explains the array operations beside the code. No library ODE solver is used.
+
+Use $h = 0.1$ s over 10 seconds: 100 steps and 101 time points, including the start. Calculate all three answers at those same times. Only NumPy and Matplotlib are needed for the calculations and plots.
 
 = Analysis and conclusion
 == What the simulation shows
@@ -90,13 +100,13 @@ For the main simulation, use $h = 0.1$ s from $t = 0$ to $t = 10$ s. Evaluate th
   caption: [Left: both phases computed using RK4. Right: the phase differences from Euler, RK4, and the analytical solution. Overlapping lines show close agreement.],
 )
 
-Initially, signal 2 is ahead by $pi/2$ radians. Interaction reduces this difference: the first signal speeds up while the second slows down. After 10 seconds, the exact difference is
+Read the left plot first: both phases keep increasing while their gap shrinks. Then read the right plot: both numerical phase differences closely follow the exact answer. Initially, signal 2 is ahead by $pi/2$ radians. The first signal speeds up while the second slows down. After 10 seconds, the exact difference is
 $ delta(10) = 2 arctan(e^(-10)) approx 0.0000908 "rad". $
 The signals are almost aligned. Their phases keep increasing, and both angular frequencies approach $1$ rad/s. Synchronization here means aligning their phases, rather than stopping their motion. Equal natural frequencies alone would leave the initial phase difference unchanged without interaction.
 
 #pagebreak()
 == How accurate are the numerical methods?
-At each time point, take the larger absolute phase error of the two signals. The following plots show these errors for $h = 0.1$ s. Their vertical scales differ because RK4's errors are much smaller.
+Subtract each numerical phase from its exact value and take the absolute value. At each time point, keep the larger error of the two signals. The following plots show these errors for $h = 0.1$ s. Read the vertical scales: they differ because RK4's errors are much smaller.
 
 #figure(
   image("../output/figures/errors.svg", width: 100%),

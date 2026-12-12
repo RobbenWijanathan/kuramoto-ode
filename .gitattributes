@@ -1,1 +1,2 @@
 *.pdf binary
+output/figures/*.svg whitespace=-blank-at-eol
