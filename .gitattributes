@@ -1,2 +1,3 @@
 *.pdf binary
-output/figures/*.svg whitespace=-blank-at-eol
+*.gif binary
+assets/*.svg whitespace=-blank-at-eol
