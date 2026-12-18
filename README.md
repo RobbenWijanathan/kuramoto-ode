@@ -9,6 +9,25 @@ The animation shows 12 seconds at normal speed, then resets. Each point is a dru
 - [Main notebook](kuramoto_drummers.ipynb): the complete explanation, implementation, animation, and experiments.
 - [PDF report](docs/report.pdf): a continuous account of the model and findings.
 - [Typst source](docs/report.typ): editable report, with numerical tables read from the notebook's results.
+- [Interactive presentation](presentation/index.html): a full-screen slide story with live drummers, derivations, and audience controls.
+
+## Present
+
+Open `presentation/index.html` in a current Chrome, Edge, Firefox, or Safari browser. It works offline, without installation. Each vertical wheel gesture or touch swipe moves one slide. Trackpad momentum is consumed until the gesture ends, with a short transition lock to prevent rapid skipping. Use the arrow keys, **Page Up / Page Down**, **Space**, or the on-screen arrows; **Home / End** jump to the first / last slide. Click **Fullscreen** or press **F** to present; **Esc** exits. Sliders keep their normal arrow-key controls.
+
+The 29 slides cover intuition, derivations, Euler/RK4, simulations, findings, and the exact unequal-tempo solution. Dense steps have separate slides. The explorer's controls and graph slide share one simulation: BPM, initial phases, coupling strength, group size, and progress carry across navigation. Changing a setting restarts the simulation; Reset keeps your settings and pauses. Only the active simulation advances. Live simulations use RK4 with a 0.02-second step. All examples are simulated.
+
+For a local web preview, run this from the project root, then open [the presentation](http://localhost:8000/presentation/):
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+No JavaScript packages or internet connection are needed. [Commit Mono](https://commitmono.com/) is included locally with its [SIL Open Font License](presentation/fonts/OFL.txt). Mathematical expressions use the browser's built-in MathML support. To check the browser model against the notebook's saved results, use Node.js:
+
+```powershell
+node --test presentation/kuramoto.test.cjs presentation/navigation.test.cjs
+```
 
 ## Run
 
@@ -43,6 +62,7 @@ kuramoto_drummers.ipynb   complete, executed project
 docs/report.typ          report source
 docs/report.pdf          compiled report
 assets/                  five figures, one GIF, and results.json
+presentation/            slide presentation, live model, gesture checks, and font
 requirements.txt         NumPy and Matplotlib
 ```
 
