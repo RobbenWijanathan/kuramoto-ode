@@ -83,7 +83,7 @@
         oscillator.frequency.value = 220 * 2 ** (drummer / 5);
         gain.gain.setValueAtTime(0, time);
         gain.gain.linearRampToValueAtTime(
-          0.15 / Math.sqrt(count),
+          0.2 / Math.sqrt(count),
           time + 0.002,
         );
         gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.04);
