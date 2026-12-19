@@ -2,6 +2,33 @@
   "use strict";
 
   const M = window.Kuramoto;
+  const { beatCrossings, BeatSound } = window.KuramotoSound;
+  const beatSound = new BeatSound();
+  const soundButton = document.getElementById("sound");
+  soundButton.addEventListener("click", async () => {
+    soundButton.disabled = true;
+    try {
+      await beatSound.setEnabled(!beatSound.enabled);
+      soundButton.setAttribute("aria-pressed", String(beatSound.enabled));
+      soundButton.setAttribute(
+        "aria-label",
+        beatSound.enabled ? "Mute beat sounds" : "Enable beat sounds",
+      );
+      soundButton.title = beatSound.enabled
+        ? "Mute beat clicks"
+        : "Enable quiet beat clicks; each drummer has a different pitch";
+      soundButton.querySelector(".sound-state").textContent = beatSound.enabled
+        ? " on"
+        : " off";
+    } catch {
+      notice("Beat sounds are unavailable in this browser.");
+    } finally {
+      soundButton.disabled = false;
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) beatSound.stop();
+  });
   const COLORS = [
     "#111111",
     "#bf2818",
@@ -292,6 +319,7 @@
       }));
       this.findAll("[data-play]").forEach((button) =>
         button.addEventListener("click", () => {
+          beatSound.stop();
           if (this.time >= this.stopAt) this.reset(false);
           this.playing = !this.playing;
           this.updateLabels();
@@ -324,6 +352,7 @@
     }
 
     reset(playing = this.defaultPlaying) {
+      beatSound.stop();
       this.theta = this.config.phases.slice();
       this.time = 0;
       this.accumulator = 0;
@@ -347,9 +376,21 @@
 
     tick(elapsed) {
       this.accumulator += elapsed;
+      const beats = [];
+      let offset = 0;
       let sampled = false;
       while (this.accumulator >= 0.02 && this.time < this.stopAt) {
+        const previous = this.theta;
         this.theta = M.rk4Step(this.theta, this.omega, this.config.K, 0.02);
+        if (beatSound.enabled) {
+          beats.push(
+            ...beatCrossings(previous, this.theta, 0.02).map((beat) => ({
+              drummer: beat.drummer,
+              offset: offset + beat.offset,
+            })),
+          );
+        }
+        offset += 0.02;
         this.time += 0.02;
         this.accumulator -= 0.02;
         if (this.time - this.lastSample >= 0.099) {
@@ -358,6 +399,7 @@
           sampled = true;
         }
       }
+      beatSound.play(beats, this.theta.length);
       if (this.time >= this.stopAt) {
         this.playing = false;
         sampled = true;
@@ -1077,6 +1119,7 @@
     const jump = Math.abs(nextIndex - slideIndex) > 1;
     slideIndex = nextIndex;
     const current = slides[slideIndex];
+    beatSound.stop();
     showNavigation(false);
     track.classList.toggle("no-transition", instant || jump || reducedMotion);
     slides.forEach((slide, i) => {

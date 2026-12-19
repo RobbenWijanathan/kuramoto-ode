@@ -181,6 +181,25 @@ select:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+#sound {
+  font-size: 12px;
+  white-space: nowrap;
+}
+#sound[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  #sound {
+    font-size: 11px;
+  }
+  .sound-state {
+    display: none;
+  }
+  #sound[aria-pressed="false"] {
+    text-decoration: line-through;
+  }
+}
 body[data-contrast="dark"] .masthead {
   color: #fff;
   background: #111;
@@ -1241,10 +1260,11 @@ figcaption span {
   }
   .masthead {
     font-size: 11px;
-    gap: 12px;
+    padding-inline: 12px;
+    gap: 8px;
   }
   .reading-position {
-    gap: 12px;
+    gap: 8px;
   }
   #fullscreen {
     font-size: 11px;

@@ -1,0 +1,120 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { beatCrossings, BeatSound } = require("./sound.js");
+const turn = 2 * Math.PI;
+
+test("a beat fires at a full turn, not when starting on the mark", () => {
+  assert.deepEqual(beatCrossings([0], [0.1], 0.02), []);
+  assert.deepEqual(beatCrossings([turn - 0.1], [turn], 0.02), [
+    { drummer: 0, offset: 0.02 },
+  ]);
+  assert.deepEqual(beatCrossings([turn], [turn + 0.1], 0.02), []);
+});
+
+test("each drummer keeps its own pitch index and crossing time", () => {
+  const beats = beatCrossings(
+    [turn - 1, turn - 3, 0],
+    [turn + 1, turn + 1, 0.1],
+    0.02,
+  );
+  assert.deepEqual(
+    beats.map((beat) => beat.drummer),
+    [0, 1],
+  );
+  assert.ok(Math.abs(beats[0].offset - 0.01) < 1e-12);
+  assert.ok(Math.abs(beats[1].offset - 0.015) < 1e-12);
+});
+
+test("coincident beats retain separate drummer identities", () => {
+  assert.equal(
+    beatCrossings([turn - 1, turn - 1], [turn + 1, turn + 1], 0.02).length,
+    2,
+  );
+});
+
+test("negative phases and backward motion cross the mark correctly", () => {
+  assert.deepEqual(beatCrossings([-0.1], [0.1], 0.02), [
+    { drummer: 0, offset: 0.01 },
+  ]);
+  assert.deepEqual(beatCrossings([0.1], [-0.1], 0.02), [
+    { drummer: 0, offset: 0.01 },
+  ]);
+  assert.deepEqual(beatCrossings([0], [-0.1], 0.02), []);
+  assert.deepEqual(beatCrossings([1], [1], 0.02), []);
+});
+
+test("unwrapped phases retain every full-turn crossing", () => {
+  const beats = beatCrossings([turn / 2], [3 * turn], 1);
+  assert.equal(beats.length, 3);
+  assert.deepEqual(
+    beats.map((beat) => beat.offset),
+    [0.2, 0.6, 1],
+  );
+});
+
+test("muting cancels queued clicks and prevents further sound", async () => {
+  const original = globalThis.AudioContext;
+  const voices = [];
+  globalThis.AudioContext = class {
+    constructor() {
+      this.currentTime = 0;
+      this.state = "suspended";
+    }
+    async resume() {
+      this.state = "running";
+    }
+    async suspend() {
+      this.state = "suspended";
+    }
+    createGain() {
+      return {
+        gain: {
+          setValueAtTime() {},
+          linearRampToValueAtTime() {},
+          exponentialRampToValueAtTime() {},
+        },
+        connect() {},
+        disconnect() {},
+      };
+    }
+    createOscillator() {
+      const voice = {
+        frequency: {},
+        connect() {},
+        disconnect() {},
+        start() {},
+        stop(time) {
+          if (time === undefined) {
+            this.cancelled = true;
+            this.onended();
+          }
+        },
+      };
+      voices.push(voice);
+      return voice;
+    }
+  };
+  try {
+    const sound = new BeatSound();
+    const beats = [
+      { drummer: 0, offset: 0 },
+      { drummer: 1, offset: 0 },
+    ];
+    assert.equal(sound.context, null);
+    sound.play(beats, 2);
+    assert.equal(voices.length, 0);
+    await sound.setEnabled(true);
+    sound.play(beats, 2);
+    assert.equal(voices.length, 2);
+    assert.notEqual(voices[0].frequency.value, voices[1].frequency.value);
+    await sound.setEnabled(false);
+    assert.ok(voices.every((voice) => voice.cancelled));
+    assert.equal(sound.voices.size, 0);
+    assert.equal(sound.context.state, "suspended");
+    sound.play(beats, 2);
+    assert.equal(voices.length, 2);
+  } finally {
+    if (original === undefined) delete globalThis.AudioContext;
+    else globalThis.AudioContext = original;
+  }
+});

@@ -17,10 +17,11 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
     <script defer src="kuramoto.js"></script>
     <script defer src="navigation.js"></script>
-    <script defer src="presentation.js?v=3"></script>
+    <script defer src="sound.js"></script>
+    <script defer src="presentation.js?v=4"></script>
   </head>
   <body>
     <div class="navigation-reveal">
@@ -44,6 +45,13 @@
           ><nav class="slide-controls" aria-label="Slide navigation"
             ><button id="previous" aria-label="Previous slide">↑</button
             ><button id="next" aria-label="Next slide">↓</button></nav
+          ><button
+            id="sound"
+            type="button"
+            aria-label="Enable beat sounds"
+            aria-pressed="false"
+            title="Enable quiet beat clicks; each drummer has a different pitch"
+            >Sound<span class="sound-state"> off</span></button
           ><button
             id="fullscreen"
             type="button"
