@@ -29,6 +29,7 @@
     constructor() {
       this.context = null;
       this.output = null;
+      this.limiter = null;
       this.volume = 0.35;
       this.enabled = false;
       this.voices = new Set();
@@ -41,8 +42,16 @@
         if (!this.context) {
           this.context = new AudioContext({ latencyHint: "interactive" });
           this.output = this.context.createGain();
-          this.output.gain.value = this.volume;
-          this.output.connect(this.context.destination);
+          this.output.gain.value = this.volume ** 2.5;
+          // Keep simultaneous metronome clicks below full scale.
+          this.limiter = this.context.createWaveShaper();
+          this.limiter.curve = Float32Array.from(
+            { length: 2049 },
+            (_, i) => 0.95 * Math.tanh(1.5 * (i / 1024 - 1)),
+          );
+          this.limiter.oversample = "2x";
+          this.output.connect(this.limiter);
+          this.limiter.connect(this.context.destination);
         }
         await this.context.resume();
         this.enabled = true;
@@ -61,7 +70,7 @@
         this.output.gain.setValueAtTime(0, this.context.currentTime);
       else
         this.output.gain.setTargetAtTime(
-          this.volume,
+          this.volume ** 2.5,
           this.context.currentTime,
           0.01,
         );
@@ -79,14 +88,13 @@
         const oscillator = this.context.createOscillator();
         const gain = this.context.createGain();
         const time = start + offset;
-        oscillator.type = "sine";
-        oscillator.frequency.value = 220 * 2 ** (drummer / 5);
+        const pitch = 700 * 2 ** (drummer / 8);
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(pitch * 1.6, time);
+        oscillator.frequency.exponentialRampToValueAtTime(pitch, time + 0.006);
         gain.gain.setValueAtTime(0, time);
-        gain.gain.linearRampToValueAtTime(
-          0.2 / Math.sqrt(count),
-          time + 0.002,
-        );
-        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.04);
+        gain.gain.linearRampToValueAtTime(0.9 / Math.sqrt(count), time + 0.001);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.03);
         oscillator.connect(gain);
         gain.connect(this.output);
         this.voices.add(oscillator);
@@ -96,7 +104,7 @@
           this.voices.delete(oscillator);
         };
         oscillator.start(time);
-        oscillator.stop(time + 0.045);
+        oscillator.stop(time + 0.035);
       }
     }
 

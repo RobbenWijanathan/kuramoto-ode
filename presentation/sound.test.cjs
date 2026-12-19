@@ -82,13 +82,26 @@ test("volume changes apply to every drummer, and zero or mute stops sound", asyn
         disconnect() {},
       };
     }
+    createWaveShaper() {
+      return { connect() {} };
+    }
     createOscillator() {
       const voice = {
-        frequency: {},
+        frequency: {
+          setValueAtTime(value) {
+            this.value = value;
+          },
+          exponentialRampToValueAtTime(value) {
+            this.value = value;
+          },
+        },
         connect() {},
         disconnect() {},
-        start() {},
+        start(time) {
+          this.startTime = time;
+        },
         stop(time) {
+          if (time !== undefined) this.endTime = time;
           if (time === undefined) {
             this.cancelled = true;
             this.onended();
@@ -115,12 +128,20 @@ test("volume changes apply to every drummer, and zero or mute stops sound", asyn
     sound.play(beats, 2);
     assert.equal(voices.length, 0);
     await sound.setEnabled(true);
-    assert.equal(sound.output.gain.value, 0.6);
+    assert.equal(sound.output.gain.value, 0.6 ** 2.5);
+    assert.ok(
+      [...sound.limiter.curve].every((value) => Math.abs(value) < 0.95),
+    );
     sound.play(beats, 2);
     assert.equal(voices.length, 2);
     assert.notEqual(voices[0].frequency.value, voices[1].frequency.value);
+    assert.equal(voices[0].type, "triangle");
+    assert.equal(voices[0].frequency.value, 700);
+    assert.equal(voices[0].endTime - voices[0].startTime, 0.035);
+    sound.setVolume(1);
+    assert.equal(sound.output.gain.value, 1);
     sound.setVolume(0.2);
-    assert.equal(sound.output.gain.value, 0.2);
+    assert.equal(sound.output.gain.value, 0.2 ** 2.5);
     sound.setVolume(0);
     assert.equal(sound.output.gain.value, 0);
     assert.ok(voices.every((voice) => voice.cancelled));

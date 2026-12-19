@@ -22,7 +22,7 @@
       );
       soundButton.title = beatSound.enabled
         ? "Mute beat clicks"
-        : "Enable quiet beat clicks; each drummer has a different pitch";
+        : "Enable metronome clicks; each drummer has a different pitch";
       soundButton.querySelector(".sound-state").textContent = beatSound.enabled
         ? " on"
         : " off";
@@ -1102,6 +1102,50 @@
   });
   const wheelGesture = new window.SlideNavigation.WheelGesture();
   const keys = slides.map((slide) => slide.id.replace("slide-", ""));
+  const picker = document.querySelector(".slide-picker");
+  const pickerPanel = picker.querySelector(".picker-panel");
+  const pickerToggle = picker.querySelector(".picker-toggle");
+  const pickerButtons = slides.map((slide, index) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const number = document.createElement("span");
+    number.textContent = String(index + 1).padStart(2, "0");
+    const title = document.createElement("span");
+    title.textContent = slide.dataset.title;
+    button.append(number, title);
+    button.addEventListener("click", () => goToSection(index, { force: true }));
+    item.append(button);
+    document.getElementById("slide-list").append(item);
+    return button;
+  });
+  function showPicker(open) {
+    picker.classList.toggle("is-open", open);
+    pickerPanel.inert = !open;
+    pickerPanel.setAttribute("aria-hidden", String(!open));
+    pickerToggle.setAttribute("aria-expanded", String(open));
+    pickerToggle.setAttribute(
+      "aria-label",
+      open ? "Hide slide picker" : "Show slide picker",
+    );
+  }
+  picker.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") showPicker(true);
+  });
+  picker.addEventListener("pointerleave", () => {
+    if (!picker.contains(document.activeElement)) showPicker(false);
+  });
+  picker.addEventListener("focusin", () => showPicker(true));
+  picker.addEventListener("focusout", (event) => {
+    if (!picker.contains(event.relatedTarget)) showPicker(false);
+  });
+  pickerToggle.addEventListener("click", () => showPicker(true));
+  picker.querySelector(".picker-close").addEventListener("click", () => {
+    slides[slideIndex].querySelector("h1,h2").focus({ preventScroll: true });
+    showPicker(false);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!picker.contains(event.target)) showPicker(false);
+  });
   let busyUntil = 0;
   let initialized = false;
 
@@ -1127,6 +1171,11 @@
     const current = slides[slideIndex];
     beatSound.stop();
     showNavigation(false);
+    showPicker(false);
+    pickerButtons.forEach((button, i) => {
+      if (i === slideIndex) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
     track.classList.toggle("no-transition", instant || jump || reducedMotion);
     slides.forEach((slide, i) => {
       const selected = i === slideIndex;
@@ -1188,12 +1237,20 @@
   window.addEventListener(
     "wheel",
     (event) => {
-      if (
-        event.ctrlKey ||
-        event.metaKey ||
-        event.target.closest("input,select,textarea")
-      )
+      if (event.ctrlKey || event.metaKey) return;
+      if (event.target.closest(".slide-picker")) {
+        event.preventDefault();
+        const unit =
+          event.deltaMode === 1
+            ? 16
+            : event.deltaMode === 2
+              ? pickerPanel.clientHeight
+              : 1;
+        pickerPanel.scrollTop += event.deltaY * unit;
+        wheelGesture.block(performance.now());
         return;
+      }
+      if (event.target.closest("input,select,textarea")) return;
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
       event.preventDefault();
       const unit =
@@ -1281,6 +1338,15 @@
     button.querySelector("span").textContent = on ? "Exit" : "Fullscreen";
   });
   document.addEventListener("keydown", (event) => {
+    if (event.target.closest(".slide-picker")) {
+      if (event.key === "Escape") {
+        slides[slideIndex]
+          .querySelector("h1,h2")
+          .focus({ preventScroll: true });
+        showPicker(false);
+      }
+      return;
+    }
     if (
       event.ctrlKey ||
       event.metaKey ||

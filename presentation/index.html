@@ -17,11 +17,11 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <script defer src="kuramoto.js"></script>
     <script defer src="navigation.js"></script>
-    <script defer src="sound.js?v=3"></script>
-    <script defer src="presentation.js?v=5"></script>
+    <script defer src="sound.js?v=4"></script>
+    <script defer src="presentation.js?v=6"></script>
   </head>
   <body>
     <div class="navigation-reveal">
@@ -51,7 +51,7 @@
               type="button"
               aria-label="Enable beat sounds"
               aria-pressed="false"
-              title="Enable quiet beat clicks; each drummer has a different pitch"
+              title="Enable metronome clicks; each drummer has a different pitch"
               >Sound<span class="sound-state"> off</span></button
             ><label class="volume-control"
               ><span>Volume</span
@@ -78,6 +78,28 @@
       </header>
     </div>
 
+    <aside class="slide-picker">
+      <button
+        class="picker-toggle"
+        type="button"
+        aria-label="Show slide picker"
+        aria-controls="slide-picker-panel"
+        aria-expanded="false"
+      ></button>
+      <nav
+        class="picker-panel"
+        id="slide-picker-panel"
+        aria-label="Choose a slide"
+        aria-hidden="true"
+        inert
+      >
+        <div class="picker-heading"
+          ><span>Slides</span
+          ><button class="picker-close" type="button">Close</button></div
+        >
+        <ol id="slide-list"></ol>
+      </nav>
+    </aside>
     <main id="deck" aria-label="Kuramoto presentation">
       <div class="slide-track">
         <section

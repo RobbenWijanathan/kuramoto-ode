@@ -257,6 +257,95 @@ body[data-contrast="signal"] .wordmark span {
   color: #fff;
 }
 
+.slide-picker {
+  position: fixed;
+  inset: var(--header) auto 0 0;
+  width: 20px;
+  z-index: 30;
+}
+.picker-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(360px, calc(100vw - 28px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  color: #111;
+  border-right: 1px solid #b8b8b8;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+.slide-picker.is-open .picker-panel {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.picker-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #fff;
+  border-bottom: 1px solid #b8b8b8;
+  font-size: 12px;
+}
+.picker-close {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#slide-list {
+  list-style: none;
+  padding: 10px 0 24px;
+  margin: 0;
+}
+#slide-list button {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 18px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#slide-list button[aria-current] {
+  background: #111;
+  color: #fff;
+}
+#slide-list button:focus-visible {
+  outline-offset: -4px;
+}
+.picker-toggle {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 24px);
+  width: 20px;
+  height: 48px;
+  opacity: 0;
+}
+.picker-toggle:focus-visible {
+  opacity: 1;
+}
+@media (hover: none), (max-width: 600px) {
+  .picker-toggle {
+    opacity: 1;
+  }
+  .picker-toggle::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    height: 20px;
+    border-left: 2px solid #888;
+  }
+}
+
 #deck {
   position: fixed;
   inset: 0;
@@ -2080,6 +2169,9 @@ figcaption span {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .picker-panel {
+    transition: none;
+  }
   .navigation-reveal .masthead {
     transition: none;
   }
@@ -2093,6 +2185,9 @@ figcaption span {
   }
 }
 @media print {
+  .slide-picker {
+    display: none;
+  }
   html,
   body {
     overflow: visible;
