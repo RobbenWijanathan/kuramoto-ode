@@ -28,6 +28,8 @@
   class BeatSound {
     constructor() {
       this.context = null;
+      this.output = null;
+      this.volume = 0.35;
       this.enabled = false;
       this.voices = new Set();
     }
@@ -36,7 +38,12 @@
       if (enabled) {
         const AudioContext = root.AudioContext || root.webkitAudioContext;
         if (!AudioContext) throw new Error("Audio is unavailable");
-        this.context ||= new AudioContext({ latencyHint: "interactive" });
+        if (!this.context) {
+          this.context = new AudioContext({ latencyHint: "interactive" });
+          this.output = this.context.createGain();
+          this.output.gain.value = this.volume;
+          this.output.connect(this.context.destination);
+        }
         await this.context.resume();
         this.enabled = true;
       } else {
@@ -46,8 +53,27 @@
       }
     }
 
+    setVolume(volume) {
+      this.volume = Math.max(0, Math.min(1, volume));
+      if (this.volume === 0) this.stop();
+      if (!this.output) return;
+      if (this.volume === 0)
+        this.output.gain.setValueAtTime(0, this.context.currentTime);
+      else
+        this.output.gain.setTargetAtTime(
+          this.volume,
+          this.context.currentTime,
+          0.01,
+        );
+    }
+
     play(beats, count) {
-      if (!this.enabled || this.context.state !== "running") return;
+      if (
+        !this.enabled ||
+        this.volume === 0 ||
+        this.context.state !== "running"
+      )
+        return;
       const start = this.context.currentTime + 0.01;
       for (const { drummer, offset } of beats) {
         const oscillator = this.context.createOscillator();
@@ -57,12 +83,12 @@
         oscillator.frequency.value = 220 * 2 ** (drummer / 5);
         gain.gain.setValueAtTime(0, time);
         gain.gain.linearRampToValueAtTime(
-          0.05 / Math.sqrt(count),
+          0.15 / Math.sqrt(count),
           time + 0.002,
         );
         gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.04);
         oscillator.connect(gain);
-        gain.connect(this.context.destination);
+        gain.connect(this.output);
         this.voices.add(oscillator);
         oscillator.onended = () => {
           oscillator.disconnect();

@@ -93,17 +93,20 @@ select:focus-visible {
   position: absolute;
   transform: translateY(-100%);
   opacity: 0;
+  pointer-events: none;
   transition:
     transform 180ms ease,
     opacity 180ms ease;
 }
 .navigation-reveal:has(:focus-visible) .masthead,
 .navigation-reveal.is-open .masthead {
+  pointer-events: auto;
   transform: translateY(0);
   opacity: 1;
 }
 @media (hover: hover) {
   .navigation-reveal:hover .masthead {
+    pointer-events: auto;
     transform: translateY(0);
     opacity: 1;
   }
@@ -189,7 +192,40 @@ select:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.sound-controls,
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.volume-control {
+  font-size: 11px;
+}
+.volume-control input[type="range"] {
+  width: 80px;
+  min-width: 0;
+  margin: 0;
+  accent-color: currentColor;
+}
+.volume-control output {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 600px) {
+  .volume-control {
+    position: absolute;
+    right: 12px;
+    top: 100%;
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #b8b8b8;
+  }
+  body[data-contrast="dark"] .volume-control {
+    background: #111;
+  }
+  body[data-contrast="signal"] .volume-control {
+    background: #bf2818;
+  }
   #sound {
     font-size: 11px;
   }

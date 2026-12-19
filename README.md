@@ -27,7 +27,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - Use arrow keys, Page Up / Page Down, Space, or the on-screen arrows. Home / End jump to the first / last slide.
 - Click Fullscreen or press F to present; Esc exits. Sliders retain their normal arrow-key controls.
 - The explorer and its graph slide share the same simulation. Changing a setting restarts it; Reset keeps the settings and pauses. Only the active simulation advances.
-- Hover near the top to reveal navigation, or tap the top handle on a small screen. Enable **Sound** for quiet beat clicks; use it again to mute. Each drummer has a fixed pitch, while click timing follows its actual tempo. Sound starts off and plays only for the active running simulation.
+- Hover near the top to reveal navigation, or tap the top handle on a small screen. Enable **Sound** for beat clicks; use it again to mute. The volume slider starts at 35% and can be adjusted from 0% to 100%. Each drummer has a fixed pitch, while click timing follows its actual tempo. Sound starts off and plays only for the active running simulation.
 
 Live coupled simulations use RK4 with a 0.02-second step. Preferred BPM stays fixed; the plotted actual BPM changes through interaction. The bundled [Commit Mono font license](presentation/fonts/OFL.txt) and [photograph credits](presentation/images/CREDITS.md) accompany the presentation.
 

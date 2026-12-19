@@ -17,11 +17,11 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
     <script defer src="kuramoto.js"></script>
     <script defer src="navigation.js"></script>
-    <script defer src="sound.js"></script>
-    <script defer src="presentation.js?v=4"></script>
+    <script defer src="sound.js?v=2"></script>
+    <script defer src="presentation.js?v=5"></script>
   </head>
   <body>
     <div class="navigation-reveal">
@@ -45,13 +45,28 @@
           ><nav class="slide-controls" aria-label="Slide navigation"
             ><button id="previous" aria-label="Previous slide">↑</button
             ><button id="next" aria-label="Next slide">↓</button></nav
-          ><button
-            id="sound"
-            type="button"
-            aria-label="Enable beat sounds"
-            aria-pressed="false"
-            title="Enable quiet beat clicks; each drummer has a different pitch"
-            >Sound<span class="sound-state"> off</span></button
+          ><div class="sound-controls"
+            ><button
+              id="sound"
+              type="button"
+              aria-label="Enable beat sounds"
+              aria-pressed="false"
+              title="Enable quiet beat clicks; each drummer has a different pitch"
+              >Sound<span class="sound-state"> off</span></button
+            ><label class="volume-control"
+              ><span>Volume</span
+              ><input
+                id="beat-volume"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="35"
+                aria-label="Beat volume"
+              /><output id="beat-volume-value" for="beat-volume"
+                >35%</output
+              ></label
+            ></div
           ><button
             id="fullscreen"
             type="button"

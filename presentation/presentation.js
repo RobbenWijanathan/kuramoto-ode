@@ -5,6 +5,12 @@
   const { beatCrossings, BeatSound } = window.KuramotoSound;
   const beatSound = new BeatSound();
   const soundButton = document.getElementById("sound");
+  const volumeSlider = document.getElementById("beat-volume");
+  volumeSlider.addEventListener("input", () => {
+    beatSound.setVolume(Number(volumeSlider.value) / 100);
+    document.getElementById("beat-volume-value").textContent =
+      `${volumeSlider.value}%`;
+  });
   soundButton.addEventListener("click", async () => {
     soundButton.disabled = true;
     try {

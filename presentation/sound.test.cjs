@@ -52,7 +52,7 @@ test("unwrapped phases retain every full-turn crossing", () => {
   );
 });
 
-test("muting cancels queued clicks and prevents further sound", async () => {
+test("volume changes apply to every drummer, and zero or mute stops sound", async () => {
   const original = globalThis.AudioContext;
   const voices = [];
   globalThis.AudioContext = class {
@@ -69,7 +69,12 @@ test("muting cancels queued clicks and prevents further sound", async () => {
     createGain() {
       return {
         gain: {
-          setValueAtTime() {},
+          setValueAtTime(value) {
+            this.value = value;
+          },
+          setTargetAtTime(value) {
+            this.value = value;
+          },
           linearRampToValueAtTime() {},
           exponentialRampToValueAtTime() {},
         },
@@ -101,18 +106,35 @@ test("muting cancels queued clicks and prevents further sound", async () => {
       { drummer: 1, offset: 0 },
     ];
     assert.equal(sound.context, null);
+    assert.equal(sound.volume, 0.35);
+    sound.setVolume(2);
+    assert.equal(sound.volume, 1);
+    sound.setVolume(-1);
+    assert.equal(sound.volume, 0);
+    sound.setVolume(0.6);
     sound.play(beats, 2);
     assert.equal(voices.length, 0);
     await sound.setEnabled(true);
+    assert.equal(sound.output.gain.value, 0.6);
     sound.play(beats, 2);
     assert.equal(voices.length, 2);
     assert.notEqual(voices[0].frequency.value, voices[1].frequency.value);
+    sound.setVolume(0.2);
+    assert.equal(sound.output.gain.value, 0.2);
+    sound.setVolume(0);
+    assert.equal(sound.output.gain.value, 0);
+    assert.ok(voices.every((voice) => voice.cancelled));
+    sound.play(beats, 2);
+    assert.equal(voices.length, 2);
+    sound.setVolume(0.7);
+    sound.play(beats, 2);
+    assert.equal(voices.length, 4);
     await sound.setEnabled(false);
     assert.ok(voices.every((voice) => voice.cancelled));
     assert.equal(sound.voices.size, 0);
     assert.equal(sound.context.state, "suspended");
     sound.play(beats, 2);
-    assert.equal(voices.length, 2);
+    assert.equal(voices.length, 4);
   } finally {
     if (original === undefined) delete globalThis.AudioContext;
     else globalThis.AudioContext = original;
