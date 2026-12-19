@@ -10,18 +10,14 @@ Each point represents a drummer: its angle is phase and its speed is tempo. The 
 
 - [Notebook](kuramoto_drummers.ipynb): the executed mathematical analysis, numerical methods, plots, and experiments.
 - [Report](docs/report.pdf) and [Typst source](docs/report.typ): the model, results, and limitations.
-- [Interactive presentation](presentation/index.html): 30 slides with live simulations and audience controls.
+- [Interactive presentation](https://kuramoto-ode-presentation.vercel.app/): 30 slides with live simulations and audience controls.
 - [Learning guide](docs/presentation-guide.typ): a beginner-friendly explanation of the whole project, including why the equations work, worked examples, checks for understanding, and a map to every slide. Compile it locally to read the PDF.
 
 The main finding: **equal tempo does not require identical beat times**. With strong coupling, the 60/66 BPM pair reaches 63 BPM with a fixed phase gap of about 31.6 degrees. A large phase-alignment value in one frame does not establish lasting synchronization.
 
 ## Present
 
-Open `presentation/index.html` in a browser with MathML support. Everything works offline; no JavaScript packages are needed. To serve it locally instead, run this from the project root and open [localhost:8000/presentation/](http://localhost:8000/presentation/):
-
-```powershell
-python -m http.server 8000 --bind 127.0.0.1
-```
+Open the [live presentation](https://kuramoto-ode-presentation.vercel.app/) in a browser with MathML support. No installation is needed. For offline use, open `presentation/index.html` from the repository.
 
 - Scroll or swipe vertically to move one slide. Trackpad momentum is filtered to prevent skipping.
 - Hover near the left edge for a numbered slide picker, then choose any slide directly. On touch screens, tap the left-edge handle. The picker scrolls independently of the presentation.
