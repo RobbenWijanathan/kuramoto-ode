@@ -1036,6 +1036,22 @@
   // The track moves by one viewport. Simulation state stays with each demo.
   const track = document.querySelector(".slide-track");
   const deck = document.getElementById("deck");
+  const navigation = document.querySelector(".navigation-reveal");
+  const navigationToggle = navigation.querySelector(".navigation-toggle");
+  function showNavigation(open) {
+    navigation.classList.toggle("is-open", open);
+    navigationToggle.setAttribute("aria-expanded", String(open));
+    navigationToggle.setAttribute(
+      "aria-label",
+      open ? "Hide navigation" : "Show navigation",
+    );
+  }
+  navigationToggle.addEventListener("click", () => {
+    showNavigation(!navigation.classList.contains("is-open"));
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!navigation.contains(event.target)) showNavigation(false);
+  });
   const wheelGesture = new window.SlideNavigation.WheelGesture();
   const keys = slides.map((slide) => slide.id.replace("slide-", ""));
   let busyUntil = 0;
@@ -1061,6 +1077,7 @@
     const jump = Math.abs(nextIndex - slideIndex) > 1;
     slideIndex = nextIndex;
     const current = slides[slideIndex];
+    showNavigation(false);
     track.classList.toggle("no-transition", instant || jump || reducedMotion);
     slides.forEach((slide, i) => {
       const selected = i === slideIndex;
@@ -1079,7 +1096,6 @@
       `${String(slideIndex + 1).padStart(2, "0")} / ${slides.length}`;
     document.getElementById("previous").disabled = slideIndex === 0;
     document.getElementById("next").disabled = slideIndex === slides.length - 1;
-    document.title = `${current.dataset.title} — Kuramoto`;
     history.replaceState(null, "", `#${keys[slideIndex]}`);
     document.getElementById("announcement").textContent =
       `${slideIndex + 1} of ${slides.length}. ${current.dataset.title}`;

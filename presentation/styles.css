@@ -83,6 +83,51 @@ select:focus-visible {
   color: white;
 }
 
+.navigation-reveal {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 20px;
+  z-index: 20;
+}
+.navigation-reveal .masthead {
+  position: absolute;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+.navigation-reveal:has(:focus-visible) .masthead,
+.navigation-reveal.is-open .masthead {
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (hover: hover) {
+  .navigation-reveal:hover .masthead {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.navigation-toggle {
+  display: none;
+}
+@media (hover: none), (max-width: 600px) {
+  .navigation-toggle {
+    display: block;
+    position: absolute;
+    left: calc(50% - 24px);
+    width: 48px;
+    height: 20px;
+  }
+  .navigation-toggle::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 14px;
+    width: 20px;
+    border-top: 2px solid #888;
+  }
+}
 .masthead {
   height: var(--header);
   position: fixed;
@@ -1979,6 +2024,9 @@ figcaption span {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .navigation-reveal .masthead {
+    transition: none;
+  }
   .slide-track {
     transition: none;
   }

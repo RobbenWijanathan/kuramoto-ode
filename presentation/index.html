@@ -8,7 +8,8 @@
       name="description"
       content="An interactive presentation about how coupled rhythms synchronize."
     />
-    <title>Kuramoto — coupled rhythms</title>
+    <title>The Kuramoto ODE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link
       rel="preload"
       href="fonts/CommitMono-Regular.woff2"
@@ -16,32 +17,43 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
     <script defer src="kuramoto.js"></script>
     <script defer src="navigation.js"></script>
-    <script defer src="presentation.js?v=2"></script>
+    <script defer src="presentation.js?v=3"></script>
   </head>
   <body>
-    <header class="masthead">
-      <a class="wordmark" href="#1">Kuramoto<span> / coupled rhythms</span></a>
-      <nav class="section-links" aria-label="Jump to a section"
-        ><a href="#5">Model</a><a href="#14">Simulations</a
-        ><a href="#18">Explore</a></nav
-      >
-      <div class="reading-position"
-        ><span id="slide-count">01 / 30</span
-        ><nav class="slide-controls" aria-label="Slide navigation"
-          ><button id="previous" aria-label="Previous slide">↑</button
-          ><button id="next" aria-label="Next slide">↓</button></nav
-        ><button
-          id="fullscreen"
-          type="button"
-          aria-label="Enter fullscreen"
-          aria-pressed="false"
-          ><span>Fullscreen</span></button
-        ></div
-      >
-    </header>
+    <div class="navigation-reveal">
+      <button
+        class="navigation-toggle"
+        type="button"
+        aria-label="Show navigation"
+        aria-controls="presentation-navigation"
+        aria-expanded="false"
+      ></button>
+      <header class="masthead" id="presentation-navigation">
+        <a class="wordmark" href="#1"
+          >Kuramoto<span> / coupled rhythms</span></a
+        >
+        <nav class="section-links" aria-label="Jump to a section"
+          ><a href="#5">Model</a><a href="#14">Simulations</a
+          ><a href="#18">Explore</a></nav
+        >
+        <div class="reading-position"
+          ><span id="slide-count">01 / 30</span
+          ><nav class="slide-controls" aria-label="Slide navigation"
+            ><button id="previous" aria-label="Previous slide">↑</button
+            ><button id="next" aria-label="Next slide">↓</button></nav
+          ><button
+            id="fullscreen"
+            type="button"
+            aria-label="Enter fullscreen"
+            aria-pressed="false"
+            ><span>Fullscreen</span></button
+          ></div
+        >
+      </header>
+    </div>
 
     <main id="deck" aria-label="Kuramoto presentation">
       <div class="slide-track">
