@@ -28,7 +28,8 @@ test("separate gestures work in both directions after the quiet interval", () =>
 test("a second burst during the transition is consumed, including its tail", () => {
   const gesture = new WheelGesture();
   assert.equal(gesture.feed(90, 0), 1);
-  for (const time of [350, 500, 700, 850]) assert.equal(gesture.feed(90, time), 0);
+  for (const time of [350, 500, 700, 850])
+    assert.equal(gesture.feed(90, time), 0);
   assert.equal(gesture.feed(90, 1200), 1);
 });
 

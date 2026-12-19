@@ -3,10 +3,15 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const M = require("./kuramoto.js");
-const reference = JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/results.json"), "utf8"));
+const reference = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "../assets/results.json"), "utf8"),
+);
 
 const close = (actual, expected, tolerance = 1e-9) => {
-  assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} differs from ${expected}`);
+  assert.ok(
+    Math.abs(actual - expected) <= tolerance,
+    `${actual} differs from ${expected}`,
+  );
 };
 
 function run(bpm, initial, coupling, duration = 60, h = 0.02) {
@@ -54,7 +59,8 @@ test("three pair scenarios reproduce the notebook", () => {
 test("locked pair has a nonzero gap and equal actual BPM", () => {
   const result = run([60, 66], [0, 1.8], 1.2);
   close(result.theta[1] - result.theta[0], reference.locked_gap_rad, 1e-8);
-  for (const bpm of M.toBpm(M.rates(result.theta, M.toOmega([60, 66]), 1.2))) close(bpm, 63, 1e-8);
+  for (const bpm of M.toBpm(M.rates(result.theta, M.toOmega([60, 66]), 1.2)))
+    close(bpm, 63, 1e-8);
   close(M.alignment(result.theta).r, reference.locked_r, 1e-9);
 });
 
@@ -76,13 +82,17 @@ test("pair condition handles positive, negative, equal, and critical tempos", ()
 test("exact unequal-pair formula satisfies the ODE and initial phases", () => {
   const omega = M.toOmega([60, 66]);
   const initial = [0, 1.8];
-  M.exactPair(0, omega, 1.2, initial).forEach((value, i) => close(value, initial[i]));
+  M.exactPair(0, omega, 1.2, initial).forEach((value, i) =>
+    close(value, initial[i]),
+  );
   for (const time of [0.2, 1, 4, 12]) {
     const h = 1e-5;
     const before = M.exactPair(time - h, omega, 1.2, initial);
     const after = M.exactPair(time + h, omega, 1.2, initial);
     const speed = M.rates(M.exactPair(time, omega, 1.2, initial), omega, 1.2);
-    speed.forEach((value, i) => close((after[i] - before[i]) / (2*h), value, 2e-8));
+    speed.forEach((value, i) =>
+      close((after[i] - before[i]) / (2 * h), value, 2e-8),
+    );
   }
   assert.throws(() => M.exactPair(1, omega, 0.3, initial), RangeError);
 });
@@ -98,7 +108,11 @@ test("Euler and RK4 errors reproduce the verified analytical benchmark", () => {
   const rows = reference.step_sizes.map(M.benchmark);
   rows.forEach((row, i) => {
     close(row.eulerError, reference.euler_errors[i], 1e-10);
-    close(row.rk4Error, reference.rk4_errors[i], Math.max(1e-12, reference.rk4_errors[i]*0.001));
+    close(
+      row.rk4Error,
+      reference.rk4_errors[i],
+      Math.max(1e-12, reference.rk4_errors[i] * 0.001),
+    );
   });
   assert.ok(rows[2].eulerError / rows[3].eulerError > 1.9);
   assert.ok(rows[2].rk4Error / rows[3].rk4Error > 14);
@@ -106,7 +120,7 @@ test("Euler and RK4 errors reproduce the verified analytical benchmark", () => {
 
 test("eight-drummer simulation reproduces the verified group", () => {
   const bpm = [54, 57, 60, 62, 64, 66, 69, 72];
-  const phases = bpm.map((_, i) => M.TAU * i / bpm.length);
+  const phases = bpm.map((_, i) => (M.TAU * i) / bpm.length);
   const result = run(bpm, phases, 2);
   close(result.lateR, reference.group[2].late_r, 1e-8);
   assert.ok(result.maxGap < 1e-8);
@@ -115,7 +129,9 @@ test("eight-drummer simulation reproduces the verified group", () => {
 test("duplicating tempo-phase pairs preserves the normalized motion", () => {
   for (let copies = 1; copies <= 4; copies *= 2) {
     const bpm = Array.from({ length: copies }, () => [54, 60, 66, 72]).flat();
-    const phases = Array.from({ length: copies }, () => [0, 0.8, 2.8, 4.5]).flat();
+    const phases = Array.from({ length: copies }, () => [
+      0, 0.8, 2.8, 4.5,
+    ]).flat();
     const result = run(bpm, phases, 2);
     close(result.lateR, reference.counts[Math.log2(copies)][1], 1e-8);
   }

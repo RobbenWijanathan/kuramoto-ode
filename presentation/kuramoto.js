@@ -3,16 +3,17 @@
   "use strict";
 
   const TAU = 2 * Math.PI;
-  const toOmega = bpm => bpm.map(value => TAU * value / 60);
-  const toBpm = speed => speed.map(value => 60 * value / TAU);
-  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
-  const wrap = angle => Math.atan2(Math.sin(angle), Math.cos(angle));
+  const toOmega = (bpm) => bpm.map((value) => (TAU * value) / 60);
+  const toBpm = (speed) => speed.map((value) => (60 * value) / TAU);
+  const mean = (values) =>
+    values.reduce((sum, value) => sum + value, 0) / values.length;
+  const wrap = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
 
   function rates(theta, omega, coupling) {
     return theta.map((phase, i) => {
       let correction = 0;
       for (const other of theta) correction += Math.sin(other - phase);
-      return omega[i] + coupling * correction / theta.length;
+      return omega[i] + (coupling * correction) / theta.length;
     });
   }
 
@@ -23,10 +24,24 @@
 
   function rk4Step(theta, omega, coupling, h) {
     const k1 = rates(theta, omega, coupling);
-    const k2 = rates(theta.map((phase, i) => phase + h * k1[i] / 2), omega, coupling);
-    const k3 = rates(theta.map((phase, i) => phase + h * k2[i] / 2), omega, coupling);
-    const k4 = rates(theta.map((phase, i) => phase + h * k3[i]), omega, coupling);
-    return theta.map((phase, i) => phase + h * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]) / 6);
+    const k2 = rates(
+      theta.map((phase, i) => phase + (h * k1[i]) / 2),
+      omega,
+      coupling,
+    );
+    const k3 = rates(
+      theta.map((phase, i) => phase + (h * k2[i]) / 2),
+      omega,
+      coupling,
+    );
+    const k4 = rates(
+      theta.map((phase, i) => phase + h * k3[i]),
+      omega,
+      coupling,
+    );
+    return theta.map(
+      (phase, i) => phase + (h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])) / 6,
+    );
   }
 
   function alignment(theta) {
@@ -44,12 +59,22 @@
       return { regime: "neutral", critical, commonBpm, lag: null };
     }
     if (Math.abs(coupling - critical) < 1e-10) {
-      return { regime: "boundary", critical, commonBpm, lag: Math.sign(delta) * Math.PI / 2 };
+      return {
+        regime: "boundary",
+        critical,
+        commonBpm,
+        lag: (Math.sign(delta) * Math.PI) / 2,
+      };
     }
     if (coupling < critical) {
       return { regime: "drifting", critical, commonBpm, lag: null };
     }
-    return { regime: "locked", critical, commonBpm, lag: Math.asin(delta / coupling) };
+    return {
+      regime: "locked",
+      critical,
+      commonBpm,
+      lag: Math.asin(delta / coupling),
+    };
   }
 
   function exactEqualGap(time, coupling, initialGap) {
@@ -59,14 +84,23 @@
   function exactPair(time, omega, coupling, initial) {
     const gap = omega[1] - omega[0];
     const delta0 = initial[1] - initial[0];
-    if (!(gap > 0 && gap < coupling && delta0 >= 0 && delta0 < Math.PI - Math.asin(gap / coupling))) {
-      throw new RangeError("Use the strongly coupled pair and continuous phase branch described in the notebook.");
+    if (
+      !(
+        gap > 0 &&
+        gap < coupling &&
+        delta0 >= 0 &&
+        delta0 < Math.PI - Math.asin(gap / coupling)
+      )
+    ) {
+      throw new RangeError(
+        "Use the strongly coupled pair and continuous phase branch described in the notebook.",
+      );
     }
     const rate = Math.sqrt(coupling * coupling - gap * gap);
     const a = gap / (coupling + rate);
     const b = (coupling + rate) / gap;
     const u0 = Math.tan(delta0 / 2);
-    const q = (u0 - a) / (u0 - b) * Math.exp(-rate * time);
+    const q = ((u0 - a) / (u0 - b)) * Math.exp(-rate * time);
     const delta = 2 * Math.atan((a - b * q) / (1 - q));
     const average = mean(initial) + mean(omega) * time;
     return [average - delta / 2, average + delta / 2];
@@ -93,8 +127,21 @@
     return { h, eulerError, rk4Error };
   }
 
-  const api = { TAU, toOmega, toBpm, mean, wrap, rates, eulerStep, rk4Step,
-                alignment, pairTheory, exactEqualGap, exactPair, benchmark };
+  const api = {
+    TAU,
+    toOmega,
+    toBpm,
+    mean,
+    wrap,
+    rates,
+    eulerStep,
+    rk4Step,
+    alignment,
+    pairTheory,
+    exactEqualGap,
+    exactPair,
+    benchmark,
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Kuramoto = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

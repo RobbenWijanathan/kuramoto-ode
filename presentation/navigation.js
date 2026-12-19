@@ -41,9 +41,12 @@
   }
 
   function swipeDirection(dx, dy) {
-    return Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)*1.3 ? -Math.sign(dy) : 0;
+    return Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.3
+      ? -Math.sign(dy)
+      : 0;
   }
 
-  if (typeof module !== "undefined") module.exports = { WheelGesture, swipeDirection };
+  if (typeof module !== "undefined")
+    module.exports = { WheelGesture, swipeDirection };
   else root.SlideNavigation = { WheelGesture, swipeDirection };
 })(typeof window === "undefined" ? globalThis : window);

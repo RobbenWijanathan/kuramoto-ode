@@ -1,3 +1,13 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.typ text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
 *.pdf binary
 *.gif binary
+*.jpg binary
+*.woff2 binary
 assets/*.svg whitespace=-blank-at-eol

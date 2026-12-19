@@ -1,204 +1,1650 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="An interactive presentation about how coupled rhythms synchronize.">
-  <title>Kuramoto — coupled rhythms</title>
-  <link rel="preload" href="fonts/CommitMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="kuramoto.js"></script>
-  <script defer src="navigation.js"></script>
-  <script defer src="presentation.js?v=2"></script>
-</head>
-<body>
-  <header class="masthead">
-    <a class="wordmark" href="#1">Kuramoto<span> / coupled rhythms</span></a>
-    <nav class="section-links" aria-label="Jump to a section"><a href="#5">Model</a><a href="#14">Simulations</a><a href="#18">Explore</a></nav>
-    <div class="reading-position"><span id="slide-count">01 / 29</span><nav class="slide-controls" aria-label="Slide navigation"><button id="previous" aria-label="Previous slide">↑</button><button id="next" aria-label="Next slide">↓</button></nav><button id="fullscreen" type="button" aria-label="Enter fullscreen" aria-pressed="false"><span>Fullscreen</span></button></div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="An interactive presentation about how coupled rhythms synchronize."
+    />
+    <title>Kuramoto — coupled rhythms</title>
+    <link
+      rel="preload"
+      href="fonts/CommitMono-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <script defer src="kuramoto.js"></script>
+    <script defer src="navigation.js"></script>
+    <script defer src="presentation.js?v=2"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="#1">Kuramoto<span> / coupled rhythms</span></a>
+      <nav class="section-links" aria-label="Jump to a section"
+        ><a href="#5">Model</a><a href="#14">Simulations</a
+        ><a href="#18">Explore</a></nav
+      >
+      <div class="reading-position"
+        ><span id="slide-count">01 / 30</span
+        ><nav class="slide-controls" aria-label="Slide navigation"
+          ><button id="previous" aria-label="Previous slide">↑</button
+          ><button id="next" aria-label="Next slide">↓</button></nav
+        ><button
+          id="fullscreen"
+          type="button"
+          aria-label="Enter fullscreen"
+          aria-pressed="false"
+          ><span>Fullscreen</span></button
+        ></div
+      >
+    </header>
 
-  <main id="deck" aria-label="Kuramoto presentation">
-    <div class="slide-track">
-<section class="slide cover" id="slide-1" data-title="The Kuramoto model"><div class="slide-content"><div class="split">
-        <div class="story">
-          
-          <h1>Kuramoto<br>model</h1>
-          <p class="lead">Two simulated drummers prefer 60 and 66 BPM.<br>Can interaction bring them to a common tempo?</p>
-          
-        </div>
-        <div class="demo hero-demo" data-demo="hero">
-          <canvas data-circle aria-label="Two simulated drummers rotating at 60 and 66 BPM"></canvas>
-          <div class="duet-labels"><span class="drummer-one">60 <small>BPM</small></span><span class="drummer-two">66 <small>BPM</small></span></div>
-        </div>
-      </div></div></section>
-<section class="slide beat-study" id="slide-2" data-title="A small tempo difference adds up"><div class="slide-content"><div class="stack">
-        
-        <h2>A small tempo difference adds up</h2>
-        <p class="lead">Start together. Ten seconds later,<br>the faster drummer has played one extra beat.</p>
-        <canvas id="beat-timeline" class="beat-timeline" aria-label="60 BPM gives ten new beats in ten seconds; 66 BPM gives eleven"></canvas>
-        <p class="aside">Matching angles again can hide an extra turn.</p>
-      </div></div></section>
-<section class="slide conversion" id="slide-3" data-title="One beat is one turn"><div class="slide-content"><div class="split">
-        <div class="story">
-          <h2>One beat is one turn</h2>
-          <p class="lead">A point’s angle is its phase θ, in radians. Its rotational speed represents tempo.</p>
-          <div class="equation-steps compact">
-            <div><math display="block" aria-label="B equals sixty beats per minute"><mi>B</mi><mo>=</mo><mn data-phase-b>60</mn><mtext> BPM</mtext></math></div>
-            <div class="derivation-step"><math display="block" aria-label="Frequency is BPM divided by sixty: one cycle per second"><mi>f</mi><mo>=</mo><mfrac><mi>B</mi><mn>60</mn></mfrac><mo>≈</mo><mn data-phase-f>1.00</mn><mtext> Hz</mtext></math><p>Divide by 60 to get cycles per second.</p></div>
-            <div class="derivation-step"><math display="block" aria-label="Angular velocity is two pi times frequency: 6.283 radians per second"><mtable columnalign="left"><mtr><mtd><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mtd></mtr><mtr><mtd><mo>≈</mo><mn data-phase-omega>6.283</mn><mtext> rad/s</mtext></mtd></mtr></mtable></math><p>A turn contains 2π radians.</p></div>
-          </div>
-        </div>
-        <div class="demo" data-demo="phase">
-          <canvas data-circle data-angle aria-label="One phase oscillator; adjust its tempo"></canvas>
-          <label class="range-control">Preferred tempo <output data-value="phase-bpm">60 BPM</output><input id="phase-bpm" type="range" min="40" max="100" value="60" step="1" aria-label="Single drummer BPM"></label>
-          <div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time>0.0 s</span></div>
-        </div>
-      </div></div></section>
-<section class="slide listening" id="slide-4" data-title="Respond to the phase gap"><div class="slide-content"><div class="split">
-        <div class="story"><h2>Respond to the phase gap</h2>
-          <p class="lead">For a small positive gap, the trailing drummer speeds up. The leading drummer slows down.</p>
-          <p class="aside">Preferred tempo stays fixed; actual tempo responds to the phase gap.</p>
-          <div class="natural-labels"><span class="drummer-one">Drummer 1 prefers 60 BPM</span><span class="drummer-two">Drummer 2 prefers 66 BPM</span></div>
-        </div>
-        <div class="demo" data-demo="listening">
-          <canvas data-circle aria-label="Two drummers responding to their phase difference"></canvas>
-          <div class="live-tempo"><span>Actual BPM</span><output data-current-bpm></output></div>
-          <label class="range-control">Listening strength, K <output data-value="listening-k">1.20 s⁻¹</output><input id="listening-k" type="range" min="0" max="1.6" value="1.2" step="0.02" aria-label="Listening strength"></label>
-          <div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time></span></div>
-        </div>
-      </div></div></section>
-<section class="slide model-equations" id="slide-5" data-title="Two coupled equations"><div class="slide-content"><div class="stack narrow">
-        <h2>Two coupled equations</h2>
-        <div class="equation-steps large">
-          <div class="derivation-step"><math display="block" aria-label="Drummer one advances at its preferred angular velocity"><mover><msub><mi>θ</mi><mn>1</mn></msub><mo>˙</mo></mover><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub></math><p>Let each drummer play alone.</p></div>
-          <div class="derivation-step"><math display="block" aria-label="Phase speed one equals its natural speed plus K over two times the sine of the phase gap"><mover><msub><mi>θ</mi><mn>1</mn></msub><mo>˙</mo></mover><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>+</mo><mstyle class="math-accent"><mfrac><mi>K</mi><mn>2</mn></mfrac><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>)</mo></mstyle></math><p>Add a repeating phase correction.</p></div>
-          <div class="derivation-step"><math display="block" aria-label="Phase speed two equals its natural speed plus the opposite sine correction"><mover><msub><mi>θ</mi><mn>2</mn></msub><mo>˙</mo></mover><mo>=</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>)</mo></math><p>Drummer 2 gets the opposite correction.</p></div>
-        </div>
-        <div class="definitions"><span><b>θ̇</b> phase speed · rad/s</span><span><b>ω</b> preferred speed · rad/s</span><span><b>K ≥ 0</b> interaction strength · s⁻¹</span></div>
-      </div>
-      <p class="explanation">Responses are equal and immediate. Preferred tempos stay fixed; noise and delay are omitted. Actual BPM = 60θ̇/(2π).</p></div></section>
-<section class="slide subtract" id="slide-6" data-title="Subtract the equations"><div class="slide-content"><div class="split math-split">
-        <div class="story"><h2>Subtract the equations</h2>
-          <div class="equation-steps">
-            <div><math display="block" aria-label="Delta is the phase of drummer two minus the phase of drummer one"><mi>δ</mi><mo>=</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>θ</mi><mn>1</mn></msub></math></div>
-            <div class="derivation-step"><math display="block" aria-label="Subtract the phase speeds to find the gap speed"><mover><mi>δ</mi><mo>˙</mo></mover><mo>=</mo><mover><msub><mi>θ</mi><mn>2</mn></msub><mo>˙</mo></mover><mo>−</mo><mover><msub><mi>θ</mi><mn>1</mn></msub><mo>˙</mo></mover></math><math class="wide-equation" display="block" aria-label="The sine terms have opposite signs and combine"><mover><mi>δ</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><mo>(</mo><mo>−</mo><mi>sin</mi><mi>δ</mi><mo>−</mo><mi>sin</mi><mi>δ</mi><mo>)</mo></math></div>
-            <div class="derivation-step"><math display="block" aria-label="The gap speed equals the natural frequency difference minus K sine delta"><mover><mi>δ</mi><mo>˙</mo></mover><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi><mi>sin</mi><mi>δ</mi></math></div>
-          </div>
-          <p class="aside">Δ = ω₂ − ω₁, the preferred angular-speed difference, in rad/s. δ is a phase difference, in radians.</p>
-        </div>
-        <div class="demo" data-demo="gap"><canvas data-circle data-gap aria-label="The phase difference delta is the angle between the two drummers"></canvas></div>
-      </div>
-      <p class="explanation">Since sin(−δ) = −sin(δ), the two corrections combine into −K sin δ.</p></div></section>
-<section class="slide separation" id="slide-7" data-title="Solve an equal-tempo pair"><div class="slide-content"><div class="split math-split">
-        <div class="story"><h2>Solve an equal-tempo pair</h2>
-          <p class="aside">Both prefer 63 BPM. Start at 0 and π/2 radians.<br>Then Δ = 0.</p>
-          <div class="equation-steps compact"><div><math display="block" aria-label="For equal natural frequencies, delta dot equals minus K sine delta"><mover><mi>δ</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi>K</mi><mi>sin</mi><mi>δ</mi></math></div><div class="derivation-step"><math display="block" aria-label="Separate the phase and time terms"><mfrac><mrow><mi>d</mi><mi>δ</mi></mrow><mrow><mi>sin</mi><mi>δ</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>K</mi><mi>d</mi><mi>t</mi></math></div></div>
-        </div>
-        <div class="demo" data-demo="warmup"><canvas data-circle data-gap aria-label="Equal-preference drummers gradually close an initial quarter-turn gap"></canvas><div class="transport"><button data-play>Play</button><button data-reset>Reset</button><span data-time></span></div></div>
-      </div>
-      <p class="explanation">K = 1 s⁻¹; t is time in seconds. Separate for a nonzero gap. Zero gap is also a constant solution.</p></div></section>
-<section class="slide equal-solution" id="slide-equal-solution" data-title="Integrate the phase gap"><div class="slide-content"><div class="stack"><h2>Integrate the phase gap</h2><div class="equation-steps"><div class="derivation-step"><math display="block" aria-label="Integrate to get log absolute tangent of half the gap equals minus K t plus C"><mi>ln</mi><mo>|</mo><mi>tan</mi><mfrac><mi>δ</mi><mn>2</mn></mfrac><mo>|</mo><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi><mo>+</mo><mi>C</mi></math><p>The derivative of ln|tan(δ/2)| is 1/sin δ, which gives this integral.<br>C is the integration constant. At t = 0, tan(π/4) = 1, so C = 0.</p></div><div class="derivation-step"><math display="block" aria-label="For an initial gap pi over two, the exact gap is two arctangent of exp minus K t"><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>arctan</mi><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup><mo>)</mo></math><p>Exponentiate, then take the inverse tangent. The gap tends to zero.</p></div></div></div></div></section>
-<section class="slide mean-phase tone-ink" id="slide-8" data-title="Recover the two phases"><div class="slide-content"><div class="stack narrow"><h2>Recover the two phases</h2>
-        <div class="equation-steps">
-          <div><math display="block" aria-label="m is the average of the two phases"><mi>m</mi><mo>=</mo><mfrac><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac></math><p>m is the average phase, in radians.</p></div>
-          <div class="derivation-step"><math class="wide-equation" display="block" aria-label="Adding the equations cancels the corrections"><mtable columnalign="left"><mtr><mtd><mover><msub><mi>θ</mi><mn>1</mn></msub><mo>˙</mo></mover><mo>+</mo><mover><msub><mi>θ</mi><mn>2</mn></msub><mo>˙</mo></mover></mtd></mtr><mtr><mtd><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><mi>sin</mi><mi>δ</mi><mo>−</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><mi>sin</mi><mi>δ</mi></mtd></mtr></mtable></math><math display="block" aria-label="The average phase moves at the average natural angular velocity, omega capital"><mover><mi>m</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>ω</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ω</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac><mo>=</mo><mi>Ω</mi></math></div>
-          <div class="derivation-step"><math display="block" aria-label="Recover the two phases: initial average plus average angular velocity times time, minus or plus half the gap"><msub><mi>θ</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub><mo>+</mo><mi>Ω</mi><mi>t</mi><mo>∓</mo><mfrac><mi>δ</mi><mn>2</mn></mfrac></math><p>Integrate ṁ = Ω to get m(t) = m₀ + Ωt.<br>m₀ is the initial mean phase; Ω is the mean preferred angular speed.<br>Use −δ/2 for drummer 1 and +δ/2 for drummer 2.</p></div>
-        </div>
-        
-      </div></div></section>
-<section class="slide threshold" id="slide-9" data-title="When does the gap settle?"><div class="slide-content"><div class="split math-split">
-        <div class="story"><h2>When does the gap settle?</h2>
-          <div class="equation-steps compact">
-            <div><math display="block" aria-label="A fixed gap has zero rate of change"><mn>0</mn><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi><mi>sin</mi><mi>δ</mi></math></div>
-            <div class="derivation-step"><math display="block" aria-label="A fixed gap must have sine equal to delta capital divided by K"><mi>sin</mi><msub><mi>δ</mi><mo>∗</mo></msub><mo>=</mo><mfrac><mi>Δ</mi><mi>K</mi></mfrac></math><p>A sine cannot be larger than one in magnitude.</p></div>
-            <div class="derivation-step"><math display="block" aria-label="Robust stable phase locking requires coupling greater than the absolute natural frequency difference"><mi>K</mi><mo>&gt;</mo><mo>|</mo><mi>Δ</mi><mo>|</mo></math><math display="block" aria-label="The stable phase gap is arcsine delta capital over K"><msub><mi>δ</mi><mi>s</mi></msub><mo>=</mo><mi>arcsin</mi><mo>(</mo><mfrac><mi>Δ</mi><mi>K</mi></mfrac><mo>)</mo></math></div>
-          </div>
-        </div>
-        <div class="condition-visual"><canvas id="condition-chart" aria-label="Gap speed versus phase gap. A stable fixed gap appears when K exceeds the natural speed difference"></canvas>
-          <label class="range-control">Coupling K <output id="condition-k-value">1.20 s⁻¹</output><input id="condition-k" type="range" min="0" max="1.6" step="0.01" value="1.2" aria-label="Coupling for the locking condition"></label>
-          <p id="condition-result" class="theory-line"></p>
-        </div>
-      </div>
-      <p class="explanation">|Δ| = 0.6283 rad/s. The slope is −K cos δ: negative at δₛ (stable), positive at δᵤ = π − δₛ (unstable). At equality, attraction is slow and one-sided.</p></div></section>
-<section class="slide locked-result tone-signal" id="slide-10" data-title="Same tempo, different phase"><div class="slide-content"><div class="split">
-        <div class="story"><h2>Same tempo, different phase</h2>
-          <div class="result-number">63 <span>BPM</span></div>
-          <p class="lead">The stable gap is 31.6° (0.5511 rad). This view starts at that gap.</p>
-          <div class="term-lines"><p><b>Tempo synchronization</b><span>Equal actual speeds.</span></p><p><b>Phase locking</b><span>A fixed relative angle.</span></p><p><b>In-phase synchronization</b><span>The same angle.</span></p></div>
-        </div>
-        <div class="demo" data-demo="locked"><canvas data-circle data-gap aria-label="Two drummers rotating at the same 63 BPM with a fixed 31.6-degree gap"></canvas><div class="live-tempo"><span>Actual BPM</span><output data-current-bpm></output></div><div class="transport"><button data-play>Pause</button><button data-reset>Reset</button></div></div>
-      </div></div></section>
-<section class="slide euler" id="slide-11" data-title="Euler’s method"><div class="slide-content"><div class="split">
-        <div class="story"><h2>Euler’s method</h2>
-          <p class="lead">Use the current rate to estimate the next gap.</p>
-          <p class="math-definition">g(δ) = Δ − K sin δ is the gap’s rate, in rad/s.</p>
-          <div class="formula-block"><math display="block" aria-label="Euler: next gap equals current gap plus step size times the current gap rate"><msub><mi>δ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>+</mo><mi>h</mi><mi>g</mi><mo>(</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>)</mo></math></div>
-          <p class="aside">h is the time step in seconds.<br>n labels the step. Smaller h usually means less error.</p>
-        </div>
-        <div class="numerical-demo" data-method="euler"><canvas data-numerical aria-label="Euler steps compared with the exact changing-gap solution"></canvas><div class="transport"><button data-numerical-step>Take one step</button><button data-numerical-reset>Reset</button><label>h <select data-numerical-h aria-label="Euler demonstration step size"><option value="1">1 s</option><option value="0.5" selected>0.5 s</option><option value="0.2">0.2 s</option></select></label></div><p data-numerical-readout class="theory-line"></p></div>
-      </div></div></section>
-<section class="slide runge-kutta" id="slide-12" data-title="Fourth-order Runge–Kutta"><div class="slide-content"><div class="stack">
-        <div class="story"><h2>Fourth-order Runge–Kutta</h2>
-          <div class="rk-equations compact">
-            <div><math display="block" aria-label="First slope at the start"><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mi>g</mi><mo>(</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>)</mo></math></div><div class="derivation-step"><math display="block" aria-label="Second slope at a halfway estimate"><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mi>g</mi><mo>(</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>+</mo><mfrac><mrow><mi>h</mi><msub><mi>k</mi><mn>1</mn></msub></mrow><mn>2</mn></mfrac><mo>)</mo></math></div><div class="derivation-step"><math display="block" aria-label="Third slope at a second halfway estimate"><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mi>g</mi><mo>(</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>+</mo><mfrac><mrow><mi>h</mi><msub><mi>k</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac><mo>)</mo></math></div><div class="derivation-step"><math display="block" aria-label="Fourth slope at an endpoint estimate"><msub><mi>k</mi><mn>4</mn></msub><mo>=</mo><mi>g</mi><mo>(</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>+</mo><mi>h</mi><msub><mi>k</mi><mn>3</mn></msub><mo>)</mo></math><math class="wide-equation" display="block" aria-label="Combine the four slopes with weights one two two one"><msub><mi>δ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>+</mo><mi>h</mi><mfrac><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>k</mi><mn>2</mn></msub><mo>+</mo><mn>2</mn><msub><mi>k</mi><mn>3</mn></msub><mo>+</mo><msub><mi>k</mi><mn>4</mn></msub></mrow><mn>6</mn></mfrac></math></div>
-          </div>
-          <p class="aside">Start → halfway → halfway again → endpoint.<br>Each k is a gap rate, in rad/s.</p>
-        </div>
-        
-      </div></div></section>
-<section class="slide rk4-step" id="slide-rk4-step" data-title="Take an RK4 step"><div class="slide-content"><div class="stack"><h2>Take an RK4 step</h2><div class="numerical-demo" data-method="rk4"><canvas data-numerical aria-label="Four RK4 slope estimates within one time step"></canvas><p class="micro-label">Slopes for the next step · rad/s</p><div class="slope-values" data-slope-values></div><div class="transport"><button data-numerical-step>Take one step</button><button data-numerical-reset>Reset</button><label>h <select data-numerical-h aria-label="RK4 demonstration step size"><option value="1">1 s</option><option value="0.5" selected>0.5 s</option><option value="0.2">0.2 s</option></select></label></div><p data-numerical-readout class="theory-line"></p></div></div></div></section>
-<section class="slide accuracy" id="slide-13" data-title="Compare with the exact solution"><div class="slide-content"><div class="split">
-        <div class="story"><h2>Compare with the exact solution</h2><p class="lead">60/66 BPM; K = 1.2; phases 0 and 1.8 rad. Maximum phase error in radians over 12 s, across both drummers.</p><button class="text-button" data-jump="21">Derive the exact solution</button></div>
-        <div class="accuracy-visual"><canvas id="accuracy-chart" aria-label="Euler and RK4 maximum phase errors decrease as the step size decreases"></canvas><table class="accuracy-table"><thead><tr><th scope="col">Step h</th><th scope="col">Euler error</th><th scope="col">RK4 error</th></tr></thead><tbody id="accuracy-rows"></tbody></table></div>
-      </div>
-      <p class="explanation">Halving h roughly halves Euler’s error and divides RK4’s by 16. The graph uses a log scale.</p></div></section>
-<section class="slide comparison tone-ink" id="slide-14" data-title="Change the coupling"><div class="slide-content"><div class="simulation-heading"><div><h2>Change the coupling</h2></div><div class="scenario-buttons" role="group" aria-label="Pair demonstration scenarios"><button data-pair-preset="0">K = 0</button><button data-pair-preset="0.3">K = 0.3</button><button data-pair-preset="1.2" class="selected" aria-pressed="true">K = 1.2</button></div></div>
-      <div class="demo stage-demo" data-demo="pair"><div class="circle-stage"><canvas data-circle aria-label="Live pair simulation"></canvas><div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time></span></div><p data-theory class="theory-line"></p></div><div class="chart-stack"><figure><figcaption>Actual tempo <span>BPM</span></figcaption><canvas data-chart="tempo" aria-label="Actual BPM over time for both drummers"></canvas></figure><figure><figcaption>Phase gap <span>unwrapped radians</span></figcaption><canvas data-chart="gap" aria-label="Unwrapped phase gap over time"></canvas></figure><figure><figcaption>Phase alignment <span>r, from 0 to 1</span></figcaption><canvas data-chart="alignment" aria-label="Phase alignment over time"></canvas></figure></div></div>
-      <p class="explanation">Start at 0 and 1.8 rad in every case; only K changes. The unwrapped gap keeps full turns.</p></div></section>
-<section class="slide alignment" id="slide-15" data-title="Phase alignment"><div class="slide-content"><div class="split">
-        <div class="story"><h2>Phase alignment</h2><p class="lead">r is the average vector length.</p><div class="formula-block compact"><math display="block" aria-label="r is the length of the average circle vector"><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mi>x̄</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ȳ</mi><mn>2</mn></msup></mrow></msqrt></math></div><div class="derivation-step compact"><math display="block" aria-label="Average the cosine and sine coordinates of all drummers"><mtable columnalign="left"><mtr><mtd><mi>x̄</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>∑</mo><mi>cos</mi><msub><mi>θ</mi><mi>i</mi></msub></mtd></mtr><mtr><mtd><mi>ȳ</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>∑</mo><mi>sin</mi><msub><mi>θ</mi><mi>i</mi></msub></mtd></mtr></mtable></math><p class="aside">N counts drummers; i labels one. r = 0: cancellation. r = 1: one angle.</p></div><button id="find-alignment" class="text-button">Find an aligned moment</button></div>
-        <div class="alignment-visual"><canvas id="alignment-circle" aria-label="Two uncoupled drummers can align for an instant while keeping different BPM"></canvas><div class="alignment-number"><output id="alignment-r">0.62</output><span>phase alignment r</span></div><label class="range-control">Time <output id="alignment-time-value">0.0 s</output><input id="alignment-time" type="range" min="0" max="12" step="0.01" value="0" aria-label="Time in the uncoupled pair"></label><p class="fixed-tempos"><span class="drummer-one">60 BPM</span><span class="drummer-two">66 BPM</span><span>K = 0. No interaction.</span></p></div>
-      </div>
-      <p class="explanation">For two drummers, r = |cos(δ/2)|. One aligned frame does not prove equal tempos.</p></div></section>
-<section class="slide group-study" id="slide-16" data-title="Extend the model to eight drummers"><div class="slide-content"><div class="simulation-heading"><div><h2>Extend the model to eight drummers</h2></div><div class="group-formula compact"><math display="block" aria-label="Each drummer responds to the average sine correction from the whole group"><mover><msub><mi>θ</mi><mi>i</mi></msub><mo>˙</mo></mover><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>+</mo><mfrac><mi>K</mi><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo></math><p>N is the count; i listens to every j. The self-term is zero.<br>The 1/N makes this an average influence.</p></div></div>
-      
-      <p class="lead">Opposite corrections cancel in the sum. If all drummers lock, the shared tempo is their mean: 63 BPM.</p></div></section><section class="slide group-simulation" id="slide-group-simulation" data-title="Eight drummers"><div class="slide-content"><h2>Eight drummers</h2><div class="demo group-stage" data-demo="group"><div><canvas data-circle data-order aria-label="Eight simulated drummers forming a moving cluster"></canvas><div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time></span></div></div><div><figure class="wide-chart"><figcaption>Actual tempo <span>BPM</span></figcaption><canvas data-chart="tempo" aria-label="Eight actual tempos approaching 63 BPM"></canvas></figure><p class="group-readout"><output data-current-bpm></output><span>current tempo range</span></p><p class="aside">Preferred BPM: 54, 57, 60, 62, 64, 66, 69, 72.</p></div></div><p class="explanation">K = 2 s⁻¹; late r ≈ 0.949. The pair threshold is not a group threshold.</p></div></section>
-<section class="slide normalization" id="slide-17" data-title="Why divide by N?"><div class="slide-content"><div class="split">
-        <div class="story"><h2>Why divide by N?</h2><p class="lead">Copy each tempo–phase pair. Both the sum and N grow by the same factor.</p><div class="compact"><math display="block" aria-label="Duplicating every contribution c times cancels with the larger denominator"><mfrac><mi>K</mi><mrow><mi>c</mi><mi>N</mi></mrow></mfrac><mo>(</mo><mi>c</mi><mi>S</mi><mo>)</mo><mo>=</mo><mfrac><mi>K</mi><mi>N</mi></mfrac><mi>S</mi></math></div><p class="aside">S is the original sum; c is the copy count. Adding new tempos would be a different experiment.</p></div>
-        <div class="demo" data-demo="count"><canvas data-circle data-order aria-label="Duplicating the same four tempo-phase pairs preserves their normalized motion"></canvas><div class="scenario-buttons count-buttons" role="group" aria-label="Duplicated group size"><button data-count="4" class="selected" aria-pressed="true">4 drummers</button><button data-count="8">8</button><button data-count="16">16</button></div><div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time></span></div><p class="theory-line">K = 2. Final r ≈ 0.923 for 4, 8, and 16 drummers.</p></div>
-      </div></div></section>
-<section class="slide laboratory" id="slide-18" data-title="Try your own rhythms"><div class="slide-content"><div class="simulation-heading"><div><h2>Try your own rhythms</h2></div><div class="scenario-buttons" role="group" aria-label="Explorer examples"><button data-explore-preset="none">Pair K=0</button><button data-explore-preset="weak">K=0.3</button><button data-explore-preset="strong" class="selected" aria-pressed="true">K=1.2</button><button data-explore-preset="group">8 K=2</button></div></div>
-      <div class="demo explorer" data-demo="explorer">
-        <div class="explorer-main"><canvas data-circle data-order data-selectable aria-label="Interactive drummer simulation with adjustable tempo, phase, coupling, and group size"></canvas><div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time></span></div></div>
-        <form class="explorer-controls" onsubmit="return false">
-          <label class="range-control">Drummers <output id="explore-count-value">2</output><input id="explore-count" type="range" min="2" max="16" step="1" value="2"></label>
-          <label class="range-control">Coupling K <output id="explore-k-value">1.20 s⁻¹</output><input id="explore-k" type="range" min="0" max="3" step="0.02" value="1.2"></label>
-          <label class="select-control">Edit a drummer <select id="explore-drummer" aria-label="Choose a drummer to edit"></select></label>
-          <label class="range-control">Preferred tempo <output id="explore-bpm-value">60.0 BPM</output><input id="explore-bpm" type="range" min="40" max="100" step="0.1" value="60"></label>
-          <label class="range-control">Initial phase <output id="explore-phase-value">0°</output><input id="explore-phase" type="range" min="0" max="360" step="0.1" value="0"></label>
-          <p class="control-note">Settings restart; reset pauses.</p>
-        </form>
-        
-      </div></div></section>
-<section class="slide explorer-plots" id="slide-explorer-plots" data-title="Tempo and phase over time"><div class="slide-content"><div class="stack"><h2>Tempo and phase over time</h2><div data-view="explorer"><div class="explorer-charts"><figure><figcaption>Actual tempo <span>BPM</span></figcaption><canvas data-chart="tempo" aria-label="Explorer actual BPM over time"></canvas></figure><figure><figcaption>Phase alignment <span>r</span></figcaption><canvas data-chart="alignment" aria-label="Explorer phase alignment over time"></canvas></figure><figure class="pair-only"><figcaption>Phase gap <span>unwrapped rad</span></figcaption><canvas data-chart="gap" aria-label="Explorer pair phase gap over time"></canvas></figure></div><div class="transport"><button data-play>Pause</button><button data-reset>Reset</button><span data-time></span></div><p data-theory class="theory-line"></p></div></div></div></section>
-<section class="slide observations" id="slide-19" data-title="What the simulations show"><div class="slide-content"><div class="stack narrow"><h2>What the simulations show</h2><ol class="findings">
-          <li><span>01</span><p>For two unequal tempos, stable locking needs K &gt; |Δ|.</p></li>
-          <li><span>02</span><p>A shared tempo can leave a fixed phase gap. Here, both drummers reach 63 BPM with a 31.6° gap.</p></li>
-          <li><span>03</span><p>A high value of r in one frame does not prove that the tempos agree.</p></li>
-        </ol></div></div></section>
-<section class="slide conclusion tone-ink" id="slide-20" data-title="How does a shared rhythm emerge?"><div class="slide-content"><div class="stack narrow"><h2>How does a shared rhythm emerge?</h2><p class="lead">Each drummer responds to the current phase gap. For the pair, enough coupling lets that correction balance the preferred tempo difference. The gap settles, and the actual speeds agree.</p><p class="closing-limit">This phase model assumes immediate, equal responses and omits noise, delays, and physical effort.</p><div class="source-links"><a href="../kuramoto_drummers.ipynb">Notebook </a><a href="../docs/report.pdf" target="_blank" rel="noopener">Report </a><button class="text-button" data-jump="24">Sources &amp; scope</button></div><button class="text-button appendix-link" data-jump="21">Continue to the exact unequal-tempo solution</button></div></div></section>
-<section class="slide substitution" id="slide-21" data-title="An exact solution for different tempos"><div class="slide-content"><div class="stack narrow"><h2>An exact solution for different tempos</h2><p class="aside">Use 0 &lt; Δ &lt; K and 0 ≤ δ(0) &lt; π − arcsin(Δ/K).<br>This is the continuous branch used in the notebook.</p><div class="equation-steps"><div><math display="block" aria-label="Substitute u equal to tangent of half delta"><mi>u</mi><mo>=</mo><mi>tan</mi><mfrac><mi>δ</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"/><mi>sin</mi><mi>δ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>u</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac></math></div><div class="derivation-step"><math display="block" aria-label="Replace delta dot and sine delta using the substitution"><mfrac><mrow><mn>2</mn><mover><mi>u</mi><mo>˙</mo></mover></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>Δ</mi><mo>−</mo><mfrac><mrow><mn>2</mn><mi>K</mi><mi>u</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac></math><p>The chain rule gives δ̇ = 2u̇ / (1 + u²).</p></div><div class="derivation-step"><math display="block" aria-label="Multiply through to get a quadratic differential equation"><mover><mi>u</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac><mo>(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mi>K</mi><mi>u</mi></math><p>Multiply through by 1 + u² and divide by two.</p></div></div></div></div></section>
-<section class="slide integration" id="slide-22" data-title="Factor the equation"><div class="slide-content"><div class="stack narrow"><h2>Factor the equation</h2><div class="equation-steps compact"><div><math display="block" aria-label="Define the decay rate lambda and the two quadratic roots a and b"><mtable columnalign="left"><mtr><mtd><mi>λ</mi><mo>=</mo><msqrt><mrow><msup><mi>K</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Δ</mi><mn>2</mn></msup></mrow></msqrt></mtd></mtr><mtr><mtd><mi>a</mi><mo>=</mo><mfrac><mrow><mi>K</mi><mo>−</mo><mi>λ</mi></mrow><mi>Δ</mi></mfrac><mo>,</mo><mspace width="1em"/><mi>b</mi><mo>=</mo><mfrac><mrow><mi>K</mi><mo>+</mo><mi>λ</mi></mrow><mi>Δ</mi></mfrac></mtd></mtr></mtable></math><math display="block" aria-label="Factor the quadratic"><mover><mi>u</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></math><p>The roots come from Δu² − 2Ku + Δ = 0.<br>λ is a positive rate (s⁻¹); a and b are dimensionless.</p></div></div></div></div></section>
-<section class="slide partial-fractions" id="slide-partial-fractions" data-title="Separate and integrate"><div class="slide-content"><div class="stack"><h2>Separate and integrate</h2><div class="equation-steps compact"><div class="derivation-step"><math class="partial-fractions" display="block" aria-label="Separate the variables and use this partial fraction identity"><mtable columnalign="left"><mtr><mtd><mfrac><mn>1</mn><mrow><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow></mfrac></mtd></mtr><mtr><mtd><mo>=</mo><mfrac><mn>1</mn><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac><mo>(</mo><mfrac><mn>1</mn><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac><mo>)</mo></mtd></mtr></mtable></math><p>Move du / ((u − a)(u − b)) to the left and Δ dt / 2 to the right.</p></div><div class="derivation-step"><math display="block" aria-label="Integrate the separated equation"><mfrac><mn>1</mn><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac><mi>ln</mi><mo>|</mo><mfrac><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac><mo>|</mo><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac><mi>t</mi><mo>+</mo><mi>C</mi></math><p>Since a − b = −2λ / Δ, the logarithm equals −λt plus a constant.</p></div></div></div></div></section>
-<section class="slide recovery" id="slide-23" data-title="Recover both phases"><div class="slide-content"><div class="stack narrow"><h2>Recover both phases</h2><div class="equation-steps compact"><div><math display="block" aria-label="The initial value fixes q as an exponentially decaying ratio"><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><mi>a</mi></mrow><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><mi>b</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></math><p>u₀ = tan(δ(0)/2) fixes the initial sign. An already-stable gap stays constant.</p></div><div class="derivation-step"><math display="block" aria-label="Solve u minus a equals q times u minus b for u"><mfrac><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mo>⇒</mo><mi>u</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mi>q</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac></math><p>Collect u in u − a = q(u − b).</p></div><div class="derivation-step"><math display="block" aria-label="Recover delta as twice the arctangent of a minus b q over one minus q"><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>arctan</mi><mo>(</mo><mfrac><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mfrac><mo>)</mo></math><math display="block" aria-label="Recover the two phases: initial average plus average angular velocity times time, minus or plus half the gap"><msub><mi>θ</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub><mo>+</mo><mi>Ω</mi><mi>t</mi><mo>∓</mo><mfrac><mi>δ</mi><mn>2</mn></mfrac></math><p>q → 0, so δ approaches the stable gap.<br>As K approaches |Δ|, λ shrinks and convergence slows.</p></div></div><button class="text-button" data-jump="13">Return to the error comparison</button></div></div></section>
-<section class="slide references" id="slide-24" data-title="Sources and limits"><div class="slide-content"><div class="stack narrow"><h2>Sources and limits</h2><p class="lead">Numerical findings come from the notebook and report.</p><div class="source-list"><p><a href="../kuramoto_drummers.ipynb">kuramoto_drummers.ipynb </a></p><p><a href="../docs/report.pdf" target="_blank" rel="noopener">Project report </a></p><p><a href="https://doi.org/10.1016/S0167-2789(00)00094-4" target="_blank" rel="noopener">Strogatz (2000), Physica D 143, 1–20 </a></p><p><a href="https://doi.org/10.1103/RevModPhys.77.137" target="_blank" rel="noopener">Acebrón et al. (2005), Rev. Mod. Phys. 77, 137–185 </a></p></div><p class="aside">Live demos use RK4, h = 0.02 s. The pair’s threshold does not apply to every group.</p><button class="text-button" data-jump="1">Back to the beginning</button></div></div></section>
-    </div>
-  </main>
+    <main id="deck" aria-label="Kuramoto presentation">
+      <div class="slide-track">
+        <section
+          class="slide cover"
+          id="slide-1"
+          data-title="The Kuramoto model"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story">
+                <h1>Kuramoto<br />model</h1>
+                <p class="lead"
+                  >Two simulated drummers prefer 60 and 66 BPM.<br />Can
+                  interaction bring them to a common tempo?</p
+                >
+              </div>
+              <div class="demo hero-demo" data-demo="hero">
+                <canvas
+                  data-circle
+                  aria-label="Two simulated drummers rotating at 60 and 66 BPM"
+                ></canvas>
+                <div class="duet-labels"
+                  ><span class="drummer-one">60 <small>BPM</small></span
+                  ><span class="drummer-two">66 <small>BPM</small></span></div
+                >
+              </div>
+            </div></div
+          ></section
+        >
+        <section
+          class="slide photo-intro"
+          id="slide-drummers"
+          data-title="Keeping time together"
+          ><div class="slide-content"
+            ><div class="photo-layout">
+              <div class="story"
+                ><h2>Keeping time together</h2
+                ><p class="lead"
+                  >Imagine joining a drum circle. You hear the others and adjust
+                  when you play the next beat.</p
+                ><p class="aside"
+                  >The model keeps one part of this idea: each rhythm changes
+                  its speed in response to the others.</p
+                ><p class="photo-scope"
+                  >The photographs show real musicians. Our BPM values and
+                  results are simulated, not measured from them.</p
+                ></div
+              >
+              <figure class="real-photo"
+                ><img
+                  src="images/drum-circle.jpg"
+                  width="3265"
+                  height="2449"
+                  alt="Drummers and dancers gathered in a circle in Asheville, North Carolina"
+                  decoding="async"
+                /><figcaption
+                  >Asheville, 2018 ·
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:Active_Drum_Circle_Asheville,_NC.jpg"
+                    target="_blank"
+                    rel="noopener"
+                    >Seth Taylor</a
+                  >
+                  ·
+                  <a
+                    href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    target="_blank"
+                    rel="noopener"
+                    >CC BY-SA 4.0</a
+                  ></figcaption
+                ></figure
+              >
+            </div></div
+          ></section
+        >
+        <section
+          class="slide beat-study"
+          id="slide-2"
+          data-title="A small tempo difference adds up"
+          ><div class="slide-content"
+            ><div class="stack">
+              <h2>A small tempo difference adds up</h2>
+              <p class="lead"
+                >Start together. Ten seconds later,<br />the faster drummer has
+                played one extra beat.</p
+              >
+              <canvas
+                id="beat-timeline"
+                class="beat-timeline"
+                aria-label="60 BPM gives ten new beats in ten seconds; 66 BPM gives eleven"
+              ></canvas>
+              <p class="aside">Matching angles again can hide an extra turn.</p>
+            </div></div
+          ></section
+        >
+        <section
+          class="slide conversion"
+          id="slide-3"
+          data-title="One beat is one turn"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story">
+                <h2>One beat is one turn</h2>
+                <p class="lead"
+                  >A point’s angle is its phase θ, in radians. Its rotational
+                  speed represents tempo.</p
+                >
+                <div class="equation-steps compact">
+                  <div
+                    ><math
+                      display="block"
+                      aria-label="B equals sixty beats per minute"
+                      ><mi>B</mi><mo>=</mo><mn data-phase-b>60</mn
+                      ><mtext> BPM</mtext></math
+                    ></div
+                  >
+                  <div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Frequency is BPM divided by sixty: one cycle per second"
+                      ><mi>f</mi><mo>=</mo><mfrac><mi>B</mi><mn>60</mn></mfrac
+                      ><mo>≈</mo><mn data-phase-f>1.00</mn
+                      ><mtext> Hz</mtext></math
+                    ><p>Divide by 60 to get cycles per second.</p></div
+                  >
+                  <div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Angular velocity is two pi times frequency: 6.283 radians per second"
+                      ><mtable columnalign="left"
+                        ><mtr
+                          ><mtd
+                            ><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi
+                            ><mi>f</mi></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mo>≈</mo><mn data-phase-omega>6.283</mn
+                            ><mtext> rad/s</mtext></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    ><p>A turn contains 2π radians.</p></div
+                  >
+                </div>
+              </div>
+              <div class="demo" data-demo="phase">
+                <canvas
+                  data-circle
+                  data-angle
+                  aria-label="One phase oscillator; adjust its tempo"
+                ></canvas>
+                <label class="range-control"
+                  >Preferred tempo <output data-value="phase-bpm">60 BPM</output
+                  ><input
+                    id="phase-bpm"
+                    type="range"
+                    min="40"
+                    max="100"
+                    value="60"
+                    step="1"
+                    aria-label="Single drummer BPM"
+                /></label>
+                <div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button
+                  ><span data-time>0.0 s</span></div
+                >
+              </div>
+            </div></div
+          ></section
+        >
+        <section
+          class="slide listening"
+          id="slide-4"
+          data-title="Respond to the phase gap"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story"
+                ><h2>Respond to the phase gap</h2>
+                <p class="lead"
+                  >For a small positive gap, the trailing drummer speeds up. The
+                  leading drummer slows down.</p
+                >
+                <p class="aside"
+                  >Preferred tempo stays fixed; actual tempo responds to the
+                  phase gap.</p
+                >
+                <div class="natural-labels"
+                  ><span class="drummer-one">Drummer 1 prefers 60 BPM</span
+                  ><span class="drummer-two"
+                    >Drummer 2 prefers 66 BPM</span
+                  ></div
+                >
+              </div>
+              <div class="demo" data-demo="listening">
+                <canvas
+                  data-circle
+                  aria-label="Two drummers responding to their phase difference"
+                ></canvas>
+                <div class="live-tempo"
+                  ><span>Actual BPM</span><output data-current-bpm></output
+                ></div>
+                <label class="range-control"
+                  >Listening strength, K
+                  <output data-value="listening-k">1.20 s⁻¹</output
+                  ><input
+                    id="listening-k"
+                    type="range"
+                    min="0"
+                    max="1.6"
+                    value="1.2"
+                    step="0.02"
+                    aria-label="Listening strength"
+                /></label>
+                <div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button><span data-time></span
+                ></div>
+              </div> </div></div
+        ></section>
+        <section
+          class="slide model-equations"
+          id="slide-5"
+          data-title="Two coupled equations"
+          ><div class="slide-content"
+            ><div class="stack narrow">
+              <h2>Two coupled equations</h2>
+              <div class="equation-steps large">
+                <div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Drummer one advances at its preferred angular velocity"
+                    ><mover
+                      ><msub><mi>θ</mi><mn>1</mn></msub
+                      ><mo>˙</mo></mover
+                    ><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub></math
+                  ><p>Let each drummer play alone.</p></div
+                >
+                <div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Phase speed one equals its natural speed plus K over two times the sine of the phase gap"
+                    ><mover
+                      ><msub><mi>θ</mi><mn>1</mn></msub
+                      ><mo>˙</mo></mover
+                    ><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub
+                    ><mo>+</mo
+                    ><mstyle class="math-accent"
+                      ><mfrac><mi>K</mi><mn>2</mn></mfrac
+                      ><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mn>2</mn></msub
+                      ><mo>−</mo><msub><mi>θ</mi><mn>1</mn></msub
+                      ><mo>)</mo></mstyle
+                    ></math
+                  ><p>Add a repeating phase correction.</p></div
+                >
+                <div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Phase speed two equals its natural speed plus the opposite sine correction"
+                    ><mover
+                      ><msub><mi>θ</mi><mn>2</mn></msub
+                      ><mo>˙</mo></mover
+                    ><mo>=</mo><msub><mi>ω</mi><mn>2</mn></msub
+                    ><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac
+                    ><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mn>1</mn></msub
+                    ><mo>−</mo><msub><mi>θ</mi><mn>2</mn></msub
+                    ><mo>)</mo></math
+                  ><p>Drummer 2 gets the opposite correction.</p></div
+                >
+              </div>
+              <div class="definitions"
+                ><span><b>θ̇</b> phase speed · rad/s</span
+                ><span><b>ω</b> preferred speed · rad/s</span
+                ><span><b>K ≥ 0</b> interaction strength · s⁻¹</span></div
+              >
+            </div>
+            <p class="explanation"
+              >Responses are equal and immediate. Preferred tempos stay fixed;
+              noise and delay are omitted. Actual BPM = 60θ̇/(2π).</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide subtract"
+          id="slide-6"
+          data-title="Subtract the equations"
+          ><div class="slide-content"
+            ><div class="split math-split">
+              <div class="story"
+                ><h2>Subtract the equations</h2>
+                <div class="equation-steps">
+                  <div
+                    ><math
+                      display="block"
+                      aria-label="Delta is the phase of drummer two minus the phase of drummer one"
+                      ><mi>δ</mi><mo>=</mo><msub><mi>θ</mi><mn>2</mn></msub
+                      ><mo>−</mo><msub><mi>θ</mi><mn>1</mn></msub></math
+                    ></div
+                  >
+                  <div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Subtract the phase speeds to find the gap speed"
+                      ><mover><mi>δ</mi><mo>˙</mo></mover
+                      ><mo>=</mo
+                      ><mover
+                        ><msub><mi>θ</mi><mn>2</mn></msub
+                        ><mo>˙</mo></mover
+                      ><mo>−</mo
+                      ><mover
+                        ><msub><mi>θ</mi><mn>1</mn></msub
+                        ><mo>˙</mo></mover
+                      ></math
+                    ><math
+                      class="wide-equation"
+                      display="block"
+                      aria-label="The sine terms have opposite signs and combine"
+                      ><mover><mi>δ</mi><mo>˙</mo></mover
+                      ><mo>=</mo><msub><mi>ω</mi><mn>2</mn></msub
+                      ><mo>−</mo><msub><mi>ω</mi><mn>1</mn></msub
+                      ><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac
+                      ><mo>(</mo><mo>−</mo><mi>sin</mi><mi>δ</mi><mo>−</mo
+                      ><mi>sin</mi><mi>δ</mi><mo>)</mo></math
+                    ></div
+                  >
+                  <div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="The gap speed equals the natural frequency difference minus K sine delta"
+                      ><mover><mi>δ</mi><mo>˙</mo></mover
+                      ><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi><mi>sin</mi
+                      ><mi>δ</mi></math
+                    ></div
+                  >
+                </div>
+                <p class="aside"
+                  >Δ = ω₂ − ω₁, the preferred angular-speed difference, in
+                  rad/s. δ is a phase difference, in radians.</p
+                >
+              </div>
+              <div class="demo" data-demo="gap"
+                ><canvas
+                  data-circle
+                  data-gap
+                  aria-label="The phase difference delta is the angle between the two drummers"
+                ></canvas
+              ></div>
+            </div>
+            <p class="explanation"
+              >Since sin(−δ) = −sin(δ), the two corrections combine into −K sin
+              δ.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide separation"
+          id="slide-7"
+          data-title="Solve an equal-tempo pair"
+          ><div class="slide-content"
+            ><div class="split math-split">
+              <div class="story"
+                ><h2>Solve an equal-tempo pair</h2>
+                <p class="aside"
+                  >Both prefer 63 BPM. Start at 0 and π/2 radians.<br />Then Δ =
+                  0.</p
+                >
+                <div class="equation-steps compact"
+                  ><div
+                    ><math
+                      display="block"
+                      aria-label="For equal natural frequencies, delta dot equals minus K sine delta"
+                      ><mover><mi>δ</mi><mo>˙</mo></mover
+                      ><mo>=</mo><mo>−</mo><mi>K</mi><mi>sin</mi
+                      ><mi>δ</mi></math
+                    ></div
+                  ><div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Separate the phase and time terms"
+                      ><mfrac
+                        ><mrow><mi>d</mi><mi>δ</mi></mrow
+                        ><mrow><mi>sin</mi><mi>δ</mi></mrow></mfrac
+                      ><mo>=</mo><mo>−</mo><mi>K</mi><mi>d</mi><mi>t</mi></math
+                    ></div
+                  ></div
+                >
+              </div>
+              <div class="demo" data-demo="warmup"
+                ><canvas
+                  data-circle
+                  data-gap
+                  aria-label="Equal-preference drummers gradually close an initial quarter-turn gap"
+                ></canvas
+                ><div class="transport"
+                  ><button data-play>Play</button
+                  ><button data-reset>Reset</button><span data-time></span></div
+              ></div>
+            </div>
+            <p class="explanation"
+              >K = 1 s⁻¹; t is time in seconds. Separate for a nonzero gap. Zero
+              gap is also a constant solution.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide equal-solution"
+          id="slide-equal-solution"
+          data-title="Integrate the phase gap"
+          ><div class="slide-content"
+            ><div class="stack"
+              ><h2>Integrate the phase gap</h2
+              ><div class="equation-steps"
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Integrate to get log absolute tangent of half the gap equals minus K t plus C"
+                    ><mi>ln</mi><mo>|</mo><mi>tan</mi
+                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac
+                    ><mo>|</mo><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi><mo>+</mo
+                    ><mi>C</mi></math
+                  ><p
+                    >The derivative of ln|tan(δ/2)| is 1/sin δ, which gives this
+                    integral.<br />C is the integration constant. At t = 0,
+                    tan(π/4) = 1, so C = 0.</p
+                  ></div
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="For an initial gap pi over two, the exact gap is two arctangent of exp minus K t"
+                    ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn
+                    ><mi>arctan</mi><mo>(</mo
+                    ><msup
+                      ><mi>e</mi
+                      ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
+                    ><mo>)</mo></math
+                  ><p
+                    >Exponentiate, then take the inverse tangent. The gap tends
+                    to zero.</p
+                  ></div
+                ></div
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide mean-phase tone-ink"
+          id="slide-8"
+          data-title="Recover the two phases"
+          ><div class="slide-content"
+            ><div class="stack narrow"
+              ><h2>Recover the two phases</h2>
+              <div class="equation-steps">
+                <div
+                  ><math
+                    display="block"
+                    aria-label="m is the average of the two phases"
+                    ><mi>m</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow
+                        ><msub><mi>θ</mi><mn>1</mn></msub
+                        ><mo>+</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow
+                      ><mn>2</mn></mfrac
+                    ></math
+                  ><p>m is the average phase, in radians.</p></div
+                >
+                <div class="derivation-step"
+                  ><math
+                    class="wide-equation"
+                    display="block"
+                    aria-label="Adding the equations cancels the corrections"
+                    ><mtable columnalign="left"
+                      ><mtr
+                        ><mtd
+                          ><mover
+                            ><msub><mi>θ</mi><mn>1</mn></msub
+                            ><mo>˙</mo></mover
+                          ><mo>+</mo
+                          ><mover
+                            ><msub><mi>θ</mi><mn>2</mn></msub
+                            ><mo>˙</mo></mover
+                          ></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub
+                          ><mo>+</mo><msub><mi>ω</mi><mn>2</mn></msub
+                          ><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac
+                          ><mi>sin</mi><mi>δ</mi><mo>−</mo
+                          ><mfrac><mi>K</mi><mn>2</mn></mfrac
+                          ><mi>sin</mi><mi>δ</mi></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
+                  ><math
+                    display="block"
+                    aria-label="The average phase moves at the average natural angular velocity, omega capital"
+                    ><mover><mi>m</mi><mo>˙</mo></mover
+                    ><mo>=</mo
+                    ><mfrac
+                      ><mrow
+                        ><msub><mi>ω</mi><mn>1</mn></msub
+                        ><mo>+</mo><msub><mi>ω</mi><mn>2</mn></msub></mrow
+                      ><mn>2</mn></mfrac
+                    ><mo>=</mo><mi>Ω</mi></math
+                  ></div
+                >
+                <div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Recover the two phases: initial average plus average angular velocity times time, minus or plus half the gap"
+                    ><msub
+                      ><mi>θ</mi
+                      ><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub
+                    ><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub
+                    ><mo>+</mo><mi>Ω</mi><mi>t</mi><mo>∓</mo
+                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac></math
+                  ><p
+                    >Integrate ṁ = Ω to get m(t) = m₀ + Ωt.<br />m₀ is the
+                    initial mean phase; Ω is the mean preferred angular
+                    speed.<br />Use −δ/2 for drummer 1 and +δ/2 for drummer
+                    2.</p
+                  ></div
+                >
+              </div>
+            </div></div
+          ></section
+        >
+        <section
+          class="slide threshold"
+          id="slide-9"
+          data-title="When does the gap settle?"
+          ><div class="slide-content"
+            ><div class="split math-split">
+              <div class="story"
+                ><h2>When does the gap settle?</h2>
+                <div class="equation-steps compact">
+                  <div
+                    ><math
+                      display="block"
+                      aria-label="A fixed gap has zero rate of change"
+                      ><mn>0</mn><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi
+                      ><mi>sin</mi><mi>δ</mi></math
+                    ></div
+                  >
+                  <div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="A fixed gap must have sine equal to delta capital divided by K"
+                      ><mi>sin</mi><msub><mi>δ</mi><mo>∗</mo></msub
+                      ><mo>=</mo><mfrac><mi>Δ</mi><mi>K</mi></mfrac></math
+                    ><p>A sine cannot be larger than one in magnitude.</p></div
+                  >
+                  <div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Robust stable phase locking requires coupling greater than the absolute natural frequency difference"
+                      ><mi>K</mi><mo>&gt;</mo><mo>|</mo><mi>Δ</mi
+                      ><mo>|</mo></math
+                    ><math
+                      display="block"
+                      aria-label="The stable phase gap is arcsine delta capital over K"
+                      ><msub><mi>δ</mi><mi>s</mi></msub
+                      ><mo>=</mo><mi>arcsin</mi><mo>(</mo
+                      ><mfrac><mi>Δ</mi><mi>K</mi></mfrac
+                      ><mo>)</mo></math
+                    ></div
+                  >
+                </div>
+              </div>
+              <div class="condition-visual"
+                ><canvas
+                  id="condition-chart"
+                  aria-label="Gap speed versus phase gap. A stable fixed gap appears when K exceeds the natural speed difference"
+                ></canvas>
+                <label class="range-control"
+                  >Coupling K <output id="condition-k-value">1.20 s⁻¹</output
+                  ><input
+                    id="condition-k"
+                    type="range"
+                    min="0"
+                    max="1.6"
+                    step="0.01"
+                    value="1.2"
+                    aria-label="Coupling for the locking condition"
+                /></label>
+                <p id="condition-result" class="theory-line"></p>
+              </div>
+            </div>
+            <p class="explanation"
+              >|Δ| = 0.6283 rad/s. The slope is −K cos δ: negative at δₛ
+              (stable), positive at δᵤ = π − δₛ (unstable). At equality,
+              attraction is slow and one-sided.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide locked-result tone-signal"
+          id="slide-10"
+          data-title="Same tempo, different phase"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story"
+                ><h2>Same tempo, different phase</h2>
+                <div class="result-number">63 <span>BPM</span></div>
+                <p class="lead"
+                  >The stable gap is 31.6° (0.5511 rad). This view starts at
+                  that gap.</p
+                >
+                <div class="term-lines"
+                  ><p
+                    ><b>Tempo synchronization</b
+                    ><span>Equal actual speeds.</span></p
+                  ><p
+                    ><b>Phase locking</b><span>A fixed relative angle.</span></p
+                  ><p
+                    ><b>In-phase synchronization</b
+                    ><span>The same angle.</span></p
+                  ></div
+                >
+              </div>
+              <div class="demo" data-demo="locked"
+                ><canvas
+                  data-circle
+                  data-gap
+                  aria-label="Two drummers rotating at the same 63 BPM with a fixed 31.6-degree gap"
+                ></canvas
+                ><div class="live-tempo"
+                  ><span>Actual BPM</span
+                  ><output data-current-bpm></output></div
+                ><div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button></div
+                ></div
+              >
+            </div></div
+          ></section
+        >
+        <section class="slide euler" id="slide-11" data-title="Euler’s method"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story"
+                ><h2>Euler’s method</h2>
+                <p class="lead"
+                  >Use the current rate to estimate the next gap.</p
+                >
+                <p class="math-definition"
+                  >g(δ) = Δ − K sin δ is the gap’s rate, in rad/s.</p
+                >
+                <div class="formula-block"
+                  ><math
+                    display="block"
+                    aria-label="Euler: next gap equals current gap plus step size times the current gap rate"
+                    ><msub
+                      ><mi>δ</mi
+                      ><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub
+                    ><mo>=</mo><msub><mi>δ</mi><mi>n</mi></msub
+                    ><mo>+</mo><mi>h</mi><mi>g</mi><mo>(</mo
+                    ><msub><mi>δ</mi><mi>n</mi></msub
+                    ><mo>)</mo></math
+                  ></div
+                >
+                <p class="aside"
+                  >h is the time step in seconds.<br />n labels the step.
+                  Smaller h usually means less error.</p
+                >
+              </div>
+              <div class="numerical-demo" data-method="euler"
+                ><canvas
+                  data-numerical
+                  aria-label="Euler steps compared with the exact changing-gap solution"
+                ></canvas
+                ><div class="transport"
+                  ><button data-numerical-step>Take one step</button
+                  ><button data-numerical-reset>Reset</button
+                  ><label
+                    >h
+                    <select
+                      data-numerical-h
+                      aria-label="Euler demonstration step size"
+                      ><option value="1">1 s</option
+                      ><option value="0.5" selected>0.5 s</option
+                      ><option value="0.2">0.2 s</option></select
+                    ></label
+                  ></div
+                ><p data-numerical-readout class="theory-line"></p
+              ></div> </div></div
+        ></section>
+        <section
+          class="slide runge-kutta"
+          id="slide-12"
+          data-title="Fourth-order Runge–Kutta"
+          ><div class="slide-content"
+            ><div class="stack">
+              <div class="story"
+                ><h2>Fourth-order Runge–Kutta</h2>
+                <div class="rk-equations compact">
+                  <div
+                    ><math display="block" aria-label="First slope at the start"
+                      ><msub><mi>k</mi><mn>1</mn></msub
+                      ><mo>=</mo><mi>g</mi><mo>(</mo
+                      ><msub><mi>δ</mi><mi>n</mi></msub
+                      ><mo>)</mo></math
+                    ></div
+                  ><div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Second slope at a halfway estimate"
+                      ><msub><mi>k</mi><mn>2</mn></msub
+                      ><mo>=</mo><mi>g</mi><mo>(</mo
+                      ><msub><mi>δ</mi><mi>n</mi></msub
+                      ><mo>+</mo
+                      ><mfrac
+                        ><mrow
+                          ><mi>h</mi><msub><mi>k</mi><mn>1</mn></msub></mrow
+                        ><mn>2</mn></mfrac
+                      ><mo>)</mo></math
+                    ></div
+                  ><div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Third slope at a second halfway estimate"
+                      ><msub><mi>k</mi><mn>3</mn></msub
+                      ><mo>=</mo><mi>g</mi><mo>(</mo
+                      ><msub><mi>δ</mi><mi>n</mi></msub
+                      ><mo>+</mo
+                      ><mfrac
+                        ><mrow
+                          ><mi>h</mi><msub><mi>k</mi><mn>2</mn></msub></mrow
+                        ><mn>2</mn></mfrac
+                      ><mo>)</mo></math
+                    ></div
+                  ><div class="derivation-step"
+                    ><math
+                      display="block"
+                      aria-label="Fourth slope at an endpoint estimate"
+                      ><msub><mi>k</mi><mn>4</mn></msub
+                      ><mo>=</mo><mi>g</mi><mo>(</mo
+                      ><msub><mi>δ</mi><mi>n</mi></msub
+                      ><mo>+</mo><mi>h</mi><msub><mi>k</mi><mn>3</mn></msub
+                      ><mo>)</mo></math
+                    ><math
+                      class="wide-equation"
+                      display="block"
+                      aria-label="Combine the four slopes with weights one two two one"
+                      ><msub
+                        ><mi>δ</mi
+                        ><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub
+                      ><mo>=</mo><msub><mi>δ</mi><mi>n</mi></msub
+                      ><mo>+</mo><mi>h</mi
+                      ><mfrac
+                        ><mrow
+                          ><msub><mi>k</mi><mn>1</mn></msub
+                          ><mo>+</mo><mn>2</mn><msub><mi>k</mi><mn>2</mn></msub
+                          ><mo>+</mo><mn>2</mn><msub><mi>k</mi><mn>3</mn></msub
+                          ><mo>+</mo><msub><mi>k</mi><mn>4</mn></msub></mrow
+                        ><mn>6</mn></mfrac
+                      ></math
+                    ></div
+                  >
+                </div>
+                <p class="aside"
+                  >Start → halfway → halfway again → endpoint.<br />Each k is a
+                  gap rate, in rad/s.</p
+                >
+              </div>
+            </div></div
+          ></section
+        >
+        <section
+          class="slide rk4-step"
+          id="slide-rk4-step"
+          data-title="Take an RK4 step"
+          ><div class="slide-content"
+            ><div class="stack"
+              ><h2>Take an RK4 step</h2
+              ><div class="numerical-demo" data-method="rk4"
+                ><canvas
+                  data-numerical
+                  aria-label="Four RK4 slope estimates within one time step"
+                ></canvas
+                ><p class="micro-label">Slopes for the next step · rad/s</p
+                ><div class="slope-values" data-slope-values></div
+                ><div class="transport"
+                  ><button data-numerical-step>Take one step</button
+                  ><button data-numerical-reset>Reset</button
+                  ><label
+                    >h
+                    <select
+                      data-numerical-h
+                      aria-label="RK4 demonstration step size"
+                      ><option value="1">1 s</option
+                      ><option value="0.5" selected>0.5 s</option
+                      ><option value="0.2">0.2 s</option></select
+                    ></label
+                  ></div
+                ><p
+                  data-numerical-readout
+                  class="theory-line"
+                ></p></div></div></div
+        ></section>
+        <section
+          class="slide accuracy"
+          id="slide-13"
+          data-title="Compare with the exact solution"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story"
+                ><h2>Compare with the exact solution</h2
+                ><p class="lead"
+                  >60/66 BPM; K = 1.2; phases 0 and 1.8 rad. Maximum phase error
+                  in radians over 12 s, across both drummers.</p
+                ><button class="text-button" data-jump="21"
+                  >Derive the exact solution</button
+                ></div
+              >
+              <div class="accuracy-visual"
+                ><canvas
+                  id="accuracy-chart"
+                  aria-label="Euler and RK4 maximum phase errors decrease as the step size decreases"
+                ></canvas
+                ><table class="accuracy-table"
+                  ><thead
+                    ><tr
+                      ><th scope="col">Step h</th
+                      ><th scope="col">Euler error</th
+                      ><th scope="col">RK4 error</th></tr
+                    ></thead
+                  ><tbody id="accuracy-rows"></tbody></table
+              ></div>
+            </div>
+            <p class="explanation"
+              >Halving h roughly halves Euler’s error and divides RK4’s by 16.
+              The graph uses a log scale.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide comparison tone-ink"
+          id="slide-14"
+          data-title="Change the coupling"
+          ><div class="slide-content"
+            ><div class="simulation-heading"
+              ><div><h2>Change the coupling</h2></div
+              ><div
+                class="scenario-buttons"
+                role="group"
+                aria-label="Pair demonstration scenarios"
+                ><button data-pair-preset="0">K = 0</button
+                ><button data-pair-preset="0.3">K = 0.3</button
+                ><button
+                  data-pair-preset="1.2"
+                  class="selected"
+                  aria-pressed="true"
+                  >K = 1.2</button
+                ></div
+              ></div
+            >
+            <div class="demo stage-demo" data-demo="pair"
+              ><div class="circle-stage"
+                ><canvas data-circle aria-label="Live pair simulation"></canvas
+                ><div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button><span data-time></span></div
+                ><p data-theory class="theory-line"></p></div
+              ><div class="chart-stack"
+                ><figure
+                  ><figcaption>Actual tempo <span>BPM</span></figcaption
+                  ><canvas
+                    data-chart="tempo"
+                    aria-label="Actual BPM over time for both drummers"
+                  ></canvas></figure
+                ><figure
+                  ><figcaption
+                    >Phase gap <span>unwrapped radians</span></figcaption
+                  ><canvas
+                    data-chart="gap"
+                    aria-label="Unwrapped phase gap over time"
+                  ></canvas></figure
+                ><figure
+                  ><figcaption
+                    >Phase alignment <span>r, from 0 to 1</span></figcaption
+                  ><canvas
+                    data-chart="alignment"
+                    aria-label="Phase alignment over time"
+                  ></canvas></figure></div
+            ></div>
+            <p class="explanation"
+              >Start at 0 and 1.8 rad in every case; only K changes. The
+              unwrapped gap keeps full turns.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide alignment"
+          id="slide-15"
+          data-title="Phase alignment"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story"
+                ><h2>Phase alignment</h2
+                ><p class="lead">r is the average vector length.</p
+                ><div class="formula-block compact"
+                  ><math
+                    display="block"
+                    aria-label="r is the length of the average circle vector"
+                    ><mi>r</mi><mo>=</mo
+                    ><msqrt
+                      ><mrow
+                        ><msup><mi>x̄</mi><mn>2</mn></msup
+                        ><mo>+</mo><msup><mi>ȳ</mi><mn>2</mn></msup></mrow
+                      ></msqrt
+                    ></math
+                  ></div
+                ><div class="derivation-step compact"
+                  ><math
+                    display="block"
+                    aria-label="Average the cosine and sine coordinates of all drummers"
+                    ><mtable columnalign="left"
+                      ><mtr
+                        ><mtd
+                          ><mi>x̄</mi><mo>=</mo
+                          ><mfrac><mn>1</mn><mi>N</mi></mfrac
+                          ><mo>∑</mo><mi>cos</mi
+                          ><msub><mi>θ</mi><mi>i</mi></msub></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mi>ȳ</mi><mo>=</mo
+                          ><mfrac><mn>1</mn><mi>N</mi></mfrac
+                          ><mo>∑</mo><mi>sin</mi
+                          ><msub><mi>θ</mi><mi>i</mi></msub></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
+                  ><p class="aside"
+                    >N counts drummers; i labels one. r = 0: cancellation. r =
+                    1: one angle.</p
+                  ></div
+                ><button id="find-alignment" class="text-button"
+                  >Find an aligned moment</button
+                ></div
+              >
+              <div class="alignment-visual"
+                ><canvas
+                  id="alignment-circle"
+                  aria-label="Two uncoupled drummers can align for an instant while keeping different BPM"
+                ></canvas
+                ><div class="alignment-number"
+                  ><output id="alignment-r">0.62</output
+                  ><span>phase alignment r</span></div
+                ><label class="range-control"
+                  >Time <output id="alignment-time-value">0.0 s</output
+                  ><input
+                    id="alignment-time"
+                    type="range"
+                    min="0"
+                    max="12"
+                    step="0.01"
+                    value="0"
+                    aria-label="Time in the uncoupled pair" /></label
+                ><p class="fixed-tempos"
+                  ><span class="drummer-one">60 BPM</span
+                  ><span class="drummer-two">66 BPM</span
+                  ><span>K = 0. No interaction.</span></p
+                ></div
+              >
+            </div>
+            <p class="explanation"
+              >For two drummers, r = |cos(δ/2)|. One aligned frame does not
+              prove equal tempos.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide group-study"
+          id="slide-16"
+          data-title="Extend the model to eight drummers"
+          ><div class="slide-content"
+            ><div class="simulation-heading"
+              ><div><h2>Extend the model to eight drummers</h2></div
+              ><div class="group-formula compact"
+                ><math
+                  display="block"
+                  aria-label="Each drummer responds to the average sine correction from the whole group"
+                  ><mover
+                    ><msub><mi>θ</mi><mi>i</mi></msub
+                    ><mo>˙</mo></mover
+                  ><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub
+                  ><mo>+</mo><mfrac><mi>K</mi><mi>N</mi></mfrac
+                  ><munderover
+                    ><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow
+                    ><mi>N</mi></munderover
+                  ><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub
+                  ><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub
+                  ><mo>)</mo></math
+                ><p
+                  >N is the count; i listens to every j. The self-term is
+                  zero.<br />The 1/N makes this an average influence.</p
+                ></div
+              ></div
+            >
 
-  <p class="sr-only" id="announcement" aria-live="polite"></p>
-  <p class="notice" id="notice" role="status" hidden></p>
-  <noscript><p class="notice">Enable JavaScript to navigate the slides and run the simulations.</p></noscript>
-</body>
+            <p class="lead"
+              >Opposite corrections cancel in the sum. If all drummers lock, the
+              shared tempo is their mean: 63 BPM.</p
+            ></div
+          ></section
+        ><section
+          class="slide group-simulation"
+          id="slide-group-simulation"
+          data-title="Eight drummers"
+          ><div class="slide-content"
+            ><h2>Eight drummers</h2
+            ><div class="demo group-stage" data-demo="group"
+              ><div
+                ><canvas
+                  data-circle
+                  data-order
+                  aria-label="Eight simulated drummers forming a moving cluster"
+                ></canvas
+                ><div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button
+                  ><span data-time></span></div></div
+              ><div
+                ><figure class="wide-chart"
+                  ><figcaption>Actual tempo <span>BPM</span></figcaption
+                  ><canvas
+                    data-chart="tempo"
+                    aria-label="Eight actual tempos approaching 63 BPM"
+                  ></canvas></figure
+                ><p class="group-readout"
+                  ><output data-current-bpm></output
+                  ><span>current tempo range</span></p
+                ><p class="aside"
+                  >Preferred BPM: 54, 57, 60, 62, 64, 66, 69, 72.</p
+                ></div
+              ></div
+            ><p class="explanation"
+              >K = 2 s⁻¹; late r ≈ 0.949. The pair threshold is not a group
+              threshold.</p
+            ></div
+          ></section
+        >
+        <section
+          class="slide normalization"
+          id="slide-17"
+          data-title="Why divide by N?"
+          ><div class="slide-content"
+            ><div class="split">
+              <div class="story"
+                ><h2>Why divide by N?</h2
+                ><p class="lead"
+                  >Copy each tempo–phase pair. Both the sum and N grow by the
+                  same factor.</p
+                ><div class="compact"
+                  ><math
+                    display="block"
+                    aria-label="Duplicating every contribution c times cancels with the larger denominator"
+                    ><mfrac
+                      ><mi>K</mi><mrow><mi>c</mi><mi>N</mi></mrow></mfrac
+                    ><mo>(</mo><mi>c</mi><mi>S</mi><mo>)</mo><mo>=</mo
+                    ><mfrac><mi>K</mi><mi>N</mi></mfrac
+                    ><mi>S</mi></math
+                  ></div
+                ><p class="aside"
+                  >S is the original sum; c is the copy count. Adding new tempos
+                  would be a different experiment.</p
+                ></div
+              >
+              <div class="demo" data-demo="count"
+                ><canvas
+                  data-circle
+                  data-order
+                  aria-label="Duplicating the same four tempo-phase pairs preserves their normalized motion"
+                ></canvas
+                ><div
+                  class="scenario-buttons count-buttons"
+                  role="group"
+                  aria-label="Duplicated group size"
+                  ><button data-count="4" class="selected" aria-pressed="true"
+                    >4 drummers</button
+                  ><button data-count="8">8</button
+                  ><button data-count="16">16</button></div
+                ><div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button><span data-time></span></div
+                ><p class="theory-line"
+                  >K = 2. Final r ≈ 0.923 for 4, 8, and 16 drummers.</p
+                ></div
+              >
+            </div></div
+          ></section
+        >
+        <section
+          class="slide laboratory"
+          id="slide-18"
+          data-title="Try your own rhythms"
+          ><div class="slide-content"
+            ><div class="simulation-heading"
+              ><div><h2>Try your own rhythms</h2></div
+              ><div
+                class="scenario-buttons"
+                role="group"
+                aria-label="Explorer examples"
+                ><button data-explore-preset="none">Pair K=0</button
+                ><button data-explore-preset="weak">K=0.3</button
+                ><button
+                  data-explore-preset="strong"
+                  class="selected"
+                  aria-pressed="true"
+                  >K=1.2</button
+                ><button data-explore-preset="group">8 K=2</button></div
+              ></div
+            >
+            <div class="demo explorer" data-demo="explorer">
+              <div class="explorer-main"
+                ><canvas
+                  data-circle
+                  data-order
+                  data-selectable
+                  aria-label="Interactive drummer simulation with adjustable tempo, phase, coupling, and group size"
+                ></canvas
+                ><div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button><span data-time></span></div
+              ></div>
+              <form class="explorer-controls" onsubmit="return false">
+                <label class="range-control"
+                  >Drummers <output id="explore-count-value">2</output
+                  ><input
+                    id="explore-count"
+                    type="range"
+                    min="2"
+                    max="16"
+                    step="1"
+                    value="2"
+                /></label>
+                <label class="range-control"
+                  >Coupling K <output id="explore-k-value">1.20 s⁻¹</output
+                  ><input
+                    id="explore-k"
+                    type="range"
+                    min="0"
+                    max="3"
+                    step="0.02"
+                    value="1.2"
+                /></label>
+                <label class="select-control"
+                  >Edit a drummer
+                  <select
+                    id="explore-drummer"
+                    aria-label="Choose a drummer to edit"
+                  ></select
+                ></label>
+                <label class="range-control"
+                  >Preferred tempo
+                  <output id="explore-bpm-value">60.0 BPM</output
+                  ><input
+                    id="explore-bpm"
+                    type="range"
+                    min="40"
+                    max="100"
+                    step="0.1"
+                    value="60"
+                /></label>
+                <label class="range-control"
+                  >Initial phase <output id="explore-phase-value">0°</output
+                  ><input
+                    id="explore-phase"
+                    type="range"
+                    min="0"
+                    max="360"
+                    step="0.1"
+                    value="0"
+                /></label>
+                <p class="control-note">Settings restart; reset pauses.</p>
+              </form>
+            </div></div
+          ></section
+        >
+        <section
+          class="slide explorer-plots"
+          id="slide-explorer-plots"
+          data-title="Tempo and phase over time"
+          ><div class="slide-content"
+            ><div class="stack"
+              ><h2>Tempo and phase over time</h2
+              ><div data-view="explorer"
+                ><div class="explorer-charts"
+                  ><figure
+                    ><figcaption>Actual tempo <span>BPM</span></figcaption
+                    ><canvas
+                      data-chart="tempo"
+                      aria-label="Explorer actual BPM over time"
+                    ></canvas></figure
+                  ><figure
+                    ><figcaption>Phase alignment <span>r</span></figcaption
+                    ><canvas
+                      data-chart="alignment"
+                      aria-label="Explorer phase alignment over time"
+                    ></canvas></figure
+                  ><figure class="pair-only"
+                    ><figcaption
+                      >Phase gap <span>unwrapped rad</span></figcaption
+                    ><canvas
+                      data-chart="gap"
+                      aria-label="Explorer pair phase gap over time"
+                    ></canvas></figure></div
+                ><div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button><span data-time></span></div
+                ><p data-theory class="theory-line"></p></div></div></div
+        ></section>
+        <section
+          class="slide observations"
+          id="slide-19"
+          data-title="What the simulations show"
+          ><div class="slide-content"
+            ><div class="stack narrow"
+              ><h2>What the simulations show</h2
+              ><ol class="findings">
+                <li
+                  ><span>01</span
+                  ><p
+                    >For two unequal tempos, stable locking needs K &gt; |Δ|.</p
+                  ></li
+                >
+                <li
+                  ><span>02</span
+                  ><p
+                    >A shared tempo can leave a fixed phase gap. Here, both
+                    drummers reach 63 BPM with a 31.6° gap.</p
+                  ></li
+                >
+                <li
+                  ><span>03</span
+                  ><p
+                    >A high value of r in one frame does not prove that the
+                    tempos agree.</p
+                  ></li
+                >
+              </ol></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide conclusion tone-ink"
+          id="slide-20"
+          data-title="How does a shared rhythm emerge?"
+          ><div class="slide-content"
+            ><div class="photo-layout"
+              ><div class="story"
+                ><h2>How does a shared rhythm emerge?</h2
+                ><p class="lead"
+                  >Each drummer responds to the current phase gap. For the pair,
+                  enough coupling lets that correction balance the preferred
+                  tempo difference. The gap settles, and the actual speeds
+                  agree.</p
+                ><p class="closing-limit"
+                  >This phase model assumes immediate, equal responses and omits
+                  noise, delays, and physical effort.</p
+                ><div class="source-links"
+                  ><a href="../kuramoto_drummers.ipynb">Notebook </a
+                  ><a href="../docs/report.pdf" target="_blank" rel="noopener"
+                    >Report </a
+                  ><button class="text-button" data-jump="24"
+                    >Sources &amp; scope</button
+                  ></div
+                ><button class="text-button appendix-link" data-jump="21"
+                  >Continue to the exact unequal-tempo solution</button
+                ></div
+              ><figure class="real-photo"
+                ><img
+                  src="images/djembes.jpg"
+                  width="1600"
+                  height="1191"
+                  alt="A group seated in a circle playing djembes outdoors"
+                  loading="lazy"
+                  decoding="async"
+                /><figcaption
+                  ><a
+                    href="https://commons.wikimedia.org/wiki/File:Djembes.jpg"
+                    target="_blank"
+                    rel="noopener"
+                    >Djembes · Wikimedia Commons</a
+                  ><br />Public domain · illustrative photograph</figcaption
+                ></figure
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide substitution"
+          id="slide-21"
+          data-title="An exact solution for different tempos"
+          ><div class="slide-content"
+            ><div class="stack narrow"
+              ><h2>An exact solution for different tempos</h2
+              ><p class="aside"
+                >Use 0 &lt; Δ &lt; K and 0 ≤ δ(0) &lt; π − arcsin(Δ/K).<br />This
+                is the continuous branch used in the notebook.</p
+              ><div class="equation-steps"
+                ><div
+                  ><math
+                    display="block"
+                    aria-label="Substitute u equal to tangent of half delta"
+                    ><mi>u</mi><mo>=</mo><mi>tan</mi
+                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac
+                    ><mo>,</mo><mspace width="1em" /><mi>sin</mi><mi>δ</mi
+                    ><mo>=</mo
+                    ><mfrac
+                      ><mrow><mn>2</mn><mi>u</mi></mrow
+                      ><mrow
+                        ><mn>1</mn><mo>+</mo
+                        ><msup><mi>u</mi><mn>2</mn></msup></mrow
+                      ></mfrac
+                    ></math
+                  ></div
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Replace delta dot and sine delta using the substitution"
+                    ><mfrac
+                      ><mrow
+                        ><mn>2</mn><mover><mi>u</mi><mo>˙</mo></mover></mrow
+                      ><mrow
+                        ><mn>1</mn><mo>+</mo
+                        ><msup><mi>u</mi><mn>2</mn></msup></mrow
+                      ></mfrac
+                    ><mo>=</mo><mi>Δ</mi><mo>−</mo
+                    ><mfrac
+                      ><mrow><mn>2</mn><mi>K</mi><mi>u</mi></mrow
+                      ><mrow
+                        ><mn>1</mn><mo>+</mo
+                        ><msup><mi>u</mi><mn>2</mn></msup></mrow
+                      ></mfrac
+                    ></math
+                  ><p>The chain rule gives δ̇ = 2u̇ / (1 + u²).</p></div
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Multiply through to get a quadratic differential equation"
+                    ><mover><mi>u</mi><mo>˙</mo></mover
+                    ><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
+                    ><mo>(</mo><msup><mi>u</mi><mn>2</mn></msup
+                    ><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mi>K</mi
+                    ><mi>u</mi></math
+                  ><p>Multiply through by 1 + u² and divide by two.</p></div
+                ></div
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide integration"
+          id="slide-22"
+          data-title="Factor the equation"
+          ><div class="slide-content"
+            ><div class="stack narrow"
+              ><h2>Factor the equation</h2
+              ><div class="equation-steps compact"
+                ><div
+                  ><math
+                    display="block"
+                    aria-label="Define the decay rate lambda and the two quadratic roots a and b"
+                    ><mtable columnalign="left"
+                      ><mtr
+                        ><mtd
+                          ><mi>λ</mi><mo>=</mo
+                          ><msqrt
+                            ><mrow
+                              ><msup><mi>K</mi><mn>2</mn></msup
+                              ><mo>−</mo><msup><mi>Δ</mi><mn>2</mn></msup></mrow
+                            ></msqrt
+                          ></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mi>a</mi><mo>=</mo
+                          ><mfrac
+                            ><mrow><mi>K</mi><mo>−</mo><mi>λ</mi></mrow
+                            ><mi>Δ</mi></mfrac
+                          ><mo>,</mo><mspace width="1em" /><mi>b</mi><mo>=</mo
+                          ><mfrac
+                            ><mrow><mi>K</mi><mo>+</mo><mi>λ</mi></mrow
+                            ><mi>Δ</mi></mfrac
+                          ></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
+                  ><math display="block" aria-label="Factor the quadratic"
+                    ><mover><mi>u</mi><mo>˙</mo></mover
+                    ><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
+                    ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo
+                    ><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></math
+                  ><p
+                    >The roots come from Δu² − 2Ku + Δ = 0.<br />λ is a positive
+                    rate (s⁻¹); a and b are dimensionless.</p
+                  ></div
+                ></div
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide partial-fractions"
+          id="slide-partial-fractions"
+          data-title="Separate and integrate"
+          ><div class="slide-content"
+            ><div class="stack"
+              ><h2>Separate and integrate</h2
+              ><div class="equation-steps compact"
+                ><div class="derivation-step"
+                  ><math
+                    class="partial-fractions"
+                    display="block"
+                    aria-label="Separate the variables and use this partial fraction identity"
+                    ><mtable columnalign="left"
+                      ><mtr
+                        ><mtd
+                          ><mfrac
+                            ><mn>1</mn
+                            ><mrow
+                              ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo
+                              ><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi
+                              ><mo>)</mo></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mn>1</mn
+                            ><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                          ><mo>(</mo
+                          ><mfrac
+                            ><mn>1</mn
+                            ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow></mfrac
+                          ><mo>−</mo
+                          ><mfrac
+                            ><mn>1</mn
+                            ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                          ><mo>)</mo></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
+                  ><p
+                    >Move du / ((u − a)(u − b)) to the left and Δ dt / 2 to the
+                    right.</p
+                  ></div
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Integrate the separated equation"
+                    ><mfrac
+                      ><mn>1</mn
+                      ><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                    ><mi>ln</mi><mo>|</mo
+                    ><mfrac
+                      ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow
+                      ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                    ><mo>|</mo><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
+                    ><mi>t</mi><mo>+</mo><mi>C</mi></math
+                  ><p
+                    >Since a − b = −2λ / Δ, the logarithm equals −λt plus a
+                    constant.</p
+                  ></div
+                ></div
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide recovery"
+          id="slide-23"
+          data-title="Recover both phases"
+          ><div class="slide-content"
+            ><div class="stack narrow"
+              ><h2>Recover both phases</h2
+              ><div class="equation-steps compact"
+                ><div
+                  ><math
+                    display="block"
+                    aria-label="The initial value fixes q as an exponentially decaying ratio"
+                    ><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
+                    ><mfrac
+                      ><mrow
+                        ><msub><mi>u</mi><mn>0</mn></msub
+                        ><mo>−</mo><mi>a</mi></mrow
+                      ><mrow
+                        ><msub><mi>u</mi><mn>0</mn></msub
+                        ><mo>−</mo><mi>b</mi></mrow
+                      ></mfrac
+                    ><msup
+                      ><mi>e</mi
+                      ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                    ></math
+                  ><p
+                    >u₀ = tan(δ(0)/2) fixes the initial sign. An already-stable
+                    gap stays constant.</p
+                  ></div
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Solve u minus a equals q times u minus b for u"
+                    ><mfrac
+                      ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow
+                      ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                    ><mo>=</mo><mi>q</mi><mo>⇒</mo><mi>u</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mi>q</mi></mrow
+                      ><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac
+                    ></math
+                  ><p>Collect u in u − a = q(u − b).</p></div
+                ><div class="derivation-step"
+                  ><math
+                    display="block"
+                    aria-label="Recover delta as twice the arctangent of a minus b q over one minus q"
+                    ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn
+                    ><mi>arctan</mi><mo>(</mo
+                    ><mfrac
+                      ><mrow
+                        ><mi>a</mi><mo>−</mo><mi>b</mi><mi>q</mi><mo>(</mo
+                        ><mi>t</mi><mo>)</mo></mrow
+                      ><mrow
+                        ><mn>1</mn><mo>−</mo><mi>q</mi><mo>(</mo><mi>t</mi
+                        ><mo>)</mo></mrow
+                      ></mfrac
+                    ><mo>)</mo></math
+                  ><math
+                    display="block"
+                    aria-label="Recover the two phases: initial average plus average angular velocity times time, minus or plus half the gap"
+                    ><msub
+                      ><mi>θ</mi
+                      ><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub
+                    ><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub
+                    ><mo>+</mo><mi>Ω</mi><mi>t</mi><mo>∓</mo
+                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac></math
+                  ><p
+                    >q → 0, so δ approaches the stable gap.<br />As K approaches
+                    |Δ|, λ shrinks and convergence slows.</p
+                  ></div
+                ></div
+              ><button class="text-button" data-jump="13"
+                >Return to the error comparison</button
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide references"
+          id="slide-24"
+          data-title="Sources and limits"
+          ><div class="slide-content"
+            ><div class="stack narrow"
+              ><h2>Sources and limits</h2
+              ><p class="lead"
+                >Numerical findings come from the notebook and report.</p
+              ><div class="source-list"
+                ><p
+                  ><a href="../kuramoto_drummers.ipynb"
+                    >kuramoto_drummers.ipynb
+                  </a></p
+                ><p
+                  ><a href="../docs/report.pdf" target="_blank" rel="noopener"
+                    >Project report
+                  </a></p
+                ><p
+                  ><a
+                    href="https://doi.org/10.1016/S0167-2789(00)00094-4"
+                    target="_blank"
+                    rel="noopener"
+                    >Strogatz (2000), Physica D 143, 1–20
+                  </a></p
+                ><p
+                  ><a
+                    href="https://doi.org/10.1103/RevModPhys.77.137"
+                    target="_blank"
+                    rel="noopener"
+                    >Acebrón et al. (2005), Rev. Mod. Phys. 77, 137–185
+                  </a></p
+                ></div
+              ><p class="aside"
+                >Live demos use RK4, h = 0.02 s. The pair’s threshold does not
+                apply to every group.</p
+              ><button class="text-button" data-jump="1"
+                >Back to the beginning</button
+              ></div
+            ></div
+          ></section
+        >
+      </div>
+    </main>
+
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <noscript
+      ><p class="notice"
+        >Enable JavaScript to navigate the slides and run the simulations.</p
+      ></noscript
+    >
+  </body>
 </html>
