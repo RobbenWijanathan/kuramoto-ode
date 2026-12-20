@@ -505,6 +505,24 @@ strong {
 .drummer-two {
   color: var(--plot-2);
 }
+.slide.cover {
+  padding-bottom: 86px;
+}
+.presenters {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 22px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.presenter-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
 .cover .split {
   grid-template-columns: 1.12fr 0.88fr;
 }
@@ -1847,6 +1865,13 @@ figcaption span {
   }
 }
 @media (max-width: 600px) and (max-height: 650px) {
+  .cover h1 {
+    font-size: clamp(56px, 12vw, 64px);
+  }
+  .hero-demo canvas[data-circle] {
+    height: 145px;
+    min-height: 0;
+  }
   .recovery .text-button {
     margin-top: 10px;
   }
