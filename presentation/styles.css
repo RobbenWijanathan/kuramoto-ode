@@ -590,7 +590,8 @@ math[display="block"] {
   min-width: 0;
   max-width: 100%;
 }
-.equation-steps p {
+.equation-steps p,
+.rk-equations p {
   font-size: clamp(14px, 1.1vw, 18px);
   line-height: 1.45;
   color: var(--muted);
@@ -1248,7 +1249,8 @@ figcaption span {
   .large math {
     font-size: 29px;
   }
-  .equation-steps p {
+  .equation-steps p,
+  .rk-equations p {
     font-size: 13px;
   }
   .split {
@@ -1417,7 +1419,8 @@ figcaption span {
     line-height: 1.45;
   }
   .aside,
-  .equation-steps p {
+  .equation-steps p,
+  .rk-equations p {
     font-size: 12px;
     line-height: 1.45;
   }
@@ -1880,6 +1883,49 @@ figcaption span {
     margin-top: 8px;
     padding-top: 6px;
   }
+  .subtract math,
+  .mean-phase math,
+  .threshold math,
+  .recovery math {
+    margin-block: 5px;
+  }
+  .subtract .equation-steps > div + div,
+  .mean-phase .equation-steps > div + div,
+  .threshold .equation-steps > div + div,
+  .recovery .equation-steps > div + div {
+    margin-top: 6px;
+    padding-top: 4px;
+  }
+  .equation-steps p,
+  .rk-equations p {
+    margin-top: 4px;
+  }
+  .equation-steps math + math {
+    margin-top: 8px;
+  }
+  .mean-phase h2,
+  .runge-kutta h2 {
+    margin-bottom: 8px;
+  }
+  .mean-phase math {
+    font-size: 23px;
+  }
+  .rk-equations math {
+    margin-block: 5px;
+  }
+  .threshold math {
+    font-size: 22px;
+  }
+  .threshold .equation-steps > div + div {
+    margin-top: 4px;
+    padding-top: 3px;
+  }
+  .model-equations .explanation {
+    line-height: 1.4;
+  }
+  .model-equations .definitions {
+    margin-top: 6px;
+  }
   .subtract .demo canvas[data-circle] {
     height: 105px;
   }
@@ -1939,6 +1985,7 @@ figcaption span {
   }
   .aside,
   .equation-steps p,
+  .rk-equations p,
   .explanation {
     font-size: 12px;
   }
@@ -1947,11 +1994,33 @@ figcaption span {
   .rk-equations math,
   .large math {
     font-size: 23px;
-    margin-block: 6px;
+    margin-block: 4px;
   }
   .equation-steps > div + div {
-    margin-top: 7px;
-    padding-top: 5px;
+    margin-top: 5px;
+    padding-top: 3px;
+  }
+  .equation-steps p,
+  .rk-equations p {
+    margin-top: 4px;
+  }
+  .equation-steps math + math {
+    margin-top: 8px;
+  }
+  .subtract h2,
+  .mean-phase h2,
+  .threshold h2 {
+    margin-bottom: 10px;
+  }
+  .subtract .aside {
+    margin-bottom: 6px;
+  }
+  .subtract math {
+    font-size: 22px;
+    margin-block: 3px;
+  }
+  .mean-phase math {
+    font-size: 21px;
   }
   .hero-demo canvas[data-circle],
   .demo canvas[data-circle],
@@ -2132,16 +2201,17 @@ figcaption span {
   }
   .substitution h2 {
     max-width: none;
+    font-size: 24px;
   }
   .substitution .aside {
     margin-bottom: 4px;
   }
   .substitution .equation-steps > div + div {
-    margin-top: 7px;
-    padding-top: 5px;
+    margin-top: 5px;
+    padding-top: 3px;
   }
   .substitution math {
-    margin-block: 3px;
+    margin-block: 2px;
   }
   .recovery .equation-steps {
     display: grid;

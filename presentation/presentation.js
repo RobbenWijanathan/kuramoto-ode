@@ -619,7 +619,7 @@
       ctx.fillText("π", x(Math.PI), bottom + 20);
       ctx.fillText("Phase gap δ (rad)", (left + right) / 2, h - 8);
       ctx.textAlign = "left";
-      ctx.fillText("Gap speed δ̇ (rad/s)", left, 10);
+      ctx.fillText("Gap speed δ′ (rad/s)", left, 10);
     },
   );
   function updateCondition() {
