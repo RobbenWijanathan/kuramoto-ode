@@ -9,9 +9,7 @@ Each point represents a drummer: its angle is phase and its speed is tempo. The 
 ## Start here
 
 - [Notebook](kuramoto_drummers.ipynb): the executed mathematical analysis, numerical methods, plots, and experiments.
-- [Report](docs/report.pdf) and [Typst source](docs/report.typ): the model, results, and limitations.
 - [Interactive presentation](https://kuramoto-ode-presentation.vercel.app/): 30 slides with live simulations and audience controls.
-- [Learning guide](docs/presentation-guide.typ): a beginner-friendly explanation of the whole project, including why the equations work, worked examples, checks for understanding, and a map to every slide. Compile it locally to read the PDF.
 
 The main finding: **equal tempo does not require identical beat times**. With strong coupling, the 60/66 BPM pair reaches 63 BPM with a fixed phase gap of about 31.6 degrees. A large phase-alignment value in one frame does not establish lasting synchronization.
 
@@ -38,18 +36,7 @@ python -m pip install -r requirements.txt
 
 Open the notebook from the project root and choose **Restart Kernel and Run All**. It regenerates the figures and animation in `assets/`, along with `assets/results.json`. Saving the animation takes a few minutes. Pillow is installed with Matplotlib; no video encoder is required.
 
-Keep the default inputs to reproduce the included report. Its tables and the presentation guide read the saved JSON results. Live browser experiments do not change those files.
-
-## Compile the documents
-
-With Typst installed, run these commands from the project root:
-
-```powershell
-typst compile --root . docs/report.typ docs/report.pdf
-typst compile --root . docs/presentation-guide.typ docs/presentation-guide.pdf
-```
-
-The main report PDF is included for easy reading. The generated guide PDF is ignored by Git; its Typst source is retained.
+The notebook saves numerical results in `assets/results.json`. Live browser experiments do not change those files.
 
 ## Check the presentation
 
@@ -65,10 +52,9 @@ These checks compare the browser model with the notebook's saved results, verify
 
 ```text
 kuramoto_drummers.ipynb   complete, executed project
-docs/                    report, learning guide, supporting diagrams, and report PDF
 assets/                  five SVG figures, animation, and numerical results
 presentation/            HTML, CSS, JavaScript, tests, fonts, and photographs
 requirements.txt         NumPy and Matplotlib
 ```
 
-The notebook, report, and guide state the model's assumptions and academic references. The exact pair solution has a restricted domain; numerical simulations also cover drifting cases and groups. The pair's locking threshold is not a universal threshold for larger groups.
+The notebook states the model's assumptions and academic references. The exact pair solution has a restricted domain; numerical simulations also cover drifting cases and groups. The pair's locking threshold is not a universal threshold for larger groups.

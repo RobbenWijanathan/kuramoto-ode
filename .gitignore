@@ -11,5 +11,5 @@ tmp/
 .DS_Store
 Thumbs.db
 
-# Generated companion guide; retain its editable Typst source
-docs/presentation-guide.pdf
+# Local project documents
+/docs/
