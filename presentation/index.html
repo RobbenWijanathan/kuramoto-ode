@@ -17,11 +17,12 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=18" />
     <script defer src="kuramoto.js"></script>
+    <script defer src="synchronization.js"></script>
     <script defer src="navigation.js"></script>
     <script defer src="sound.js?v=4"></script>
-    <script defer src="presentation.js?v=7"></script>
+    <script defer src="presentation.js?v=11"></script>
   </head>
   <body>
     <div class="navigation-reveal">
@@ -697,10 +698,11 @@
                   >
                 </div>
               </div>
-              <div class="condition-visual"
+              <div class="condition-visual" data-demo="condition"
                 ><canvas
                   id="condition-chart"
-                  aria-label="Gap speed versus phase gap. A stable fixed gap appears when K exceeds the natural speed difference"
+                  data-circle
+                  aria-label="Gap speed versus phase gap. The moving point shows the simulated pair; fixed gaps occur where the curve crosses zero"
                 ></canvas>
                 <label class="range-control"
                   >Coupling K <output id="condition-k-value">1.20 s⁻¹</output
@@ -713,16 +715,14 @@
                     value="1.2"
                     aria-label="Coupling for the locking condition"
                 /></label>
-                <p id="condition-result" class="theory-line"></p>
+                <div class="transport"
+                  ><button data-play>Pause</button
+                  ><button data-reset>Reset</button><span data-time></span
+                ></div>
               </div>
             </div>
-            <p class="explanation"
-              >Here |Δ| = 0.6283 rad/s. The slope g′(δ) = −K cos δ is negative
-              at δₛ (stable), positive at δᵤ = π − δₛ (unstable). Equality gives
-              slow, one-sided attraction.</p
-            ></div
-          ></section
-        >
+            <div data-view="condition"><div data-sync></div></div></div
+        ></section>
         <section
           class="slide locked-result tone-signal"
           id="slide-10"
@@ -1255,6 +1255,7 @@
                 ><div class="transport"
                   ><button data-play>Pause</button
                   ><button data-reset>Reset</button><span data-time></span></div
+                ><div data-sync></div
               ></div>
               <form class="explorer-controls" onsubmit="return false">
                 <label class="range-control"
@@ -1306,7 +1307,7 @@
                     value="0"
                 /></label>
                 <p class="control-note"
-                  >Edit one drummer at a time. Graphs follow; Reset pauses.</p
+                  >Edits restart the clock; Reset pauses.</p
                 >
               </form>
             </div></div
@@ -1733,6 +1734,31 @@
       </div>
     </main>
 
+    <template id="sync-template">
+      <div class="sync-readout">
+        <p class="sync-heading"
+          ><strong data-sync-status role="status"></strong
+          ><span data-sync-result></span
+        ></p>
+        <p class="sync-copy"
+          ><span data-sync-observation></span> <span data-sync-theory></span
+        ></p>
+        <details class="sync-details">
+          <summary>How we decide</summary>
+          <div class="sync-notes" tabindex="0">
+            <p data-sync-rule></p>
+            <p data-sync-window></p>
+            <p data-sync-reason></p>
+            <p
+              >“Synchronizing” means the average BPM gap fell by at least 5%
+              over the last second compared with the previous second. It does
+              not promise lasting agreement. “Not Yet Settled” means no passing
+              window has been observed yet.</p
+            >
+          </div>
+        </details>
+      </div>
+    </template>
     <p class="sr-only" id="announcement" aria-live="polite"></p>
     <p class="notice" id="notice" role="status" hidden></p>
     <noscript

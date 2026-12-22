@@ -291,7 +291,13 @@
     ctx.setLineDash([]);
   }
 
-  // A demo owns just its settings, phase vector, simulation time, and recent plot history.
+  document.querySelectorAll("[data-sync]").forEach((element) => {
+    element.append(
+      document.getElementById("sync-template").content.cloneNode(true),
+    );
+  });
+
+  // A demo owns its settings, phases, time, and recent plot history.
   class Demo {
     constructor(element, config) {
       this.element = element;
@@ -308,6 +314,8 @@
       this.selected = 0;
       this.defaultPlaying = config.playing !== false && !reducedMotion;
       this.stopAt = config.stopAt || 60;
+      this.drawDiagram = config.draw || circle;
+      this.monitored = this.findAll("[data-sync]").length > 0;
       this.circle = new Surface(
         element.querySelector("[data-circle]"),
         (surface) => this.drawCircle(surface),
@@ -365,6 +373,13 @@
       this.lastSample = 0;
       this.history = [];
       this.playing = playing;
+      if (this.monitored) {
+        this.sync = new window.KuramotoSync.SyncMonitor(
+          this.config.bpm,
+          this.config.K,
+        );
+        this.sync.observe(0, this.theta);
+      }
       this.record();
       this.render(true);
     }
@@ -399,6 +414,7 @@
         offset += 0.02;
         this.time += 0.02;
         this.accumulator -= 0.02;
+        if (this.sync) this.sync.observe(this.time, this.theta);
         if (this.time - this.lastSample >= 0.099) {
           this.lastSample = this.time;
           this.record();
@@ -415,9 +431,10 @@
 
     drawCircle(surface) {
       if (!this.theta) return;
-      circle(surface, this.theta, {
+      this.drawDiagram(surface, this.theta, {
         ...this.options,
         selected: this.selectable ? this.selected : null,
+        config: this.config,
       });
     }
 
@@ -467,7 +484,77 @@
       this.findAll("[data-theory]").forEach((label) => {
         label.textContent = theoryText(this.config);
       });
+      if (this.sync) updateSync(this);
     }
+  }
+
+  function syncExplanation(config, theory) {
+    const { pair, commonBpm, requiredBpm, limitBpm } = theory;
+    if (pair) {
+      const comparison = theory.impossible
+        ? "<"
+        : pair.regime === "locked"
+          ? ">"
+          : "≈";
+      const condition = `K ${comparison} |Δ| = ${pair.critical.toFixed(4)} s⁻¹`;
+      if (theory.impossible)
+        return {
+          short: `Theory: ${condition}; no fixed gap is possible.`,
+          reason:
+            "For a pair, δ′ = Δ − K sin δ. Since |sin δ| ≤ 1, K < |Δ| keeps the gap moving at every angle. A lasting shared tempo is impossible, even when the difference is briefly tiny.",
+        };
+      if (pair.regime === "neutral")
+        return {
+          short:
+            "Theory: equal preferred BPM, K = 0; the gap stays fixed without attraction.",
+          reason:
+            "The preferred tempos are equal and coupling is zero. Both phases move at the same speed from the start. Any initial phase gap stays constant; no interaction brings the beats closer.",
+        };
+      if (pair.regime === "boundary" || pair.regime === "drifting")
+        return {
+          short: `Theory: ${condition}; near-boundary locking can be slow and fragile.`,
+          reason:
+            "At K = |Δ| a fixed gap exists, but the slope there is zero. Attraction is one-sided, so this is not robust stable locking. A short, nearly motionless interval is not proof that the gap will remain fixed.",
+        };
+      return {
+        short: `Theory: ${condition}; a stable gap exists.`,
+        reason: `The stable gap is δₛ = arcsin(Δ/K) = ${((pair.lag * 180) / Math.PI).toFixed(1)}°. The slope g′(δₛ) = −K cos δₛ is negative, so small gap errors are corrected. The other fixed gap is unstable; starting exactly there is an exception. If the pair locks, its shared tempo is ${commonBpm.toFixed(1)} BPM.`,
+      };
+    }
+    return {
+      short: theory.impossible
+        ? `Theory: needed correction ${requiredBpm.toFixed(2)} > limit ${limitBpm.toFixed(2)} BPM; no shared tempo for all.`
+        : `Theory: needed correction ${requiredBpm.toFixed(2)} ≤ limit ${limitBpm.toFixed(2)} BPM; locking is not guaranteed.`,
+      reason: `If all drummers lock, the shared tempo must be their mean preferred tempo, ${commonBpm.toFixed(1)} BPM: opposite sine responses cancel. Each drummer can change speed by at most 60K(N−1)/(2πN) BPM, because the self-term is zero and every sine is between −1 and 1. The largest needed correction is ${requiredBpm.toFixed(2)} BPM; the limit is ${limitBpm.toFixed(2)} BPM. Exceeding this limit rules out full locking. Passing this necessary check alone does not prove that a group will lock; initial phases also affect its motion.`,
+    };
+  }
+
+  function updateSync(demo) {
+    const result = demo.sync.result;
+    const theory = syncExplanation(demo.config, demo.sync.prediction);
+    const { RULE } = window.KuramotoSync;
+    demo.findAll("[data-sync]").forEach((element) => {
+      const status = element.querySelector("[data-sync-status]");
+      if (status.textContent !== result.status)
+        status.textContent = result.status;
+      element.dataset.state = result.status;
+      element.querySelector("[data-sync-result]").textContent =
+        result.status === "Settled"
+          ? `≈${result.since.toFixed(1)} s to settle · shared ≈${result.sharedBpm.toFixed(1)} BPM`
+          : "";
+      const observation =
+        result.status === "Not Yet Settled" || result.status === "Synchronizing"
+          ? `no settled window in ${result.time.toFixed(1)} s`
+          : `${result.time.toFixed(1)} s`;
+      element.querySelector("[data-sync-observation]").textContent =
+        `Observed: ${observation} · BPM gap ${result.spread.toFixed(3)}.`;
+      element.querySelector("[data-sync-theory]").textContent = theory.short;
+      element.querySelector("[data-sync-reason]").textContent = theory.reason;
+      element.querySelector("[data-sync-rule]").textContent =
+        `Settled means the fastest and slowest actual BPMs differ by ≤ ${RULE.bpm.toFixed(2)}, and every unwrapped phase gap varies by ≤ ${RULE.phase.toFixed(2)} rad (about 1.1°), throughout ${RULE.seconds} simulated seconds. We check every 0.02 s. The settling time is the start of the first passing window, confirmed ${RULE.seconds} s later. This finite check is not proof of future behavior.`;
+      element.querySelector("[data-sync-window]").textContent =
+        `Over the last ${Math.min(RULE.seconds, result.duration).toFixed(1)} s: largest BPM gap ${result.maxSpread.toFixed(4)}; largest phase-gap change ${result.phaseMotion.toFixed(4)} rad.`;
+    });
   }
 
   function theoryText(config) {
@@ -489,6 +576,7 @@
   const lag = M.pairTheory(PAIR.bpm, PAIR.K).lag;
   const configs = {
     hero: { ...PAIR, K: 0, stopAt: Infinity },
+    condition: { ...PAIR, draw: conditionDiagram, stopAt: Infinity },
     phase: { bpm: [60], phases: [0], K: 0, stopAt: Infinity },
     listening: PAIR,
     gap: { ...PAIR, playing: false },
@@ -505,7 +593,7 @@
     demos[name] = new Demo(element, configs[name]);
   });
 
-  // Two small static diagrams: the drifting beat grid and the gap's phase line.
+  // Beat grid and the gap's phase line.
   const beats = new Surface(
     document.getElementById("beat-timeline"),
     (surface) => {
@@ -553,92 +641,108 @@
     },
   );
 
-  let conditionK = 1.2;
-  const condition = new Surface(
-    document.getElementById("condition-chart"),
-    (surface) => {
-      if (!surface.begin()) return;
-      const { ctx, width: w, height: h } = surface;
-      const COLORS = surface.colors,
-        INK = surface.ink,
-        MUTED = surface.muted;
-      const left = 43,
-        right = w - 15,
-        top = 25,
-        bottom = h - 43;
-      const delta = M.toOmega([60, 66])[1] - M.toOmega([60, 66])[0];
-      const x = (angle) => left + ((angle + Math.PI) / M.TAU) * (right - left);
-      const y = (value) => bottom - ((value + 1.1) / 3.4) * (bottom - top);
-      ctx.strokeStyle = surface.line;
-      for (const value of [-1, 0, 1, 2]) {
-        ctx.beginPath();
-        ctx.moveTo(left, y(value));
-        ctx.lineTo(right, y(value));
-        ctx.stroke();
-        ctx.fillStyle = MUTED;
-        ctx.textAlign = "right";
-        ctx.fillText(String(value), left - 9, y(value));
-      }
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 1;
+  function conditionDiagram(surface, theta, { config }) {
+    const conditionK = config.K;
+    if (!surface.begin()) return;
+    const { ctx, width: w, height: h } = surface;
+    const COLORS = surface.colors,
+      INK = surface.ink,
+      MUTED = surface.muted;
+    const compact = w < 260;
+    ctx.font = `${compact ? 10 : 12}px "Commit Mono", monospace`;
+    const left = compact ? 28 : 43,
+      right = w - 15,
+      top = 25,
+      bottom = h - 43;
+    const omega = M.toOmega(config.bpm);
+    const delta = omega[1] - omega[0];
+    const x = (angle) => left + ((angle + Math.PI) / M.TAU) * (right - left);
+    const y = (value) => bottom - ((value + 1.1) / 3.4) * (bottom - top);
+    ctx.strokeStyle = surface.line;
+    for (const value of [-1, 0, 1, 2]) {
       ctx.beginPath();
-      ctx.moveTo(left, y(0));
-      ctx.lineTo(right, y(0));
+      ctx.moveTo(left, y(value));
+      ctx.lineTo(right, y(value));
       ctx.stroke();
-      ctx.strokeStyle = COLORS[0];
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i <= 300; i++) {
-        const angle = -Math.PI + (M.TAU * i) / 300;
-        if (i === 0)
-          ctx.moveTo(x(angle), y(delta - conditionK * Math.sin(angle)));
-        else ctx.lineTo(x(angle), y(delta - conditionK * Math.sin(angle)));
-      }
-      ctx.stroke();
-      if (conditionK >= delta) {
-        const stable = Math.asin(Math.min(1, delta / conditionK));
-        const unstable = Math.PI - stable;
-        [stable, unstable].forEach((angle, i) => {
-          ctx.beginPath();
-          ctx.arc(x(angle), y(0), 5, 0, M.TAU);
-          ctx.fillStyle = i === 0 ? surface.accent : surface.page;
-          ctx.fill();
-          ctx.strokeStyle = surface.accent;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-        });
-        ctx.fillStyle = surface.accent;
-        ctx.textAlign = "center";
-        ctx.fillText("stable", x(stable), y(0) + 23);
-      }
       ctx.fillStyle = MUTED;
-      ctx.font = '12px "Commit Mono", monospace';
+      ctx.textAlign = "right";
+      ctx.fillText(String(value), left - 9, y(value));
+    }
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(left, y(0));
+    ctx.lineTo(right, y(0));
+    ctx.stroke();
+    ctx.strokeStyle = COLORS[0];
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i <= 300; i++) {
+      const angle = -Math.PI + (M.TAU * i) / 300;
+      if (i === 0)
+        ctx.moveTo(x(angle), y(delta - conditionK * Math.sin(angle)));
+      else ctx.lineTo(x(angle), y(delta - conditionK * Math.sin(angle)));
+    }
+    ctx.stroke();
+    if (conditionK >= delta) {
+      const stable = Math.asin(Math.min(1, delta / conditionK));
+      const unstable = Math.PI - stable;
+      [stable, unstable].forEach((angle, i) => {
+        ctx.beginPath();
+        ctx.arc(x(angle), y(0), 5, 0, M.TAU);
+        ctx.fillStyle = i === 0 ? surface.accent : surface.page;
+        ctx.fill();
+        ctx.strokeStyle = surface.accent;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      });
+      ctx.fillStyle = surface.accent;
       ctx.textAlign = "center";
-      ctx.fillText("−π", x(-Math.PI), bottom + 20);
-      ctx.fillText("0", x(0), bottom + 20);
-      ctx.fillText("π", x(Math.PI), bottom + 20);
-      ctx.fillText("Phase gap δ (rad)", (left + right) / 2, h - 8);
-      ctx.textAlign = "left";
-      ctx.fillText("Gap speed δ′ (rad/s)", left, 10);
-    },
-  );
-  function updateCondition() {
-    document.getElementById("condition-k-value").textContent =
-      `${conditionK.toFixed(2)} s⁻¹`;
-    const theory = M.pairTheory([60, 66], conditionK);
-    document.getElementById("condition-result").textContent =
-      theory.regime === "locked"
-        ? `A stable gap exists: ${((theory.lag * 180) / Math.PI).toFixed(1)}°. Nearby errors are corrected.`
-        : theory.regime === "boundary"
-          ? "At the boundary: slow and fragile."
-          : "No zero crossing. The gap cannot settle.";
-    condition.draw(condition);
+      ctx.fillText(
+        conditionK === delta ? "boundary" : "stable",
+        x(stable),
+        y(0) + 23,
+      );
+    }
+    const gap = M.wrap(theta[1] - theta[0]);
+    const speed = delta - conditionK * Math.sin(gap);
+    ctx.strokeStyle = surface.accent;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x(gap), y(0));
+    ctx.lineTo(x(gap), y(speed));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(x(gap), y(speed), 5, 0, M.TAU);
+    ctx.fillStyle = surface.accent;
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillText(
+      "now",
+      Math.max(left + 15, Math.min(right - 15, x(gap))),
+      y(speed) - 14,
+    );
+    ctx.fillStyle = MUTED;
+    ctx.font = `${compact ? 10 : 12}px "Commit Mono", monospace`;
+    ctx.textAlign = "center";
+    ctx.fillText("−π", x(-Math.PI), bottom + 20);
+    ctx.fillText("0", x(0), bottom + 20);
+    ctx.fillText("π", x(Math.PI), bottom + 20);
+    ctx.fillText(
+      compact ? "δ (rad)" : "Phase gap δ (rad)",
+      (left + right) / 2,
+      h - 8,
+    );
+    ctx.textAlign = "left";
+    ctx.fillText(compact ? "δ′ (rad/s)" : "Gap speed δ′ (rad/s)", left, 10);
   }
   document.getElementById("condition-k").addEventListener("input", (event) => {
-    conditionK = Number(event.target.value);
-    updateCondition();
+    const K = Number(event.target.value);
+    document.getElementById("condition-k-value").textContent =
+      `${K.toFixed(2)} s⁻¹`;
+    demos.condition.configure({ ...PAIR, K });
   });
-  updateCondition();
 
   // One visible Euler/RK4 step, with the exact same pair as the verified benchmark.
   class NumericalDemo {
@@ -1084,6 +1188,13 @@
   // The track moves by one viewport. Simulation state stays with each demo.
   const track = document.querySelector(".slide-track");
   const deck = document.getElementById("deck");
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest(".sync-details")) {
+      document.querySelectorAll(".sync-details[open]").forEach((details) => {
+        details.open = false;
+      });
+    }
+  });
   const navigation = document.querySelector(".navigation-reveal");
   const navigationToggle = navigation.querySelector(".navigation-toggle");
   function showNavigation(open) {
@@ -1172,6 +1283,9 @@
     beatSound.stop();
     showNavigation(false);
     showPicker(false);
+    document.querySelectorAll(".sync-details[open]").forEach((details) => {
+      details.open = false;
+    });
     pickerButtons.forEach((button, i) => {
       if (i === slideIndex) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
@@ -1238,6 +1352,10 @@
     "wheel",
     (event) => {
       if (event.ctrlKey || event.metaKey) return;
+      if (event.target.closest(".sync-notes")) {
+        wheelGesture.block(performance.now());
+        return;
+      }
       if (event.target.closest(".slide-picker")) {
         event.preventDefault();
         const unit =
@@ -1271,7 +1389,8 @@
       touch = null;
       return;
     }
-    if (event.target.closest("input,select,button,a,label")) return;
+    if (event.target.closest("input,select,button,a,label,summary,.sync-notes"))
+      return;
     touch = {
       id: event.pointerId,
       x: event.clientX,
@@ -1338,6 +1457,16 @@
     button.querySelector("span").textContent = on ? "Exit" : "Fullscreen";
   });
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      const details = document.querySelector(
+        ".slide.active .sync-details[open]",
+      );
+      if (details) {
+        details.open = false;
+        details.querySelector("summary").focus();
+        return;
+      }
+    }
     if (event.target.closest(".slide-picker")) {
       if (event.key === "Escape") {
         slides[slideIndex]
@@ -1351,12 +1480,13 @@
       event.ctrlKey ||
       event.metaKey ||
       event.altKey ||
-      event.target.closest("input,select,textarea")
+      event.target.closest("input,select,textarea,.sync-details[open]")
     )
       return;
     const forward = ["ArrowRight", "ArrowDown", "PageDown"].includes(event.key);
     const backward = ["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key);
-    const space = event.code === "Space" && !event.target.closest("button,a");
+    const space =
+      event.code === "Space" && !event.target.closest("button,a,summary");
     if (
       forward ||
       backward ||
