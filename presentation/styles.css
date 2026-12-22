@@ -750,6 +750,61 @@ math[display="block"] {
   margin-inline: auto;
   width: 100%;
 }
+.solution-box {
+  border: 1px solid var(--accent);
+  padding: clamp(8px, 1.4vw, 22px);
+  margin-block: 14px;
+}
+.working .aside {
+  max-width: none;
+}
+.working .text-button {
+  margin-top: 12px;
+}
+.working .equation-steps p {
+  margin-top: 0;
+}
+@media (max-width: 430px) {
+  .working .compact math.long-equation {
+    font-size: 4.45vw;
+  }
+  .working .solution-box math.long-equation {
+    font-size: 4.1vw;
+  }
+}
+@media (max-height: 700px) {
+  .working .compact math {
+    margin-block: 4px;
+    font-size: 22px;
+  }
+  .working .equation-steps > div + div {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+  .working .aside,
+  .working h2 {
+    margin-bottom: 8px;
+  }
+}
+@media (min-width: 601px) and (max-height: 560px) {
+  .working .stack {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    column-gap: 4%;
+    align-content: center;
+  }
+  .working .stack > * {
+    grid-column: 1;
+  }
+  .working .stack > .compact {
+    grid-column: 2;
+    grid-row: 1 / 6;
+    align-self: center;
+  }
+  .working .compact math {
+    font-size: 20px;
+  }
+}
 .accuracy .split {
   grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
   gap: 5%;

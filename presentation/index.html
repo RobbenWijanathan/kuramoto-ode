@@ -17,7 +17,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=21" />
+    <link rel="stylesheet" href="styles.css?v=23" />
     <script defer src="kuramoto.js"></script>
     <script defer src="synchronization.js"></script>
     <script defer src="navigation.js"></script>
@@ -784,10 +784,10 @@
           data-part="The general solution"
           class="slide mean-phase tone-ink"
           id="slide-8"
-          data-title="Recover the two phases"
+          data-title="Mean phase and gap"
           ><div class="slide-content"
             ><div class="stack narrow"
-              ><h2>Recover the two phases</h2>
+              ><h2>Mean phase and gap</h2>
               <div class="equation-steps">
                 <div
                   ><math
@@ -800,10 +800,7 @@
                         ><mo>+</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow
                       ><mn>2</mn></mfrac
                     ></math
-                  ><p
-                    >1. Back to two drummers. Average their phases to get m in
-                    radians.</p
-                  ></div
+                  ><p>1. For the pair, track the mean m and gap δ.</p></div
                 >
                 <div class="derivation-step"
                   ><math
@@ -844,7 +841,7 @@
                         ><mo>+</mo><msub><mi>ω</mi><mn>2</mn></msub></mrow
                       ><mn>2</mn></mfrac
                     ><mo>=</mo><mi>Ω</mi></math
-                  ><p>2. Add the rates; the sine corrections cancel.</p></div
+                  ><p>2. Add the rates. The corrections cancel.</p></div
                 >
                 <div class="derivation-step"
                   ><math
@@ -868,8 +865,8 @@
                       ></mtable
                     ></math
                   ><p
-                    >3. Integrate m′ = Ω and split the mean.<br />m₀: initial
-                    mean (rad); Ω: mean preferred speed (rad/s).</p
+                    >3. Integrate m′ = Ω. Split the gap equally.<br />m₀:
+                    initial mean (rad); Ω: mean preferred speed (rad/s).</p
                   ></div
                 >
               </div>
@@ -927,22 +924,21 @@
                   ></canvas></figure></div
             ></div>
             <p class="explanation"
-              >Start at 0 and 1.8 rad in every case; only K changes. The
-              unwrapped gap keeps full turns.</p
+              >Start at 0 and 1.8 rad. Change K and watch the gap. Can we
+              predict its whole path? The gap graph counts full turns.</p
             ></div
           ></section
         >
         <section
           class="slide separation"
           id="slide-7"
-          data-title="Solve an equal-tempo pair"
+          data-title="Equal tempos"
           ><div class="slide-content"
             ><div class="split math-split">
               <div class="story"
-                ><h2>Solve an equal-tempo pair</h2>
+                ><h2>Equal tempos</h2>
                 <p class="aside"
-                  >1. Both prefer 63 BPM, so Δ = 0.<br />Start at 0 and π/2
-                  radians.</p
+                  >1. Both prefer 63 BPM, so Δ = 0.<br />Start at 0 and π/2 radians.</p
                 >
                 <div class="equation-steps compact"
                   ><div
@@ -980,53 +976,59 @@
             </div>
             <p class="explanation"
               >K = 1 s⁻¹; t is time in seconds. Divide only where sin δ ≠ 0.
-              Zero gap is a separate constant solution.</p
+              Gaps of 0 and π stay fixed.</p
             ></div
           ></section
         >
         <section
-          class="slide equal-solution"
+          class="slide equal-solution working"
           id="slide-equal-solution"
-          data-title="Integrate the phase gap"
+          data-title="How fast does the gap close?"
           ><div class="slide-content"
             ><div class="stack"
-              ><h2>Integrate the phase gap</h2
-              ><div class="equation-steps"
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Integrate to get log absolute tangent of half the gap equals minus K t plus C"
-                    ><mi>ln</mi><mo>|</mo><mi>tan</mi
-                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac
-                    ><mo>|</mo><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi><mo>+</mo
-                    ><mi>C</mi></math
+              ><h2>How fast does the gap close?</h2
+              ><p class="aside"
+                >With equal preferred tempos, integrating gives the gap at any
+                time. Here 0 &lt; δ &lt; π, so tan(δ/2) is positive.</p
+              ><div class="equation-steps compact"
+                ><div
                   ><p
-                    >1. Integrate: the derivative of ln|tan(δ/2)| is 1/sin δ.<br />Here
-                    tan(δ/2) = exp(C − Kt). Starting at π/2 gives tan(π/4) = 1, so C
-                    = 0.</p
+                    >1. The derivative of ln(tan(δ/2)) is 1/(2 sin(δ/2)
+                    cos(δ/2)) = 1/sin δ.</p
+                  ><math display="block"
+                    ><mi>ln</mi><mo>(</mo><mi>tan</mi
+                    ><mfrac
+                      ><mrow><mi>δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mo>)</mo><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi><mo>+</mo
+                    ><mi>C</mi></math
                   ></div
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Exponentiate to get tangent of half the gap equals exp minus K t"
-                    ><mi>tan</mi><mfrac><mi>δ</mi><mn>2</mn></mfrac
+                ><div
+                  ><p
+                    >2. Exponentiate both sides. At t = 0, the starting gap π/2
+                    gives exp(C) = tan(π/4) = 1.</p
+                  ><math display="block"
+                    ><mi>tan</mi
+                    ><mfrac
+                      ><mrow><mi>δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
                     ><mo>=</mo
                     ><msup
                       ><mi>e</mi
                       ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
                     ></math
-                  ><math
-                    display="block"
-                    aria-label="For an initial gap pi over two, the exact gap is two arctangent of exp minus K t"
-                    ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn
+                  ></div
+                ><div
+                  ><p
+                    >3. Take the inverse tangent and double the angle. The
+                    exponential decays, so the gap closes.</p
+                  ><math display="block"
+                    ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn
                     ><mi>arctan</mi><mo>(</mo
                     ><msup
                       ><mi>e</mi
                       ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
                     ><mo>)</mo></math
-                  ><p
-                    >2. Exponentiate, then take arctan to solve for δ. The gap
-                    tends to zero.</p
                   ></div
                 ></div
               ></div
@@ -1034,116 +1036,68 @@
           ></section
         >
         <section
-          class="slide substitution"
+          class="slide equal-solution working"
           id="slide-21"
-          data-title="An exact solution for different tempos"
+          data-title="What changes with different tempos?"
           ><div class="slide-content"
-            ><div class="stack narrow"
-              ><h2>An exact solution for different tempos</h2
+            ><div class="stack"
+              ><h2>What changes with different tempos?</h2
               ><p class="aside"
-                >Use 0 &lt; Δ &lt; K and 0 ≤ δ(0) &lt; π − arcsin(Δ/K).<br />This
-                is the continuous branch used in the notebook.</p
-              ><div class="equation-steps"
+                >Now δ′ = Δ − K sin δ. We solve the locking case 0 &lt; Δ &lt; K
+                with 0 ≤ δ(0) &lt; π − arcsin(Δ/K). This keeps the gap below π, so we can recover it from its half-angle.</p
+              ><div class="equation-steps compact"
                 ><div
-                  ><math
-                    display="block"
-                    aria-label="Substitute u equal to tangent of half delta"
-                    ><mi>u</mi><mo>=</mo><mi>tan</mi
-                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac
-                    ><mo>,</mo><mspace width="1em" /><mi>sin</mi><mi>δ</mi
+                  ><p
+                    >1. To turn the sine into a fraction, set u = tan(δ/2).
+                    Use the double-angle formula, then divide top and bottom by cos²(δ/2).</p
+                  ><math class="long-equation" display="block"
+                    ><mi>sin</mi><mi>δ</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow
+                        ><mn>2</mn><mi>sin</mi><mo>(</mo><mi>δ</mi><mo>/</mo
+                        ><mn>2</mn><mo>)</mo><mi>cos</mi><mo>(</mo><mi>δ</mi
+                        ><mo>/</mo><mn>2</mn><mo>)</mo></mrow
+                      ><mrow
+                        ><mi>cos</mi><mn>²</mn><mo>(</mo><mi>δ</mi><mo>/</mo
+                        ><mn>2</mn><mo>)</mo><mo>+</mo><mi>sin</mi><mn>²</mn
+                        ><mo>(</mo><mi>δ</mi><mo>/</mo><mn>2</mn
+                        ><mo>)</mo></mrow
+                      ></mfrac
                     ><mo>=</mo
                     ><mfrac
                       ><mrow><mn>2</mn><mi>u</mi></mrow
                       ><mrow
-                        ><mn>1</mn><mo>+</mo
-                        ><msup><mi>u</mi><mn>2</mn></msup></mrow
+                        ><mn>1</mn><mo>+</mo><mi>u</mi><mn>²</mn></mrow
                       ></mfrac
                     ></math
-                  ><p
-                    >1. Set u = tan(δ/2) to replace sine by a fraction.</p
                   ></div
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Replace delta prime and sine delta using the substitution"
+                ><div
+                  ><p
+                    >2. Since δ = 2 arctan u, the chain rule gives δ′ = 2u′/(1 +
+                    u²). Substitute both expressions.</p
+                  ><math display="block"
                     ><mfrac
                       ><mrow
                         ><mn>2</mn><msup><mi>u</mi><mo>′</mo></msup></mrow
                       ><mrow
-                        ><mn>1</mn><mo>+</mo
-                        ><msup><mi>u</mi><mn>2</mn></msup></mrow
+                        ><mn>1</mn><mo>+</mo><mi>u</mi><mn>²</mn></mrow
                       ></mfrac
                     ><mo>=</mo><mi>Δ</mi><mo>−</mo
                     ><mfrac
                       ><mrow><mn>2</mn><mi>K</mi><mi>u</mi></mrow
                       ><mrow
-                        ><mn>1</mn><mo>+</mo
-                        ><msup><mi>u</mi><mn>2</mn></msup></mrow
+                        ><mn>1</mn><mo>+</mo><mi>u</mi><mn>²</mn></mrow
                       ></mfrac
                     ></math
-                  ><p>2. Use the chain rule: δ′ = 2u′ / (1 + u²).</p></div
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Multiply through to get a quadratic differential equation"
-                    ><msup><mi>u</mi><mo>′</mo></msup
-                    ><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
-                    ><mo>(</mo><msup><mi>u</mi><mn>2</mn></msup
-                    ><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mi>K</mi
-                    ><mi>u</mi></math
-                  ><p>3. Multiply by 1 + u², then divide by two.</p></div
-                ></div
-              ></div
-            ></div
-          ></section
-        >
-        <section
-          class="slide integration"
-          id="slide-22"
-          data-title="Factor the equation"
-          ><div class="slide-content"
-            ><div class="stack narrow"
-              ><h2>Factor the equation</h2
-              ><p class="aside">1. Find the roots of Δu² − 2Ku + Δ = 0.</p
-              ><div class="equation-steps compact"
+                  ></div
                 ><div
-                  ><math
-                    display="block"
-                    aria-label="Define the decay rate lambda and the two quadratic roots a and b"
-                    ><mtable columnalign="left"
-                      ><mtr
-                        ><mtd
-                          ><mi>λ</mi><mo>=</mo
-                          ><msqrt
-                            ><mrow
-                              ><msup><mi>K</mi><mn>2</mn></msup
-                              ><mo>−</mo><msup><mi>Δ</mi><mn>2</mn></msup></mrow
-                            ></msqrt
-                          ></mtd
-                        ></mtr
-                      ><mtr
-                        ><mtd
-                          ><mi>a</mi><mo>=</mo
-                          ><mfrac
-                            ><mrow><mi>K</mi><mo>−</mo><mi>λ</mi></mrow
-                            ><mi>Δ</mi></mfrac
-                          ><mo>,</mo><mspace width="1em" /><mi>b</mi><mo>=</mo
-                          ><mfrac
-                            ><mrow><mi>K</mi><mo>+</mo><mi>λ</mi></mrow
-                            ><mi>Δ</mi></mfrac
-                          ></mtd
-                        ></mtr
-                      ></mtable
-                    ></math
-                  ><p>2. Use the roots a and b to factor the rate.</p
-                  ><math display="block" aria-label="Factor the quadratic"
-                    ><msup><mi>u</mi><mo>′</mo></msup
-                    ><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
-                    ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo
-                    ><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></math
                   ><p
-                    >λ is a positive rate (s⁻¹). The roots a and b are
-                    dimensionless.</p
+                    >3. Multiply by 1 + u². The right side is now a
+                    quadratic.</p
+                  ><math display="block"
+                    ><mn>2</mn><msup><mi>u</mi><mo>′</mo></msup
+                    ><mo>=</mo><mi>Δ</mi><mi>u</mi><mn>²</mn><mo>−</mo><mn>2</mn
+                    ><mi>K</mi><mi>u</mi><mo>+</mo><mi>Δ</mi></math
                   ></div
                 ></div
               ></div
@@ -1151,76 +1105,138 @@
           ></section
         >
         <section
-          class="slide partial-fractions"
+          class="slide equal-solution working"
+          id="slide-22"
+          data-title="Factor the quadratic"
+          ><div class="slide-content"
+            ><div class="stack"
+              ><h2>Factor the quadratic</h2
+              ><p class="aside"
+                >To separate u from time, we will divide by this quadratic.
+                Factoring first makes the fraction easier to integrate.</p
+              ><div class="equation-steps compact"
+                ><div
+                  ><p
+                    >1. Set the quadratic equal to zero and use the quadratic
+                    formula.</p
+                  ><math display="block"
+                    ><mi>Δ</mi><mi>u</mi><mn>²</mn><mo>−</mo><mn>2</mn><mi>K</mi
+                    ><mi>u</mi><mo>+</mo><mi>Δ</mi><mo>=</mo><mn>0</mn></math
+                  ><math display="block"
+                    ><mi>u</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow
+                        ><mn>2</mn><mi>K</mi><mo>±</mo
+                        ><msqrt
+                          ><mn>4</mn><mi>K</mi><mn>²</mn><mo>−</mo><mn>4</mn
+                          ><mi>Δ</mi><mn>²</mn></msqrt
+                        ></mrow
+                      ><mrow><mn>2</mn><mi>Δ</mi></mrow></mfrac
+                    ></math
+                  ></div
+                ><div
+                  ><p
+                    >2. Both roots contain the same square root. Write λ = √(K²
+                    − Δ²) and call the smaller and larger roots a and b.</p
+                  ><math display="block"
+                    ><mi>a</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>K</mi><mo>−</mo><mi>λ</mi></mrow
+                      ><mrow><mi>Δ</mi></mrow></mfrac
+                    ><mo>,</mo><mi>b</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>K</mi><mo>+</mo><mi>λ</mi></mrow
+                      ><mrow><mi>Δ</mi></mrow></mfrac
+                    ></math
+                  ></div
+                ><div
+                  ><p
+                    >3. Each root makes u′ zero. Restore the leading coefficient
+                    and divide by two.</p
+                  ><math display="block"
+                    ><msup><mi>u</mi><mo>′</mo></msup
+                    ><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>Δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo
+                    ><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></math
+                  ></div
+                ></div
+              ></div
+            ></div
+          ></section
+        >
+        <section
+          class="slide equal-solution working"
           id="slide-partial-fractions"
           data-title="Separate and integrate"
           ><div class="slide-content"
             ><div class="stack"
               ><h2>Separate and integrate</h2
-              ><math
-                display="block"
-                aria-label="Separate u and time: du over the quadratic equals delta capital over two dt"
-                ><mfrac
-                  ><mrow><mi>d</mi><mi>u</mi></mrow
-                  ><mrow
-                    ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo
-                    ><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow
-                  ></mfrac
-                ><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
-                ><mi>d</mi><mi>t</mi></math
+              ><p class="aside"
+                >The roots give fixed gaps. Our starting range gives 0 ≤ u &lt; b, so only u = a is possible as a fixed point. For a
+                changing gap, divide by both factors and multiply by dt.</p
               ><div class="equation-steps compact"
-                ><div class="derivation-step"
-                  ><math
-                    class="partial-fractions"
-                    display="block"
-                    aria-label="Separate the variables and use this partial fraction identity"
-                    ><mtable columnalign="left"
-                      ><mtr
-                        ><mtd
-                          ><mfrac
-                            ><mn>1</mn
-                            ><mrow
-                              ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo
-                              ><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi
-                              ><mo>)</mo></mrow
-                            ></mfrac
-                          ></mtd
-                        ></mtr
-                      ><mtr
-                        ><mtd
-                          ><mo>=</mo
-                          ><mfrac
-                            ><mn>1</mn
-                            ><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac
-                          ><mo>(</mo
-                          ><mfrac
-                            ><mn>1</mn
-                            ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow></mfrac
-                          ><mo>−</mo
-                          ><mfrac
-                            ><mn>1</mn
-                            ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
-                          ><mo>)</mo></mtd
-                        ></mtr
-                      ></mtable
-                    ></math
-                  ><p>1. Separate u and time, then split the fraction.</p></div
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Integrate the separated equation"
+                ><div
+                  ><math display="block"
                     ><mfrac
-                      ><mn>1</mn
+                      ><mrow><mi>d</mi><mi>u</mi></mrow
+                      ><mrow
+                        ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo
+                        ><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi
+                        ><mo>)</mo></mrow
+                      ></mfrac
+                    ><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>Δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mi>d</mi><mi>t</mi></math
+                  ></div
+                ><div
+                  ><p
+                    >1. Split the fraction so each term integrates to a
+                    logarithm. Combining the two numerators gives (u − b) − (u −
+                    a) = a − b.</p
+                  ><math class="long-equation" display="block"
+                    ><mfrac
+                      ><mrow><mn>1</mn></mrow
+                      ><mrow
+                        ><mo>(</mo><mi>u</mi><mo>−</mo><mi>a</mi><mo>)</mo
+                        ><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi
+                        ><mo>)</mo></mrow
+                      ></mfrac
+                    ><mo>=</mo
+                    ><mfrac
+                      ><mrow><mn>1</mn></mrow
+                      ><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                    ><mo>(</mo
+                    ><mfrac
+                      ><mrow><mn>1</mn></mrow
+                      ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow></mfrac
+                    ><mo>−</mo
+                    ><mfrac
+                      ><mrow><mn>1</mn></mrow
+                      ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                    ><mo>)</mo></math
+                  ></div
+                ><div
+                  ><p
+                    >2. Integrate. Subtracting the two logarithms gives the log
+                    of a ratio.</p
+                  ><math display="block"
+                    ><mfrac
+                      ><mrow><mn>1</mn></mrow
                       ><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac
                     ><mi>ln</mi><mo>|</mo
                     ><mfrac
                       ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow
                       ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
-                    ><mo>|</mo><mo>=</mo><mfrac><mi>Δ</mi><mn>2</mn></mfrac
+                    ><mo>|</mo><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>Δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
                     ><mi>t</mi><mo>+</mo><mi>C</mi></math
-                  ><p
-                    >2. Integrate each reciprocal to a logarithm.<br />Since a −
-                    b = −2λ/Δ, the log equals −λt plus a constant.</p
                   ></div
                 ></div
               ></div
@@ -1228,39 +1244,62 @@
           ></section
         >
         <section
-          class="slide equal-solution"
+          class="slide equal-solution working"
           id="slide-constant"
-          data-title="The general solution for the ratio"
+          data-title="Solve for u"
           ><div class="slide-content"
             ><div class="stack"
-              ><h2>The general solution for the ratio</h2
+              ><h2>Solve for u</h2
+              ><p class="aside"
+                >The logarithm contains u twice. Undo the logarithm first, then
+                collect the terms containing u.</p
               ><div class="equation-steps compact"
                 ><div
+                  ><p
+                    >1. Multiply by a − b = −2λ/Δ. Absorb the constant factor
+                    into a new integration constant C₁.</p
                   ><math display="block"
-                    ><mi>q</mi><mo>=</mo
+                    ><mi>ln</mi><mo>|</mo
                     ><mfrac
                       ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow
                       ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
-                    ></math
-                  ><p
-                    >1. Call the ratio inside the logarithm q. We divided by (u
-                    − a)(u − b), so we handle constant roots separately.</p
+                    ><mo>|</mo><mo>=</mo><mo>−</mo><mi>λ</mi><mi>t</mi><mo>+</mo
+                    ><msub><mi>C</mi><mn>1</mn></msub></math
                   ></div
                 ><div
+                  ><p
+                    >2. Exponentiate. The absolute value hid the sign, so allow
+                    either sign in A = ±exp(C₁).</p
                   ><math display="block"
-                    ><mi>ln</mi><mo>|</mo><mi>q</mi><mo>|</mo><mo>=</mo
-                    ><mo>−</mo><mi>λ</mi><mi>t</mi><mo>+</mo><mi>C</mi></math
-                  ><p>2. Multiply by a − b. C now includes that factor.</p></div
-                ><div
-                  ><math display="block"
-                    ><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi
+                    ><mfrac
+                      ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow
+                      ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
+                    ><mo>=</mo><mi>A</mi
                     ><msup
                       ><mi>e</mi
                       ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
                     ></math
+                  ></div
+                ><div
                   ><p
-                    >3. Exponentiate. A = ±exp(C) carries the sign of q. The
-                    starting gap will fix A.</p
+                    >3. Multiply by u − b and move the terms containing u to the
+                    left.</p
+                  ><math display="block"
+                    ><mi>u</mi><mo>−</mo><mi>a</mi><mo>=</mo><mi>A</mi
+                    ><msup
+                      ><mi>e</mi
+                      ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                    ><mo>(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></math
+                  ><math display="block"
+                    ><mi>u</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>A</mi
+                    ><msup
+                      ><mi>e</mi
+                      ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                    ><mo>)</mo><mo>=</mo><mi>a</mi><mo>−</mo><mi>b</mi><mi>A</mi
+                    ><msup
+                      ><mi>e</mi
+                      ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                    ></math
                   ></div
                 ></div
               ></div
@@ -1268,64 +1307,63 @@
           ></section
         >
         <section
-          class="slide recovery"
+          class="slide equal-solution working"
           id="slide-23"
-          data-title="Recover both phases"
+          data-title="General solution"
           ><div class="slide-content"
-            ><div class="stack narrow"
-              ><h2>Recover both phases</h2
-              ><div class="equation-steps compact"
+            ><div class="stack"
+              ><h2>General solution</h2
+              ><p class="aside"
+                >Divide by 1 − A exp(−λt) and undo u = tan(δ/2). For this
+                locking branch, A sets the starting gap and m₀ sets the starting
+                mean phase.</p
+              ><div class="solution-box compact"
                 ><div
                   ><math display="block"
-                    ><mi>u</mi><mo>−</mo><mi>a</mi><mo>=</mo><mi>q</mi><mo>(</mo
-                    ><mi>u</mi><mo>−</mo><mi>b</mi><mo>)</mo></math
-                  ><p
-                    >1. Multiply by u − b. For the constant solution u = a, take
-                    A = 0.</p
-                  ></div
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Solve u minus a equals q times u minus b for u"
-                    ><mfrac
-                      ><mrow><mi>u</mi><mo>−</mo><mi>a</mi></mrow
-                      ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
-                    ><mo>=</mo><mi>q</mi><mo>⇒</mo><mi>u</mi><mo>=</mo
-                    ><mfrac
-                      ><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mi>q</mi></mrow
-                      ><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac
-                    ></math
-                  ><p>2. Collect u: u(1 − q) = a − bq.</p></div
-                ><div class="derivation-step"
-                  ><math
-                    display="block"
-                    aria-label="Recover delta as twice the arctangent of a minus b q over one minus q"
-                    ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn
+                    ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn
                     ><mi>arctan</mi><mo>(</mo
                     ><mfrac
                       ><mrow
-                        ><mi>a</mi><mo>−</mo><mi>b</mi><mi>q</mi><mo>(</mo
-                        ><mi>t</mi><mo>)</mo></mrow
+                        ><mi>a</mi><mo>−</mo><mi>b</mi><mi>A</mi
+                        ><msup
+                          ><mi>e</mi
+                          ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                        ></mrow
                       ><mrow
-                        ><mn>1</mn><mo>−</mo><mi>q</mi><mo>(</mo><mi>t</mi
-                        ><mo>)</mo></mrow
+                        ><mn>1</mn><mo>−</mo><mi>A</mi
+                        ><msup
+                          ><mi>e</mi
+                          ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                        ></mrow
                       ></mfrac
                     ><mo>)</mo></math
-                  ><math
-                    display="block"
-                    aria-label="Recover the two phases: initial average plus average angular velocity times time, minus or plus half the gap"
-                    ><msub
-                      ><mi>θ</mi
-                      ><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub
-                    ><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub
-                    ><mo>+</mo><mi>Ω</mi><mi>t</mi><mo>∓</mo
-                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac></math
-                  ><p
-                    >3. Return to δ; split the mean by −δ/2 for drummer 1 and
-                    +δ/2 for drummer 2.<br />q → 0 gives the stable gap. Small λ
-                    means slower settling.</p
+                  ></div
+                ><div
+                  ><math display="block"
+                    ><mi>m</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
+                    ><msub><mi>m</mi><mn>0</mn></msub
+                    ><mo>+</mo><mi>Ω</mi><mi>t</mi></math
+                  ></div
+                ><div
+                  ><math display="block"
+                    ><msub><mi>θ</mi><mn>1</mn></msub
+                    ><mo>=</mo><mi>m</mi><mo>−</mo
+                    ><mfrac
+                      ><mrow><mi>δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub
+                    ><mo>=</mo><mi>m</mi><mo>+</mo
+                    ><mfrac
+                      ><mrow><mi>δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ></math
                   ></div
                 ></div
+              ><p class="explanation"
+                >The two free constants are m₀ and A. Here A ≤ a/b keeps the starting gap nonnegative. A = 0 gives the
+                stable gap from the start. As the exponential fades, δ
+                approaches 2 arctan(a) and both speeds approach Ω. Smaller λ
+                means slower settling.</p
               ><button class="text-button" data-jump="13"
                 >Jump to the error comparison</button
               ></div
@@ -1334,33 +1372,47 @@
         >
         <section
           data-part="The unique solution"
-          class="slide equal-solution"
+          class="slide equal-solution working"
           id="slide-initial"
-          data-title="The starting phases fix the constants"
+          data-title="Apply the starting conditions"
           ><div class="slide-content"
             ><div class="stack"
-              ><h2>The starting phases fix the constants</h2
+              ><h2>Apply the starting conditions</h2
+              ><p class="aside"
+                >Use the 60 and 66 BPM pair with K = 1.2 s⁻¹. The starting
+                phases 0 and 1.8 rad fix both constants. The smooth sine law
+                gives one trajectory for each start.</p
               ><div class="equation-steps compact"
                 ><div
+                  ><p
+                    >1. Average the phases for m₀. Subtract them for the gap.</p
                   ><math display="block"
                     ><msub><mi>m</mi><mn>0</mn></msub
-                    ><mo>=</mo><mn>0.9</mn><mo>,</mo><mspace width="1em" /><mi
-                      >δ</mi
-                    ><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1.8</mn></math
-                  ><p
-                    >1. Start at 0 and 1.8 rad. Their average gives m₀ and their
-                    difference gives δ(0).</p
+                    ><mo>=</mo
+                    ><mfrac
+                      ><mrow><mn>0</mn><mo>+</mo><mn>1.8</mn></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mo>=</mo><mn>0.9</mn></math>
+                  <math display="block"><mi>δ</mi><mo>(</mo
+                    ><mn>0</mn><mo>)</mo><mo>=</mo><mn>1.8</mn><mo>−</mo
+                    ><mn>0</mn><mo>=</mo><mn>1.8</mn></math
                   ></div
                 ><div
+                  ><p>2. Evaluate the half-angle substitution at t = 0.</p
                   ><math display="block"
                     ><msub><mi>u</mi><mn>0</mn></msub
-                    ><mo>=</mo><mi>tan</mi><mo>(</mo><mn>0.9</mn><mo>)</mo
-                    ><mo>≈</mo><mn>1.2602</mn></math
-                  ><p>2. Take the tangent of half the starting gap.</p></div
+                    ><mo>=</mo><mi>tan</mi><mo>(</mo
+                    ><mfrac
+                      ><mrow><mn>1.8</mn></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mo>)</mo><mo>≈</mo><mn>1.2602</mn></math
+                  ></div
                 ><div
+                  ><p
+                    >3. At t = 0 the exponential is 1. The ratio therefore gives
+                    A directly.</p
                   ><math display="block"
-                    ><mi>A</mi><mo>=</mo><mi>q</mi><mo>(</mo><mn>0</mn><mo>)</mo
-                    ><mo>=</mo
+                    ><mi>A</mi><mo>=</mo
                     ><mfrac
                       ><mrow
                         ><msub><mi>u</mi><mn>0</mn></msub
@@ -1370,9 +1422,6 @@
                         ><mo>−</mo><mi>b</mi></mrow
                       ></mfrac
                     ></math
-                  ><p
-                    >3. At t = 0 the exponential equals 1. With the tempos and K
-                    fixed, these starting phases select one solution.</p
                   ></div
                 ></div
               ></div
@@ -1380,46 +1429,69 @@
           ></section
         >
         <section
-          class="slide equal-solution"
+          class="slide equal-solution working"
           id="slide-unique"
-          data-title="One solution for 60 and 66 BPM"
+          data-title="Unique solution for 60 and 66 BPM"
           ><div class="slide-content"
             ><div class="stack"
-              ><h2>One solution for 60 and 66 BPM</h2
-              ><div class="equation-steps compact"
+              ><h2>Unique solution for 60 and 66 BPM</h2
+              ><p class="aside"
+                >Convert the difference and mean to rad/s. Δ = 6 × 2π/60 = 0.2π and Ω = 63 × 2π/60 = 2.1π. With K = 1.2 s⁻¹, λ = √(1.2² − Δ²) ≈ 1.0224
+                s⁻¹.</p
+              ><p class="aside"
+                >The roots (1.2 ∓ λ)/Δ give a ≈ 0.2827 and b ≈ 3.5370. Then A ≈
+                (1.2602 − 0.2827)/(1.2602 − 3.5370) ≈ −0.4293 and −bA ≈
+                1.5184.</p
+              ><div class="solution-box compact"
                 ><div
-                  ><math display="block"
-                    ><mi>Δ</mi><mo>=</mo><mn>0.2</mn><mi>π</mi><mo>,</mo
-                    ><mspace width="1em" /><mi>Ω</mi><mo>=</mo><mn>2.1</mn
-                    ><mi>π</mi></math
-                  ><p
-                    >1. Convert the 6 BPM difference and 63 BPM mean to rad/s.
-                    At K = 1.2 s⁻¹, λ ≈ 1.0224 s⁻¹, a ≈ 0.2827 and b ≈
-                    3.5370.</p
-                  ></div
-                ><div
-                  ><math display="block"
-                    ><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>≈</mo><mo>−</mo
-                    ><mn>0.4293</mn
-                    ><msup
-                      ><mi>e</mi
-                      ><mrow><mo>−</mo><mn>1.0224</mn><mi>t</mi></mrow></msup
-                    ></math
-                  ><p
-                    >2. Substitute u₀, a and b to get A ≈ −0.4293. Then δ(t) = 2
-                    arctan((a − bq)/(1 − q)).</p
+                  ><math class="long-equation" display="block"
+                    ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>≈</mo><mn>2</mn
+                    ><mi>arctan</mi><mo>(</mo
+                    ><mfrac
+                      ><mrow
+                        ><mn>0.2827</mn><mo>+</mo><mn>1.5184</mn
+                        ><msup
+                          ><mi>e</mi
+                          ><mrow
+                            ><mo>−</mo><mn>1.0224</mn><mi>t</mi></mrow
+                          ></msup
+                        ></mrow
+                      ><mrow
+                        ><mn>1</mn><mo>+</mo><mn>0.4293</mn
+                        ><msup
+                          ><mi>e</mi
+                          ><mrow
+                            ><mo>−</mo><mn>1.0224</mn><mi>t</mi></mrow
+                          ></msup
+                        ></mrow
+                      ></mfrac
+                    ><mo>)</mo></math
                   ></div
                 ><div
                   ><math display="block"
                     ><mi>m</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
                     ><mn>0.9</mn><mo>+</mo><mn>2.1</mn><mi>π</mi
                     ><mi>t</mi></math
-                  ><p
-                    >3. Subtract δ(t)/2 for drummer 1 and add it for drummer 2.
-                    As q approaches zero, the gap approaches 2 arctan(a) ≈
-                    31.6°.</p
+                  ></div
+                ><div
+                  ><math display="block"
+                    ><msub><mi>θ</mi><mn>1</mn></msub
+                    ><mo>=</mo><mi>m</mi><mo>−</mo
+                    ><mfrac
+                      ><mrow><mi>δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub
+                    ><mo>=</mo><mi>m</mi><mo>+</mo
+                    ><mfrac
+                      ><mrow><mi>δ</mi></mrow
+                      ><mrow><mn>2</mn></mrow></mfrac
+                    ></math
                   ></div
                 ></div
+              ><p class="explanation"
+                >At t = 0 the phases are 0 and 1.8 rad. As t grows, the gap
+                shrinks toward 31.6° while the mean keeps turning at 63 BPM. The
+                coefficients above are rounded.</p
               ></div
             ></div
           ></section
@@ -1475,7 +1547,9 @@
             ><div class="split">
               <div class="story"
                 ><h2>Euler’s method</h2>
-                <p class="lead">Estimate the change as rate × time step.</p>
+                <p class="lead"
+                  >Check a numerical estimate against the exact gap.</p
+                >
                 <p class="math-definition"
                   >g(δ) = δ′ = Δ − K sin δ is the gap rate (rad/s).</p
                 >
