@@ -133,7 +133,8 @@
     ctx.lineTo(cx + radius + 5, cy);
     ctx.stroke();
     ctx.fillStyle = MUTED;
-    ctx.fillText("beat", cx + radius + 12, cy);
+    if (!options.phaseLabels || w >= 180)
+      ctx.fillText("beat", cx + radius + 12, cy);
 
     if (options.gap && theta.length === 2) {
       const gap = M.wrap(theta[1] - theta[0]);
@@ -175,6 +176,20 @@
     theta.forEach((angle, i) => {
       const [x, y] = point(angle);
       const color = COLORS[i % COLORS.length];
+      if (options.phaseLabels) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = color;
+        ctx.font = '12px "Commit Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillText(i === 0 ? "θ₁" : "θ₂", x, y + (y < cy ? -17 : 19));
+      }
       ctx.strokeStyle = color;
       ctx.lineWidth = 3;
       ctx.globalAlpha = 0.12;
@@ -589,6 +604,7 @@
     return `Expected stable state: ${theory.commonBpm.toFixed(1)} BPM; phase gap ${((theory.lag * 180) / Math.PI).toFixed(1)}° around the circle.`;
   }
 
+  let conditionCircle;
   const lag = M.pairTheory(PAIR.bpm, PAIR.K).lag;
   const configs = {
     hero: { ...PAIR, K: 0, stopAt: Infinity },
@@ -608,6 +624,22 @@
     const name = element.dataset.demo;
     demos[name] = new Demo(element, configs[name]);
   });
+  conditionCircle = new Surface(
+    document.getElementById("condition-circle"),
+    (surface) =>
+      circle(surface, demos.condition.theta, { gap: true, phaseLabels: true }),
+  );
+  const conditionDerivation = document.querySelector(".condition-derivation");
+  const narrowCondition = window.matchMedia("(max-width: 600px)");
+  function conditionLayout() {
+    conditionDerivation.classList.toggle(
+      "sync-details",
+      narrowCondition.matches,
+    );
+    conditionDerivation.open = !narrowCondition.matches;
+  }
+  narrowCondition.addEventListener("change", conditionLayout);
+  conditionLayout();
 
   // Beat grid and the gap's phase line.
   const beats = new Surface(
@@ -658,6 +690,8 @@
   );
 
   function conditionDiagram(surface, theta, { config }) {
+    if (conditionCircle)
+      circle(conditionCircle, theta, { gap: true, phaseLabels: true });
     const conditionK = config.K;
     if (!surface.begin()) return;
     const { ctx, width: w, height: h } = surface;
@@ -722,6 +756,9 @@
     }
     const gap = M.wrap(theta[1] - theta[0]);
     const speed = delta - conditionK * Math.sin(gap);
+    const almostZero = Math.abs(speed) < 1e-6;
+    document.getElementById("condition-motion").textContent =
+      `δ = ${gap.toFixed(2)} rad · δ′ ${almostZero ? "≈ 0" : `= ${speed > 0 ? "+" : ""}${Math.abs(speed) >= 0.001 ? speed.toFixed(3) : speed.toExponential(1)}`} rad/s — ${almostZero ? "nearly fixed" : speed > 0 ? "gap increasing →" : "← gap decreasing"}`;
     ctx.strokeStyle = surface.accent;
     ctx.setLineDash([3, 4]);
     ctx.beginPath();
@@ -733,6 +770,24 @@
     ctx.arc(x(gap), y(speed), 5, 0, M.TAU);
     ctx.fillStyle = surface.accent;
     ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x(gap), y(0), 3, 0, M.TAU);
+    ctx.fill();
+    if (!almostZero) {
+      const direction = Math.sign(speed);
+      const start = Math.max(left + 22, Math.min(right - 22, x(gap)));
+      const end = start + direction * 17;
+      const arrowY = y(0) - 9;
+      ctx.strokeStyle = surface.accent;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(start, arrowY);
+      ctx.lineTo(end, arrowY);
+      ctx.moveTo(end - direction * 4, arrowY - 4);
+      ctx.lineTo(end, arrowY);
+      ctx.lineTo(end - direction * 4, arrowY + 4);
+      ctx.stroke();
+    }
     ctx.textAlign = "center";
     ctx.fillText(
       "now",

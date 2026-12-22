@@ -17,12 +17,12 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=24" />
+    <link rel="stylesheet" href="styles.css?v=25" />
     <script defer src="kuramoto.js"></script>
     <script defer src="synchronization.js?v=2"></script>
     <script defer src="navigation.js"></script>
     <script defer src="sound.js?v=4"></script>
-    <script defer src="presentation.js?v=13"></script>
+    <script defer src="presentation.js?v=14"></script>
   </head>
   <body>
     <div class="navigation-reveal">
@@ -528,7 +528,7 @@
             <div class="split math-split">
               <div class="story">
                 <h2>When does the gap settle?</h2>
-                <div class="equation-steps compact">
+                <details class="condition-derivation" open><summary>Derivation and coupling cases</summary><div class="sync-notes condition-equations"><div class="equation-steps compact">
                   <div>
                     <math
                       display="block"
@@ -569,14 +569,22 @@
                       slow and one-sided. Above it, small gap errors shrink.
                     </p>
                   </div>
-                </div>
+                </div></div></details>
               </div>
               <div class="condition-visual" data-demo="condition">
-                <canvas
-                  id="condition-chart"
-                  data-circle
-                  aria-label="Gap speed versus phase gap. The moving point shows the simulated pair; fixed gaps occur where the curve crosses zero"
-                ></canvas>
+                <div class="condition-pair">
+                  <canvas
+                    id="condition-circle"
+                    aria-label="The same two drummers on a circle. The highlighted arc is the phase gap delta shown on the graph"
+                  ></canvas>
+                  <canvas
+                    id="condition-chart"
+                    data-circle
+                    aria-label="Gap speed versus phase gap. The highlighted point and its horizontal arrow show the current gap and which way it moves"
+                  ></canvas>
+                </div>
+                <p class="condition-motion" id="condition-motion"></p>
+                <p class="condition-wrap">Positive δ′ grows the gap, negative shrinks it, and zero fixes it. Both views wrap at ±π.</p>
                 <label class="range-control"
                   >K <output id="condition-k-value">1.20 s⁻¹</output
                   ><input
