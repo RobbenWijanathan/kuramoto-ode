@@ -616,7 +616,6 @@
     locked: { ...PAIR, phases: [0, lag], stopAt: Infinity },
     pair: PAIR,
     group: GROUP,
-    count: { bpm: [54, 60, 66, 72], phases: [0, 0.8, 2.8, 4.5], K: 2 },
     explorer: { ...PAIR, stopAt: Infinity },
   };
   const demos = {};
@@ -640,6 +639,19 @@
   }
   narrowCondition.addEventListener("change", conditionLayout);
   conditionLayout();
+  const solutionKeys = [...document.querySelectorAll(".solution-key")];
+  const narrowKeys = window.matchMedia("(max-width: 900px)");
+  function solutionKeyLayout() {
+    solutionKeys.forEach((key) => {
+      key.classList.toggle("sync-details", narrowKeys.matches);
+      key
+        .querySelector(".symbol-notes")
+        .classList.toggle("sync-notes", narrowKeys.matches);
+      key.open = !narrowKeys.matches;
+    });
+  }
+  narrowKeys.addEventListener("change", solutionKeyLayout);
+  solutionKeyLayout();
 
   // Beat grid and the gap's phase line.
   const beats = new Surface(
@@ -1074,36 +1086,6 @@
     },
   );
 
-  let alignmentTime = 0;
-  const alignmentCircle = new Surface(
-    document.getElementById("alignment-circle"),
-    (surface) => {
-      const omega = M.toOmega([60, 66]);
-      const phases = PAIR.phases.map(
-        (phase, i) => phase + alignmentTime * omega[i],
-      );
-      circle(surface, phases, { order: true });
-      document.getElementById("alignment-r").textContent =
-        M.alignment(phases).r.toFixed(2);
-    },
-  );
-  function updateAlignment(time) {
-    alignmentTime = time;
-    document.getElementById("alignment-time").value = String(time);
-    document.getElementById("alignment-time-value").textContent =
-      `${time.toFixed(2)} s`;
-    alignmentCircle.draw(alignmentCircle);
-  }
-  document
-    .getElementById("alignment-time")
-    .addEventListener("input", (event) =>
-      updateAlignment(Number(event.target.value)),
-    );
-  document.getElementById("find-alignment").addEventListener("click", () => {
-    const omega = M.toOmega(PAIR.bpm);
-    updateAlignment((M.TAU - 1.8) / (omega[1] - omega[0]));
-  });
-
   // Story controls and the small live laboratory.
   function phaseConversion(bpm) {
     document.querySelector('[data-value="phase-bpm"]').textContent =
@@ -1158,18 +1140,6 @@
       );
     }),
   );
-  document.querySelectorAll("[data-count]").forEach((button) =>
-    button.addEventListener("click", () => {
-      const copies = Number(button.dataset.count) / 4;
-      demos.count.configure({
-        bpm: Array.from({ length: copies }, () => [54, 60, 66, 72]).flat(),
-        phases: Array.from({ length: copies }, () => [0, 0.8, 2.8, 4.5]).flat(),
-        K: 2,
-      });
-      selectedButtons("[data-count]", (item) => item === button);
-    }),
-  );
-
   const explorer = demos.explorer;
   const controls = {
     count: document.getElementById("explore-count"),

@@ -17,12 +17,12 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=25" />
+    <link rel="stylesheet" href="styles.css?v=35" />
     <script defer src="kuramoto.js"></script>
     <script defer src="synchronization.js?v=2"></script>
     <script defer src="navigation.js"></script>
     <script defer src="sound.js?v=4"></script>
-    <script defer src="presentation.js?v=14"></script>
+    <script defer src="presentation.js?v=17"></script>
   </head>
   <body>
     <div class="navigation-reveal">
@@ -42,7 +42,7 @@
           ><a href="#11">Methods</a><a href="#18">Explore</a>
         </nav>
         <div class="reading-position">
-          <span id="slide-count">01 / 34</span>
+          <span id="slide-count">01 / 39</span>
           <nav class="slide-controls" aria-label="Slide navigation">
             <button id="previous" aria-label="Previous slide">↑</button
             ><button id="next" aria-label="Next slide">↓</button>
@@ -388,22 +388,24 @@
           class="slide model-equations"
           id="slide-5"
           data-title="Two coupled equations"
-          ><div class="slide-content"
-            ><div class="stack narrow">
+        >
+          <div class="slide-content">
+            <div class="stack narrow">
               <h2>Two coupled equations</h2>
               <div class="equation-steps large">
-                <div class="derivation-step"
-                  ><math
+                <div class="derivation-step">
+                  <math
                     display="block"
                     aria-label="Drummer one advances at its preferred angular velocity"
                     ><msup
                       ><msub><mi>θ</mi><mn>1</mn></msub
                       ><mo>′</mo></msup
                     ><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub></math
-                  ><p>1. Begin with the preferred speed.</p></div
-                >
-                <div class="derivation-step"
-                  ><math
+                  >
+                  <p>1. Recall θ₁′ = ω₁ without coupling.</p>
+                </div>
+                <div class="derivation-step">
+                  <math
                     display="block"
                     aria-label="Phase speed one equals its natural speed plus K over two times the sine of the phase gap"
                     ><msup
@@ -417,10 +419,11 @@
                       ><mo>−</mo><msub><mi>θ</mi><mn>1</mn></msub
                       ><mo>)</mo></mstyle
                     ></math
-                  ><p>2. Add a response to the phase gap.</p></div
-                >
-                <div class="derivation-step"
-                  ><math
+                  >
+                  <p>2. Add a response to the phase gap.</p>
+                </div>
+                <div class="derivation-step">
+                  <math
                     display="block"
                     aria-label="Phase speed two equals its natural speed plus the opposite sine correction"
                     ><msup
@@ -431,41 +434,48 @@
                     ><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mn>1</mn></msub
                     ><mo>−</mo><msub><mi>θ</mi><mn>2</mn></msub
                     ><mo>)</mo></math
-                  ><p>3. Give drummer 2 the opposite response.</p></div
-                >
+                  >
+                  <p>3. Give drummer 2 the opposite response.</p>
+                </div>
               </div>
-              <div class="definitions"
-                ><span><b>θ′</b> actual phase speed · rad/s</span
+              <div class="definitions">
+                <span><b>θ′</b> actual phase speed · rad/s</span
                 ><span><b>ω</b> preferred speed · rad/s</span
-                ><span><b>K ≥ 0</b> interaction strength · s⁻¹</span></div
-              >
+                ><span><b>K ≥ 0</b> interaction strength · s⁻¹</span>
+              </div>
             </div>
-            <p class="explanation"
-              >A prime (′) means change per second. K/2 is the pair’s share of
+            <p class="explanation">
+              A prime (′) means change per second. K/2 is the pair’s share of
               coupling. Responses are equal and immediate, without noise or
-              delay. Actual BPM = 60θ′/(2π).</p
-            ></div
-          ></section
-        >
+              delay. Actual BPM = 60θ′/(2π).
+            </p>
+          </div>
+        </section>
         <section
           class="slide subtract"
           id="slide-6"
           data-title="Subtract the equations"
-          ><div class="slide-content"
-            ><div class="split math-split">
-              <div class="story"
-                ><h2>Subtract the equations</h2>
+        >
+          <div class="slide-content">
+            <div class="split math-split">
+              <div class="story">
+                <h2>Subtract the equations</h2>
+                <p class="equation-recall">
+                  Recall θ₁′ = ω₁ + (K/2)sin(θ₂ − θ₁)<br />and θ₂′ = ω₂ +
+                  (K/2)sin(θ₁ − θ₂).
+                </p>
                 <div class="equation-steps">
-                  <div
-                    ><math
+                  <div>
+                    <math
                       display="block"
                       aria-label="Delta is the phase of drummer two minus the phase of drummer one"
                       ><mi>δ</mi><mo>=</mo><msub><mi>θ</mi><mn>2</mn></msub
                       ><mo>−</mo><msub><mi>θ</mi><mn>1</mn></msub></math
-                    ><p>1. Define the phase gap.</p></div
-                  >
-                  <div class="derivation-step"
-                    ><math
+                    >
+                    <p>1. Define the phase gap.</p>
+                  </div>
+                  <div class="derivation-step">
+                    <math
                       display="block"
                       aria-label="Subtract the phase speeds to find the gap speed"
                       ><msup><mi>δ</mi><mo>′</mo></msup
@@ -488,37 +498,39 @@
                       ><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac
                       ><mo>(</mo><mo>−</mo><mi>sin</mi><mi>δ</mi><mo>−</mo
                       ><mi>sin</mi><mi>δ</mi><mo>)</mo></math
-                    ><p>2. Subtract the two phase rates.</p></div
-                  >
-                  <div class="derivation-step"
-                    ><math
+                    >
+                    <p>2. Subtract the two phase rates.</p>
+                  </div>
+                  <div class="derivation-step">
+                    <math
                       display="block"
                       aria-label="The gap speed equals the natural frequency difference minus K sine delta"
                       ><msup><mi>δ</mi><mo>′</mo></msup
                       ><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi><mi>sin</mi
                       ><mi>δ</mi></math
-                    ><p>3. Combine the two corrections.</p></div
-                  >
+                    >
+                    <p>3. Combine the two corrections.</p>
+                  </div>
                 </div>
-                <p class="aside"
-                  >δ: phase gap (rad). Δ = ω₂ − ω₁: preferred speed difference
-                  (rad/s).</p
-                >
+                <p class="aside">
+                  δ: phase gap (rad). Δ = ω₂ − ω₁: preferred speed difference
+                  (rad/s).
+                </p>
               </div>
-              <div class="demo" data-demo="gap"
-                ><canvas
+              <div class="demo" data-demo="gap">
+                <canvas
                   data-circle
                   data-gap
                   aria-label="The phase difference delta is the angle between the two drummers"
-                ></canvas
-              ></div>
+                ></canvas>
+              </div>
             </div>
-            <p class="explanation"
-              >Use sin(−δ) = −sin δ. Two half-strength corrections combine into
-              −K sin δ.</p
-            ></div
-          ></section
-        >
+            <p class="explanation">
+              Use sin(−δ) = −sin δ. Two half-strength corrections combine into
+              −K sin δ.
+            </p>
+          </div>
+        </section>
         <section
           class="slide threshold"
           id="slide-9"
@@ -528,48 +540,55 @@
             <div class="split math-split">
               <div class="story">
                 <h2>When does the gap settle?</h2>
-                <details class="condition-derivation" open><summary>Derivation and coupling cases</summary><div class="sync-notes condition-equations"><div class="equation-steps compact">
-                  <div>
-                    <math
-                      display="block"
-                      aria-label="A fixed gap has zero rate of change"
-                      ><mn>0</mn><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi
-                      ><mi>sin</mi><mi>δ</mi></math
-                    >
-                    <p>1. A fixed gap has δ′ = 0.</p>
+                <details class="condition-derivation" open>
+                  <summary>Derivation and coupling cases</summary>
+                  <div class="sync-notes condition-equations">
+                    <div class="equation-steps compact">
+                      <div>
+                        <math
+                          display="block"
+                          aria-label="Recall the gap rate equation before setting its derivative to zero"
+                          ><mi>δ</mi><mo>′</mo><mo>=</mo><mi>Δ</mi><mo>−</mo
+                          ><mi>K</mi><mi>sin</mi><mi>δ</mi></math
+                        >
+                        <p>
+                          1. Recall the gap rate. Set δ′ = 0 for a fixed gap.
+                        </p>
+                      </div>
+                      <div class="derivation-step">
+                        <math
+                          display="block"
+                          aria-label="A fixed gap must have sine equal to delta capital divided by K"
+                          ><mi>sin</mi><msub><mi>δ</mi><mo>∗</mo></msub
+                          ><mo>=</mo><mfrac><mi>Δ</mi><mi>K</mi></mfrac></math
+                        >
+                        <p>
+                          2. Divide by K &gt; 0. Since |sin δ*| ≤ 1, a fixed gap
+                          needs K ≥ |Δ|.
+                        </p>
+                      </div>
+                      <div class="derivation-step">
+                        <math
+                          display="block"
+                          aria-label="Robust stable phase locking requires coupling greater than the absolute natural frequency difference"
+                          ><mi>K</mi><mo>&gt;</mo><mo>|</mo><mi>Δ</mi
+                          ><mo>|</mo></math
+                        ><math
+                          display="block"
+                          aria-label="The stable phase gap is arcsine delta capital over K"
+                          ><msub><mi>δ</mi><mi>s</mi></msub
+                          ><mo>=</mo><mi>arcsin</mi><mo>(</mo
+                          ><mfrac><mi>Δ</mi><mi>K</mi></mfrac
+                          ><mo>)</mo></math
+                        >
+                        <p>
+                          3. Below |Δ|, no fixed gap. At equality, attraction is
+                          slow and one-sided. Above it, small gap errors shrink.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div class="derivation-step">
-                    <math
-                      display="block"
-                      aria-label="A fixed gap must have sine equal to delta capital divided by K"
-                      ><mi>sin</mi><msub><mi>δ</mi><mo>∗</mo></msub
-                      ><mo>=</mo><mfrac><mi>Δ</mi><mi>K</mi></mfrac></math
-                    >
-                    <p>
-                      2. Divide by K &gt; 0. Since |sin δ*| ≤ 1, a fixed gap
-                      needs K ≥ |Δ|.
-                    </p>
-                  </div>
-                  <div class="derivation-step">
-                    <math
-                      display="block"
-                      aria-label="Robust stable phase locking requires coupling greater than the absolute natural frequency difference"
-                      ><mi>K</mi><mo>&gt;</mo><mo>|</mo><mi>Δ</mi
-                      ><mo>|</mo></math
-                    ><math
-                      display="block"
-                      aria-label="The stable phase gap is arcsine delta capital over K"
-                      ><msub><mi>δ</mi><mi>s</mi></msub
-                      ><mo>=</mo><mi>arcsin</mi><mo>(</mo
-                      ><mfrac><mi>Δ</mi><mi>K</mi></mfrac
-                      ><mo>)</mo></math
-                    >
-                    <p>
-                      3. Below |Δ|, no fixed gap. At equality, attraction is
-                      slow and one-sided. Above it, small gap errors shrink.
-                    </p>
-                  </div>
-                </div></div></details>
+                </details>
               </div>
               <div class="condition-visual" data-demo="condition">
                 <div class="condition-pair">
@@ -584,7 +603,10 @@
                   ></canvas>
                 </div>
                 <p class="condition-motion" id="condition-motion"></p>
-                <p class="condition-wrap">Positive δ′ grows the gap, negative shrinks it, and zero fixes it. Both views wrap at ±π.</p>
+                <p class="condition-wrap">
+                  Positive δ′ grows the gap, negative shrinks it, and zero fixes
+                  it. Both views wrap at ±π.
+                </p>
                 <label class="range-control"
                   >K <output id="condition-k-value">1.20 s⁻¹</output
                   ><input
@@ -606,96 +628,21 @@
             <div data-view="condition"><div data-sync></div></div>
           </div>
         </section>
-        <section
-          class="slide alignment"
-          id="slide-15"
-          data-title="Phase alignment"
-          ><div class="slide-content"
-            ><div class="split">
-              <div class="story"
-                ><h2>Phase alignment</h2
-                ><p class="lead">r is the average vector length.</p
-                ><div class="formula-block compact"
-                  ><math
-                    display="block"
-                    aria-label="r is the length of the average circle vector"
-                    ><mi>r</mi><mo>=</mo
-                    ><msqrt
-                      ><mrow
-                        ><msup><mi>x̄</mi><mn>2</mn></msup
-                        ><mo>+</mo><msup><mi>ȳ</mi><mn>2</mn></msup></mrow
-                      ></msqrt
-                    ></math
-                  ></div
-                ><div class="derivation-step compact"
-                  ><math
-                    display="block"
-                    aria-label="Average the cosine and sine coordinates of all drummers"
-                    ><mtable columnalign="left"
-                      ><mtr
-                        ><mtd
-                          ><mi>x̄</mi><mo>=</mo
-                          ><mfrac><mn>1</mn><mi>N</mi></mfrac
-                          ><mo>∑</mo><mi>cos</mi
-                          ><msub><mi>θ</mi><mi>i</mi></msub></mtd
-                        ></mtr
-                      ><mtr
-                        ><mtd
-                          ><mi>ȳ</mi><mo>=</mo
-                          ><mfrac><mn>1</mn><mi>N</mi></mfrac
-                          ><mo>∑</mo><mi>sin</mi
-                          ><msub><mi>θ</mi><mi>i</mi></msub></mtd
-                        ></mtr
-                      ></mtable
-                    ></math
-                  ><p class="aside"
-                    >N counts drummers; i labels one. r = 0: cancellation. r =
-                    1: one angle.</p
-                  ></div
-                ><button id="find-alignment" class="text-button"
-                  >Find an aligned moment</button
-                ></div
-              >
-              <div class="alignment-visual"
-                ><canvas
-                  id="alignment-circle"
-                  aria-label="Two uncoupled drummers can align for an instant while keeping different BPM"
-                ></canvas
-                ><div class="alignment-number"
-                  ><output id="alignment-r">0.62</output
-                  ><span>phase alignment r</span></div
-                ><label class="range-control"
-                  >Time <output id="alignment-time-value">0.0 s</output
-                  ><input
-                    id="alignment-time"
-                    type="range"
-                    min="0"
-                    max="12"
-                    step="0.01"
-                    value="0"
-                    aria-label="Time in the uncoupled pair" /></label
-                ><p class="fixed-tempos"
-                  ><span class="drummer-one">60 BPM</span
-                  ><span class="drummer-two">66 BPM</span
-                  ><span>K = 0. No interaction.</span></p
-                ></div
-              >
-            </div>
-            <p class="explanation"
-              >For two drummers, r = |cos(δ/2)|. One aligned frame does not
-              prove equal tempos.</p
-            ></div
-          ></section
-        >
+
         <section
           class="slide group-study"
           id="slide-16"
           data-title="Extend the model to eight drummers"
-          ><div class="slide-content"
-            ><div class="simulation-heading"
-              ><div><h2>Extend the model to eight drummers</h2></div
-              ><div class="group-formula compact"
-                ><math
+        >
+          <div class="slide-content">
+            <div class="simulation-heading">
+              <div><h2>Extend the model to eight drummers</h2></div>
+              <div class="group-formula compact">
+                <p class="equation-recall">
+                  Recall drummer 1’s pair correction (K/2)sin δ. For N drummers,
+                  average N sine responses.
+                </p>
+                <math
                   display="block"
                   aria-label="Each drummer responds to the average sine correction from the whole group"
                   ><msup
@@ -709,79 +656,21 @@
                   ><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub
                   ><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub
                   ><mo>)</mo></math
-                ><p
-                  >N counts drummers. Drummer i hears every j.<br />Add their
-                  sine responses, then average with 1/N. The self-term is
-                  zero.</p
-                ></div
-              ></div
-            >
-
-            <p class="lead"
-              >Opposite sine responses cancel, keeping the average tempo
-              fixed.<br />If all drummers lock, they share that mean: 63 BPM.</p
-            ></div
-          ></section
-        >
-        <section
-          class="slide has-settling normalization"
-          id="slide-17"
-          data-title="Why divide by N?"
-        >
-          <div class="slide-content">
-            <div class="split">
-              <div class="story">
-                <h2>Why divide by N?</h2>
-                <p class="lead">
-                  Copy each tempo–phase pair. Both the sum and N grow by the
-                  same factor.
-                </p>
-                <div class="compact">
-                  <math
-                    display="block"
-                    aria-label="Duplicating every contribution c times cancels with the larger denominator"
-                    ><mfrac
-                      ><mi>K</mi><mrow><mi>c</mi><mi>N</mi></mrow></mfrac
-                    ><mo>(</mo><mi>c</mi><mi>S</mi><mo>)</mo><mo>=</mo
-                    ><mfrac><mi>K</mi><mi>N</mi></mfrac
-                    ><mi>S</mi></math
-                  >
-                </div>
-                <p class="aside">
-                  S is the original sum; c is the copy count. Adding new tempos
-                  would be a different experiment.
-                </p>
-              </div>
-              <div class="demo" data-demo="count">
-                <canvas
-                  data-circle
-                  data-order
-                  aria-label="Duplicating the same four tempo-phase pairs preserves their normalized motion"
-                ></canvas>
-                <div
-                  class="scenario-buttons count-buttons"
-                  role="group"
-                  aria-label="Duplicated group size"
                 >
-                  <button data-count="4" class="selected" aria-pressed="true">
-                    4 drummers</button
-                  ><button data-count="8">8</button
-                  ><button data-count="16">16</button>
-                </div>
-                <div class="transport">
-                  <button data-play>Pause</button
-                  ><button data-reset>Reset</button><span data-time></span>
-                </div>
-                <p class="theory-line">
-                  K = 2. Final r ≈ 0.923 for 4, 8, and 16 drummers.
+                <p>
+                  N counts drummers. Drummer i hears every j.<br />Add their
+                  sine responses, then average with 1/N. The self-term is zero.
                 </p>
               </div>
             </div>
-            <div class="settling-footer" data-view="count">
-              <div data-sync></div>
-            </div>
+
+            <p class="lead">
+              Opposite sine responses cancel, keeping the average tempo
+              fixed.<br />If all drummers lock, they share that mean: 63 BPM.
+            </p>
           </div>
         </section>
+
         <section
           class="slide has-settling group-simulation"
           id="slide-group-simulation"
@@ -828,16 +717,31 @@
           </div>
         </section>
         <section
-          data-part="The general solution"
+          class="slide section-divider tone-ink"
+          id="slide-general-section"
+          data-part="General Solution"
+          data-title="General solution"
+        >
+          <div class="slide-content">
+            <h2>General solution</h2>
+            <p class="divider-equation">δ′ = Δ − K sin δ</p>
+          </div>
+        </section>
+        <section
           class="slide mean-phase tone-ink"
           id="slide-8"
           data-title="Mean phase and gap"
-          ><div class="slide-content"
-            ><div class="stack narrow"
-              ><h2>Mean phase and gap</h2>
+        >
+          <div class="slide-content">
+            <div class="stack narrow">
+              <h2>Mean phase and gap</h2>
+              <p class="aside equation-recall">
+                Recall δ′ = Δ − K sin δ. Also track the mean to recover both
+                phases.
+              </p>
               <div class="equation-steps">
-                <div
-                  ><math
+                <div>
+                  <math
                     display="block"
                     aria-label="m is the average of the two phases"
                     ><mi>m</mi><mo>=</mo
@@ -847,10 +751,13 @@
                         ><mo>+</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow
                       ><mn>2</mn></mfrac
                     ></math
-                  ><p>1. For the pair, track the mean m and gap δ.</p></div
-                >
-                <div class="derivation-step"
-                  ><math
+                  >
+                  <p>
+                    1. Define m. Let Ω = (ω₁ + ω₂)/2 be the mean speed (rad/s).
+                  </p>
+                </div>
+                <div class="derivation-step">
+                  <math
                     class="wide-equation"
                     display="block"
                     aria-label="Adding the equations cancels the corrections"
@@ -888,10 +795,14 @@
                         ><mo>+</mo><msub><mi>ω</mi><mn>2</mn></msub></mrow
                       ><mn>2</mn></mfrac
                     ><mo>=</mo><mi>Ω</mi></math
-                  ><p>2. Add the rates. The corrections cancel.</p></div
-                >
-                <div class="derivation-step"
-                  ><math
+                  >
+                  <p>
+                    2. The corrections cancel. Let m₀ = m(0) be the starting
+                    mean phase (rad).
+                  </p>
+                </div>
+                <div class="derivation-step">
+                  <math
                     display="block"
                     aria-label="The two phases are the mean motion minus or plus half the gap"
                     ><mtable columnalign="left"
@@ -911,15 +822,13 @@
                         ></mtr
                       ></mtable
                     ></math
-                  ><p
-                    >3. Integrate m′ = Ω. Split the gap equally.<br />m₀:
-                    initial mean (rad); Ω: mean preferred speed (rad/s).</p
-                  ></div
-                >
+                  >
+                  <p>3. Integrate to m = m₀ + Ωt, then subtract or add δ/2.</p>
+                </div>
               </div>
-            </div></div
-          ></section
-        >
+            </div>
+          </div>
+        </section>
         <section
           class="slide has-settling comparison tone-ink"
           id="slide-14"
@@ -990,38 +899,78 @@
           </div>
         </section>
         <section
-          class="slide has-settling separation"
+          class="slide case-derivation has-settling separation"
           id="slide-7"
-          data-title="Equal tempos"
+          data-title="Case 1 — Equal natural tempos"
+          data-part="Equal natural tempos (Δ = 0)"
         >
           <div class="slide-content">
             <div class="split math-split">
               <div class="story">
                 <h2>Equal tempos</h2>
-                <p class="aside">
-                  1. Both prefer 63 BPM, so Δ = 0.<br />Start at 0 and π/2
-                  radians.
+                <p class="aside equation-recall">
+                  Recall δ′ = Δ − K sin δ. Set Δ = 0. Demo 63 / 63 BPM, K = 1
+                  s⁻¹, start 0 / π/2 rad.
                 </p>
                 <div class="equation-steps compact">
                   <div>
-                    <math
-                      display="block"
-                      aria-label="For equal natural frequencies, delta prime equals minus K sine delta"
-                      ><msup><mi>δ</mi><mo>′</mo></msup
-                      ><mo>=</mo><mo>−</mo><mi>K</mi><mi>sin</mi
-                      ><mi>δ</mi></math
+                    <p>1. Set Δ = 0 in the gap ODE.</p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd><mi>δ</mi><mo>′</mo></mtd
+                          ><mtd
+                            ><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi
+                            ><mi mathvariant="normal">sin</mi><mo>(</mo
+                            ><mi>δ</mi><mo>)</mo></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd></mtd
+                          ><mtd
+                            ><mo>=</mo><mo>−</mo><mi>K</mi
+                            ><mi mathvariant="normal">sin</mi><mo>(</mo
+                            ><mi>δ</mi><mo>)</mo></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
                     >
                   </div>
-                  <div class="derivation-step">
-                    <math
-                      display="block"
-                      aria-label="Separate the phase and time terms"
-                      ><mfrac
-                        ><mrow><mi>d</mi><mi>δ</mi></mrow
-                        ><mrow><mi>sin</mi><mi>δ</mi></mrow></mfrac
-                      ><mo>=</mo><mo>−</mo><mi>K</mi><mi>d</mi><mi>t</mi></math
+                  <div>
+                    <p>2. Divide by sin δ and separate.</p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd
+                            ><mfrac
+                              ><mrow><mi>δ</mi><mo>′</mo></mrow
+                              ><mrow
+                                ><mi mathvariant="normal">sin</mi><mo>(</mo
+                                ><mi>δ</mi><mo>)</mo></mrow
+                              ></mfrac
+                            ></mtd
+                          ><mtd><mo>=</mo><mo>−</mo><mi>K</mi></mtd></mtr
+                        ><mtr
+                          ><mtd
+                            ><mfrac
+                              ><mrow><mi>d</mi><mi>δ</mi></mrow
+                              ><mrow
+                                ><mi mathvariant="normal">sin</mi><mo>(</mo
+                                ><mi>δ</mi><mo>)</mo></mrow
+                              ></mfrac
+                            ></mtd
+                          ><mtd
+                            ><mo>=</mo><mo>−</mo><mi>K</mi><mi>d</mi
+                            ><mi>t</mi></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
                     >
-                    <p>2. Divide by sin δ and separate phase from time.</p>
                   </div>
                 </div>
               </div>
@@ -1038,8 +987,8 @@
               </div>
             </div>
             <p class="explanation">
-              K = 1 s⁻¹; t is time in seconds. Divide only where sin δ ≠ 0. Gaps
-              of 0 and π stay fixed.
+              K &gt; 0, −π &lt; δ &lt; π. Restore the excluded fixed gaps 0 and
+              π.
             </p>
             <div class="settling-footer" data-view="warmup">
               <div data-sync></div>
@@ -1047,146 +996,497 @@
           </div>
         </section>
         <section
-          class="slide equal-solution working"
-          id="slide-equal-solution"
-          data-title="Equal tempos — general and particular"
+          class="slide case-derivation equal-solution working"
+          id="slide-equal-integral"
+          data-title="Integrate the equal-tempo gap"
         >
           <div class="slide-content">
             <div class="stack">
-              <h2>How fast does the gap close?</h2>
-              <p class="aside">
-                For Δ = 0 and K &gt; 0, δ′ = −K sin δ. Use −π &lt; δ &lt; π, so
-                the half-angle stays finite.
+              <h2>Integrate the equal-tempo gap</h2>
+              <p class="aside equation-recall">
+                Recall dδ/sin δ = −K dt. Check the antiderivative using the
+                chain rule.
               </p>
               <div class="equation-steps compact">
                 <div>
-                  <p>
-                    1. The antiderivative of 1/sin δ is ln|tan(δ/2)|. Integrate
-                    with a free constant B.
-                  </p>
+                  <p>1. Chain rule, then sin δ = 2 sin(δ/2) cos(δ/2).</p>
                   <math display="block"
-                    ><mi>ln</mi><mo>|</mo><mi>tan</mi
-                    ><mfrac><mi>δ</mi><mn>2</mn></mfrac
-                    ><mo>|</mo><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi><mo>+</mo
-                    ><mi>B</mi></math
+                    ><mtable columnalign="left" rowspacing="0.15em"
+                      ><mtr
+                        ><mtd
+                          ><mfrac
+                            ><mrow><mi>d</mi></mrow
+                            ><mrow><mi>d</mi><mi>δ</mi></mrow></mfrac
+                          ><mi mathvariant="normal">ln</mi><mo>(</mo><mo>|</mo
+                          ><mi mathvariant="normal">tan</mi><mo>(</mo
+                          ><mfrac
+                            ><mrow><mi>δ</mi></mrow
+                            ><mrow><mn>2</mn></mrow></mfrac
+                          ><mo>)</mo><mo>|</mo><mo>)</mo></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mrow><mn>1</mn></mrow
+                            ><mrow
+                              ><mi mathvariant="normal">tan</mi><mo>(</mo
+                              ><mfrac
+                                ><mrow><mi>δ</mi></mrow
+                                ><mrow><mn>2</mn></mrow></mfrac
+                              ><mo>)</mo></mrow
+                            ></mfrac
+                          ><mo>·</mo
+                          ><mfrac
+                            ><mrow><mn>1</mn></mrow
+                            ><mrow
+                              ><mn>2</mn
+                              ><msup
+                                ><mrow
+                                  ><mi mathvariant="normal">cos</mi><mo>(</mo
+                                  ><mfrac
+                                    ><mrow><mi>δ</mi></mrow
+                                    ><mrow><mn>2</mn></mrow></mfrac
+                                  ><mo>)</mo></mrow
+                                ><mrow><mn>2</mn></mrow></msup
+                              ></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mrow><mn>1</mn></mrow
+                            ><mrow
+                              ><mn>2</mn><mi mathvariant="normal">sin</mi
+                              ><mo>(</mo
+                              ><mfrac
+                                ><mrow><mi>δ</mi></mrow
+                                ><mrow><mn>2</mn></mrow></mfrac
+                              ><mo>)</mo><mi mathvariant="normal">cos</mi
+                              ><mo>(</mo
+                              ><mfrac
+                                ><mrow><mi>δ</mi></mrow
+                                ><mrow><mn>2</mn></mrow></mfrac
+                              ><mo>)</mo></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mrow><mn>1</mn></mrow
+                            ><mrow
+                              ><mi mathvariant="normal">sin</mi><mo>(</mo
+                              ><mi>δ</mi><mo>)</mo></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
                   >
                 </div>
                 <div>
                   <p>
-                    2. General solution. Exponentiate with C = ±exp(B) and undo
-                    tangent. Allow any C, including zero.
+                    2. Use sin δ = 2 sin(δ/2) cos(δ/2), then integrate. B is a
+                    free, dimensionless constant.
                   </p>
-                  <div class="solution-box">
-                    <math display="block"
-                      ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
-                      ><mn>2</mn><mi>arctan</mi><mo>(</mo><mi>C</mi
-                      ><msup
-                        ><mi>e</mi
-                        ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
-                      ><mo>)</mo></math
-                    >
-                  </div>
-                </div>
-                <div>
-                  <p>
-                    3. The start fixes C = tan(δ(0)/2). Here C = tan(π/4) = 1
-                    gives one particular solution.
-                  </p>
-                  <div class="solution-box">
-                    <math display="block"
-                      ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
-                      ><mn>2</mn><mi>arctan</mi><mo>(</mo
-                      ><msup
-                        ><mi>e</mi
-                        ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
-                      ><mo>)</mo></math
-                    >
-                  </div>
+                  <math display="block"
+                    ><mtable
+                      rowspacing="0.15em"
+                      columnalign="right left"
+                      columnspacing="0.35em"
+                      ><mtr
+                        ><mtd
+                          ><mo>∫</mo
+                          ><mfrac
+                            ><mrow><mi>d</mi><mi>δ</mi></mrow
+                            ><mrow
+                              ><mi mathvariant="normal">sin</mi><mo>(</mo
+                              ><mi>δ</mi><mo>)</mo></mrow
+                            ></mfrac
+                          ></mtd
+                        ><mtd
+                          ><mo>=</mo><mo>−</mo><mi>K</mi><mo>∫</mo><mi>d</mi
+                          ><mi>t</mi></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd
+                          ><mi mathvariant="normal">ln</mi><mo>(</mo><mo>|</mo
+                          ><mi mathvariant="normal">tan</mi><mo>(</mo
+                          ><mfrac
+                            ><mrow><mi>δ</mi></mrow
+                            ><mrow><mn>2</mn></mrow></mfrac
+                          ><mo>)</mo><mo>|</mo><mo>)</mo></mtd
+                        ><mtd
+                          ><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi><mo>+</mo
+                          ><mi>B</mi></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
+                  >
                 </div>
               </div>
               <p class="explanation">
-                C is dimensionless. The gap closes as the exponential fades. The
-                excluded gap π is fixed and unstable.
+                The absolute value allows either sign. Restore fixed gaps after
+                integration.
               </p>
             </div>
           </div>
         </section>
         <section
-          class="slide equal-solution working"
-          id="slide-21"
-          data-title="What changes with different tempos?"
+          class="slide has-solution-key case-derivation equal-solution working"
+          id="slide-equal-solution"
+          data-title="General solution — equal tempos"
         >
           <div class="slide-content">
             <div class="stack">
-              <h2>What changes with different tempos?</h2>
-              <p class="aside">
-                Unequal tempos leave a constant push Δ in δ′ = Δ − K sin δ, so
-                the equal-tempo formula cannot solve this ODE. Take oscillator 2
-                as faster, with 0 &lt; Δ &lt; K and 0 ≤ δ(0) &lt; π −
-                arcsin(Δ/K). This keeps the gap below π, so we can recover it
-                from its half-angle.
+              <h2>Equal-tempo solution</h2>
+              <p class="aside equation-recall">
+                Recall ln|tan(δ/2)| = −Kt + B. Here Δ = 0, K &gt; 0 and −π &lt;
+                δ &lt; π.
               </p>
+              <div class="derivation-with-key compact">
+                <div class="equation-steps compact">
+                  <div>
+                    <p>1. Exponentiate with C = ±exp(B), a free constant.</p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd
+                            ><mo>|</mo><mi mathvariant="normal">tan</mi
+                            ><mo>(</mo
+                            ><mfrac
+                              ><mrow><mi>δ</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ><mo>)</mo><mo>|</mo></mtd
+                          ><mtd
+                            ><mo>=</mo
+                            ><msup
+                              ><mrow><mi>e</mi></mrow
+                              ><mrow><mi>B</mi></mrow></msup
+                            ><msup
+                              ><mrow><mi>e</mi></mrow
+                              ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mi mathvariant="normal">tan</mi><mo>(</mo
+                            ><mfrac
+                              ><mrow><mi>δ</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ><mo>)</mo></mtd
+                          ><mtd
+                            ><mo>=</mo><mi>C</mi
+                            ><msup
+                              ><mrow><mi>e</mi></mrow
+                              ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
+                            ></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                  <div>
+                    <p>
+                      2. Take arctan and double. Include C = 0 for the fixed
+                      gap.
+                    </p>
+                    <div class="solution-box compact">
+                      <math display="block"
+                        ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
+                        ><mn>2</mn><mi mathvariant="normal">arctan</mi><mo>(</mo
+                        ><mi>C</mi
+                        ><msup
+                          ><mrow><mi>e</mi></mrow
+                          ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
+                        ><mo>)</mo></math
+                      >
+                    </div>
+                  </div>
+                  <div>
+                    <p>3. The demo start δ(0) = π/2 fixes C = 1.</p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd><mi>C</mi></mtd
+                          ><mtd
+                            ><mo>=</mo><mi mathvariant="normal">tan</mi
+                            ><mo>(</mo
+                            ><mfrac
+                              ><mrow
+                                ><mi>δ</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ><mo>)</mo></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mtd
+                          ><mtd
+                            ><mo>=</mo><mn>2</mn
+                            ><mi mathvariant="normal">arctan</mi><mo>(</mo
+                            ><msup
+                              ><mrow><mi>e</mi></mrow
+                              ><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup
+                            ><mo>)</mo></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                </div>
+                <details class="solution-key" open>
+                  <summary>Symbols</summary>
+                  <div class="sync-notes symbol-notes">
+                    <dl>
+                      <dt>δ(t)</dt>
+                      <dd>Phase difference θ₂ − θ₁ (rad).</dd>
+                      <dt>t</dt>
+                      <dd>Time (s).</dd>
+                      <dt>K</dt>
+                      <dd>Coupling strength (s⁻¹).</dd>
+                      <dt>C</dt>
+                      <dd>Free gap constant, including zero (unitless).</dd>
+                      <dt>e, arctan</dt>
+                      <dd>Exponential base ≈ 2.718 and inverse tangent.</dd>
+                      <dt>θ₁, θ₂</dt>
+                      <dd>Individual phases (rad).</dd>
+                      <dt>m₀</dt>
+                      <dd>Free starting mean phase (rad).</dd>
+                      <dt>Ω</dt>
+                      <dd>Mean natural speed (ω₁ + ω₂)/2 (rad/s).</dd>
+                    </dl>
+                    <p class="phase-recovery">
+                      Recover θ₁,₂ = m₀ + Ωt ∓ δ(t)/2.
+                    </p>
+                    <p class="key-note">
+                      ω₁, ω₂ are the natural angular speeds. Treat radians as
+                      dimensionless in rate units.
+                    </p>
+                  </div>
+                </details>
+              </div>
+              <p class="explanation">
+                In the general family, C and m₀ are free. The exponential closes
+                the gap. The opposite gap π is fixed and unstable. For K = 0,
+                every gap is constant.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="slide case-derivation equal-solution working"
+          id="slide-21"
+          data-title="Unequal natural tempos"
+          data-part="Unequal natural tempos (Δ ≠ 0)"
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Unequal tempos</h2>
+              <p class="aside equation-recall">
+                Recall δ′ = Δ − K sin δ. Label drummer 2 as faster, so Δ &gt; 0.
+                Work between odd multiples of π.
+              </p>
+              <math display="block"
+                ><mi>δ</mi><mo>′</mo><mo>=</mo><mi>Δ</mi><mo>−</mo><mi>K</mi
+                ><mi mathvariant="normal">sin</mi><mo>(</mo><mi>δ</mi
+                ><mo>)</mo></math
+              >
               <div class="equation-steps compact">
                 <div>
                   <p>
-                    1. To turn the sine into a fraction, set u = tan(δ/2). Use
-                    the double-angle formula, then divide top and bottom by
-                    cos²(δ/2).
+                    1. Set u = tan(δ/2). Apply the double-angle identity, then
+                    divide by cos²(δ/2), using sin²(δ/2) + cos²(δ/2) = 1.
                   </p>
-                  <math class="long-equation" display="block"
-                    ><mi>sin</mi><mi>δ</mi><mo>=</mo
-                    ><mfrac
-                      ><mrow
-                        ><mn>2</mn><mi>sin</mi><mo>(</mo><mi>δ</mi><mo>/</mo
-                        ><mn>2</mn><mo>)</mo><mi>cos</mi><mo>(</mo><mi>δ</mi
-                        ><mo>/</mo><mn>2</mn><mo>)</mo></mrow
-                      ><mrow
-                        ><mi>cos</mi><mn>²</mn><mo>(</mo><mi>δ</mi><mo>/</mo
-                        ><mn>2</mn><mo>)</mo><mo>+</mo><mi>sin</mi><mn>²</mn
-                        ><mo>(</mo><mi>δ</mi><mo>/</mo><mn>2</mn
-                        ><mo>)</mo></mrow
-                      ></mfrac
-                    ><mo>=</mo
-                    ><mfrac
-                      ><mrow><mn>2</mn><mi>u</mi></mrow
-                      ><mrow
-                        ><mn>1</mn><mo>+</mo><mi>u</mi><mn>²</mn></mrow
-                      ></mfrac
+                  <math display="block"
+                    ><mtable
+                      rowspacing="0.15em"
+                      columnalign="right left"
+                      columnspacing="0.35em"
+                      ><mtr
+                        ><mtd
+                          ><mi mathvariant="normal">sin</mi><mo>(</mo><mi>δ</mi
+                          ><mo>)</mo></mtd
+                        ><mtd
+                          ><mo>=</mo><mn>2</mn><mi mathvariant="normal">sin</mi
+                          ><mo>(</mo
+                          ><mfrac
+                            ><mrow><mi>δ</mi></mrow
+                            ><mrow><mn>2</mn></mrow></mfrac
+                          ><mo>)</mo><mi mathvariant="normal">cos</mi><mo>(</mo
+                          ><mfrac
+                            ><mrow><mi>δ</mi></mrow
+                            ><mrow><mn>2</mn></mrow></mfrac
+                          ><mo>)</mo></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd></mtd
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mrow
+                              ><mn>2</mn><mi mathvariant="normal">tan</mi
+                              ><mo>(</mo
+                              ><mfrac
+                                ><mrow><mi>δ</mi></mrow
+                                ><mrow><mn>2</mn></mrow></mfrac
+                              ><mo>)</mo></mrow
+                            ><mrow
+                              ><mn>1</mn
+                              ><msup
+                                ><mrow
+                                  ><mi mathvariant="normal">tan</mi><mo>(</mo
+                                  ><mfrac
+                                    ><mrow><mi>δ</mi></mrow
+                                    ><mrow><mn>2</mn></mrow></mfrac
+                                  ><mo>)</mo></mrow
+                                ><mrow><mn>2</mn></mrow></msup
+                              ></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd></mtd
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mrow><mn>2</mn><mi>u</mi></mrow
+                            ><mrow
+                              ><mn>1</mn><mo>+</mo
+                              ><msup
+                                ><mrow><mi>u</mi></mrow
+                                ><mrow><mn>2</mn></mrow></msup
+                              ></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ></mtable
                     ></math
                   >
                 </div>
                 <div>
-                  <p>
-                    2. Since δ = 2 arctan u, the chain rule gives δ′ = 2u′/(1 +
-                    u²). Substitute both expressions.
-                  </p>
+                  <p>2. Invert the substitution and use the chain rule.</p>
+                  <math display="block"
+                    ><mtable
+                      rowspacing="0.15em"
+                      columnalign="right left"
+                      columnspacing="0.35em"
+                      ><mtr
+                        ><mtd><mi>δ</mi></mtd
+                        ><mtd
+                          ><mo>=</mo><mn>2</mn
+                          ><mi mathvariant="normal">arctan</mi><mo>(</mo
+                          ><mi>u</mi><mo>)</mo></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd><mi>δ</mi><mo>′</mo></mtd
+                        ><mtd
+                          ><mo>=</mo
+                          ><mfrac
+                            ><mrow><mn>2</mn><mi>u</mi><mo>′</mo></mrow
+                            ><mrow
+                              ><mn>1</mn><mo>+</mo
+                              ><msup
+                                ><mrow><mi>u</mi></mrow
+                                ><mrow><mn>2</mn></mrow></msup
+                              ></mrow
+                            ></mfrac
+                          ></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
+                  >
+                </div>
+              </div>
+              <p class="explanation">
+                u is dimensionless. Add full turns when arctan changes branch to
+                keep the phase continuous.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="slide case-derivation equal-solution working"
+          id="slide-unequal-quadratic"
+          data-title="Substitute and simplify"
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Substitute and simplify</h2>
+              <p class="aside equation-recall">
+                Recall δ′ = 2u′/(1 + u²) and sin δ = 2u/(1 + u²). Substitute
+                both into δ′ = Δ − K sin δ.
+              </p>
+              <div class="equation-steps compact">
+                <div>
+                  <p>1. Substitute the two half-angle identities.</p>
                   <math display="block"
                     ><mfrac
+                      ><mrow><mn>2</mn><mi>u</mi><mo>′</mo></mrow
                       ><mrow
-                        ><mn>2</mn><msup><mi>u</mi><mo>′</mo></msup></mrow
-                      ><mrow
-                        ><mn>1</mn><mo>+</mo><mi>u</mi><mn>²</mn></mrow
+                        ><mn>1</mn><mo>+</mo
+                        ><msup
+                          ><mrow><mi>u</mi></mrow
+                          ><mrow><mn>2</mn></mrow></msup
+                        ></mrow
                       ></mfrac
                     ><mo>=</mo><mi>Δ</mi><mo>−</mo
                     ><mfrac
                       ><mrow><mn>2</mn><mi>K</mi><mi>u</mi></mrow
                       ><mrow
-                        ><mn>1</mn><mo>+</mo><mi>u</mi><mn>²</mn></mrow
+                        ><mn>1</mn><mo>+</mo
+                        ><msup
+                          ><mrow><mi>u</mi></mrow
+                          ><mrow><mn>2</mn></mrow></msup
+                        ></mrow
                       ></mfrac
                     ></math
                   >
                 </div>
                 <div>
-                  <p>
-                    3. Multiply by 1 + u². The right side is now a quadratic.
-                  </p>
+                  <p>2. Multiply by 1 + u², then expand.</p>
                   <math display="block"
-                    ><mn>2</mn><msup><mi>u</mi><mo>′</mo></msup
-                    ><mo>=</mo><mi>Δ</mi><mi>u</mi><mn>²</mn><mo>−</mo><mn>2</mn
-                    ><mi>K</mi><mi>u</mi><mo>+</mo><mi>Δ</mi></math
+                    ><mtable
+                      rowspacing="0.15em"
+                      columnalign="right left"
+                      columnspacing="0.35em"
+                      ><mtr
+                        ><mtd><mn>2</mn><mi>u</mi><mo>′</mo></mtd
+                        ><mtd
+                          ><mo>=</mo><mi>Δ</mi><mo>(</mo><mn>1</mn><mo>+</mo
+                          ><msup
+                            ><mrow><mi>u</mi></mrow
+                            ><mrow><mn>2</mn></mrow></msup
+                          ><mo>)</mo><mo>−</mo><mn>2</mn><mi>K</mi
+                          ><mi>u</mi></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd></mtd
+                        ><mtd
+                          ><mo>=</mo><mi>Δ</mi
+                          ><msup
+                            ><mrow><mi>u</mi></mrow
+                            ><mrow><mn>2</mn></mrow></msup
+                          ><mo>−</mo><mn>2</mn><mi>K</mi><mi>u</mi><mo>+</mo
+                          ><mi>Δ</mi></mtd
+                        ></mtr
+                      ></mtable
+                    ></math
                   >
                 </div>
               </div>
+              <p class="explanation">
+                We can now use algebra and integration. The sign of K² − Δ²
+                determines which form the solution takes.
+              </p>
             </div>
           </div>
         </section>
@@ -1198,9 +1498,9 @@
           <div class="slide-content">
             <div class="stack">
               <h2>Factor the quadratic</h2>
-              <p class="aside">
-                To separate u from time, we will divide by this quadratic.
-                Factoring first makes the fraction easier to integrate.
+              <p class="aside equation-recall">
+                Recall 2u′ = Δu² − 2Ku + Δ. First solve K &gt; Δ &gt; 0 on 0 ≤
+                δ(0) &lt; π − arcsin(Δ/K). Factor to separate u from time.
               </p>
               <div class="equation-steps compact">
                 <div>
@@ -1244,8 +1544,8 @@
                 <div>
                   <p>
                     3. a and b are dimensionless half-angle values of the stable
-                    and unstable fixed gaps. Factoring gives Δ(u − a)(u − b),
-                    then divide by two.
+                    and unstable fixed gaps. Since a + b = 2K/Δ and ab = 1,
+                    factoring gives Δ(u − a)(u − b), then divide by two.
                   </p>
                   <math display="block"
                     ><msup><mi>u</mi><mo>′</mo></msup
@@ -1265,15 +1565,17 @@
           class="slide equal-solution working"
           id="slide-partial-fractions"
           data-title="Separate and integrate"
-          ><div class="slide-content"
-            ><div class="stack"
-              ><h2>Separate and integrate</h2
-              ><p class="aside"
-                >The roots give fixed gaps. Our starting range gives 0 ≤ u &lt; b, so only u = a is possible as a fixed point. For a
-                changing gap, divide by both factors and multiply by dt.</p
-              ><div class="equation-steps compact"
-                ><div
-                  ><math display="block"
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Separate and integrate</h2>
+              <p class="aside equation-recall">
+                Recall u′ = (Δ/2)(u − a)(u − b). Here 0 ≤ u &lt; b. Divide for
+                changing gaps, then restore the fixed gap u = a.
+              </p>
+              <div class="equation-steps compact">
+                <div>
+                  <math display="block"
                     ><mfrac
                       ><mrow><mi>d</mi><mi>u</mi></mrow
                       ><mrow
@@ -1286,13 +1588,15 @@
                       ><mrow><mi>Δ</mi></mrow
                       ><mrow><mn>2</mn></mrow></mfrac
                     ><mi>d</mi><mi>t</mi></math
-                  ></div
-                ><div
-                  ><p
-                    >1. Split the fraction so each term integrates to a
+                  >
+                </div>
+                <div>
+                  <p>
+                    1. Split the fraction so each term integrates to a
                     logarithm. Combining the two numerators gives (u − b) − (u −
-                    a) = a − b.</p
-                  ><math class="long-equation" display="block"
+                    a) = a − b.
+                  </p>
+                  <math class="long-equation" display="block"
                     ><mfrac
                       ><mrow><mn>1</mn></mrow
                       ><mrow
@@ -1313,12 +1617,14 @@
                       ><mrow><mn>1</mn></mrow
                       ><mrow><mi>u</mi><mo>−</mo><mi>b</mi></mrow></mfrac
                     ><mo>)</mo></math
-                  ></div
-                ><div
-                  ><p
-                    >2. Integrate. Subtracting the two logarithms gives the log
-                    of a ratio.</p
-                  ><math display="block"
+                  >
+                </div>
+                <div>
+                  <p>
+                    2. Integrate with a free, unitless C. The log difference
+                    gives the log of a ratio.
+                  </p>
+                  <math display="block"
                     ><mfrac
                       ><mrow><mn>1</mn></mrow
                       ><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac
@@ -1331,12 +1637,12 @@
                       ><mrow><mi>Δ</mi></mrow
                       ><mrow><mn>2</mn></mrow></mfrac
                     ><mi>t</mi><mo>+</mo><mi>C</mi></math
-                  ></div
-                ></div
-              ></div
-            ></div
-          ></section
-        >
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
         <section
           class="slide equal-solution working"
           id="slide-constant"
@@ -1345,9 +1651,9 @@
           <div class="slide-content">
             <div class="stack">
               <h2>Solve for u</h2>
-              <p class="aside">
-                The logarithm contains u twice. Undo the logarithm first, then
-                collect the terms containing u.
+              <p class="aside equation-recall">
+                Recall ln|(u − a)/(u − b)|/(a − b) = Δt/2 + C. Undo the
+                logarithm and collect the terms containing u.
               </p>
               <div class="equation-steps compact">
                 <div>
@@ -1409,69 +1715,102 @@
           </div>
         </section>
         <section
-          class="slide equal-solution working"
+          class="slide has-solution-key equal-solution working"
           id="slide-23"
-          data-title="General solution"
+          data-title="General solution — unequal, K &gt; Δ"
         >
           <div class="slide-content">
             <div class="stack">
-              <h2>General solution</h2>
-              <p class="aside">
-                Divide by 1 − A exp(−λt) and undo u = tan(δ/2). For this locking
-                branch, A sets the starting gap and m₀ sets the starting mean
-                phase.
+              <h2>General solution — unequal tempos</h2>
+              <p class="aside equation-recall">
+                Recall u(1 − A exp(−λt)) = a − bA exp(−λt). Divide and undo u =
+                tan(δ/2), on the stated branch K &gt; Δ &gt; 0.
               </p>
-              <div class="solution-box compact">
-                <div>
-                  <math display="block"
-                    ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow
-                    ><mo>=</mo><mn>2</mn><mi>arctan</mi><mo>(</mo
-                    ><mfrac
-                      ><mrow
-                        ><mi>a</mi><mo>−</mo><mi>b</mi><mi>A</mi
-                        ><msup
-                          ><mi>e</mi
-                          ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
-                        ></mrow
-                      ><mrow
-                        ><mn>1</mn><mo>−</mo><mi>A</mi
-                        ><msup
-                          ><mi>e</mi
-                          ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
-                        ></mrow
-                      ></mfrac
-                    ><mo>)</mo></math
-                  >
+              <div class="derivation-with-key compact">
+                <div class="solution-box compact">
+                  <div>
+                    <math display="block"
+                      ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow
+                      ><mo>=</mo><mn>2</mn><mi>arctan</mi><mo>(</mo
+                      ><mfrac
+                        ><mrow
+                          ><mi>a</mi><mo>−</mo><mi>b</mi><mi>A</mi
+                          ><msup
+                            ><mi>e</mi
+                            ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                          ></mrow
+                        ><mrow
+                          ><mn>1</mn><mo>−</mo><mi>A</mi
+                          ><msup
+                            ><mi>e</mi
+                            ><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup
+                          ></mrow
+                        ></mfrac
+                      ><mo>)</mo></math
+                    >
+                  </div>
+                  <div>
+                    <math display="block"
+                      ><mi>m</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
+                      ><msub><mi>m</mi><mn>0</mn></msub
+                      ><mo>+</mo><mi>Ω</mi><mi>t</mi></math
+                    >
+                  </div>
+                  <div>
+                    <math display="block"
+                      ><msub><mi>θ</mi><mn>1</mn></msub
+                      ><mo>=</mo><mi>m</mi><mo>−</mo
+                      ><mfrac
+                        ><mrow><mi>δ</mi></mrow
+                        ><mrow><mn>2</mn></mrow></mfrac
+                      ><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub
+                      ><mo>=</mo><mi>m</mi><mo>+</mo
+                      ><mfrac
+                        ><mrow><mi>δ</mi></mrow
+                        ><mrow><mn>2</mn></mrow></mfrac
+                      ></math
+                    >
+                  </div>
                 </div>
-                <div>
-                  <math display="block"
-                    ><mi>m</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
-                    ><msub><mi>m</mi><mn>0</mn></msub
-                    ><mo>+</mo><mi>Ω</mi><mi>t</mi></math
-                  >
-                </div>
-                <div>
-                  <math display="block"
-                    ><msub><mi>θ</mi><mn>1</mn></msub
-                    ><mo>=</mo><mi>m</mi><mo>−</mo
-                    ><mfrac
-                      ><mrow><mi>δ</mi></mrow
-                      ><mrow><mn>2</mn></mrow></mfrac
-                    ><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub
-                    ><mo>=</mo><mi>m</mi><mo>+</mo
-                    ><mfrac
-                      ><mrow><mi>δ</mi></mrow
-                      ><mrow><mn>2</mn></mrow></mfrac
-                    ></math
-                  >
-                </div>
+                <details class="solution-key" open>
+                  <summary>Symbols</summary>
+                  <div class="sync-notes symbol-notes">
+                    <dl>
+                      <dt>δ, m</dt>
+                      <dd>Gap and mean phase (rad).</dd>
+                      <dt>t</dt>
+                      <dd>Time (s).</dd>
+                      <dt>θ₁, θ₂</dt>
+                      <dd>Individual phases (rad).</dd>
+                      <dt>m₀</dt>
+                      <dd>Free starting mean phase (rad).</dd>
+                      <dt>Ω</dt>
+                      <dd>Mean natural speed (ω₁ + ω₂)/2 (rad/s).</dd>
+                      <dt>K, Δ</dt>
+                      <dd>
+                        Coupling (s⁻¹) and natural-speed difference ω₂ − ω₁
+                        (rad/s).
+                      </dd>
+                      <dt>λ</dt>
+                      <dd>√(K² − Δ²), local decay rate (s⁻¹).</dd>
+                      <dt>a, b</dt>
+                      <dd>(K ∓ λ)/Δ, fixed half-angle values (unitless).</dd>
+                      <dt>A</dt>
+                      <dd>Free gap constant (unitless).</dd>
+                      <dt>e, arctan</dt>
+                      <dd>Exponential base and inverse tangent.</dd>
+                    </dl>
+                    <p class="key-note">
+                      ω₁, ω₂ are the natural angular speeds. Treat radians as
+                      dimensionless in rate units.
+                    </p>
+                  </div>
+                </details>
               </div>
               <p class="explanation">
-                The free constants are m₀ and A. The parameters K and Δ fix a, b
-                and λ. Here A ≤ a/b keeps the chosen starting gap nonnegative. A
-                = 0 gives the stable gap from the start. As the exponential
-                fades, δ approaches 2 arctan(a) and both speeds approach Ω.
-                Smaller λ means slower settling.
+                m₀ and A are free. K and Δ fix a, b and λ. For this branch, A ≤
+                a/b. A = 0 is the fixed stable gap. As t grows, δ → 2 arctan(a)
+                and both speeds → Ω. Smaller λ means slower settling.
               </p>
               <button class="text-button" data-jump="13">
                 Jump to the error comparison
@@ -1480,47 +1819,406 @@
           </div>
         </section>
         <section
-          data-part="The unique solution"
+          class="slide has-solution-key case-derivation equal-solution working"
+          id="slide-unequal-critical"
+          data-title="Unequal tempos — critical coupling"
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Critical coupling</h2>
+              <p class="aside equation-recall">
+                Recall 2u′ = Δu² − 2Ku + Δ. At K = Δ &gt; 0, complete the square
+                with v = Δu − K (s⁻¹).
+              </p>
+              <div class="derivation-with-key compact">
+                <div class="equation-steps compact">
+                  <div>
+                    <p>
+                      1. Multiply the quadratic equation by Δ. Use (Δu − K)² =
+                      Δ²u² − 2KΔu + K².
+                    </p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd><mi>v</mi><mo>′</mo></mtd
+                          ><mtd
+                            ><mo>=</mo><mi>Δ</mi><mi>u</mi><mo>′</mo></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd></mtd
+                          ><mtd
+                            ><mo>=</mo
+                            ><mfrac
+                              ><mrow
+                                ><msup
+                                  ><mrow><mi>v</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></msup
+                                ><mo>+</mo
+                                ><msup
+                                  ><mrow><mi>Δ</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></msup
+                                ><mo>−</mo
+                                ><msup
+                                  ><mrow><mi>K</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></msup
+                                ></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                  <div>
+                    <p>
+                      2. Set K = Δ and separate. Integrate, double, and call the
+                      constant C (seconds).
+                    </p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd
+                            ><mfrac
+                              ><mrow><mi>d</mi><mi>v</mi></mrow
+                              ><mrow
+                                ><msup
+                                  ><mrow><mi>v</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></msup
+                                ></mrow
+                              ></mfrac
+                            ></mtd
+                          ><mtd
+                            ><mo>=</mo
+                            ><mfrac
+                              ><mrow><mi>d</mi><mi>t</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mo>−</mo
+                            ><mfrac
+                              ><mrow><mn>2</mn></mrow
+                              ><mrow><mi>v</mi></mrow></mfrac
+                            ></mtd
+                          ><mtd
+                            ><mo>=</mo><mi>t</mi><mo>+</mo><mi>C</mi></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd><mi>v</mi></mtd
+                          ><mtd
+                            ><mo>=</mo><mo>−</mo
+                            ><mfrac
+                              ><mrow><mn>2</mn></mrow
+                              ><mrow
+                                ><mi>t</mi><mo>+</mo><mi>C</mi></mrow
+                              ></mfrac
+                            ></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                  <div class="solution-box compact">
+                    <math display="block"
+                      ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
+                      ><mn>2</mn><mi mathvariant="normal">arctan</mi><mo>(</mo
+                      ><mn>1</mn><mo>−</mo
+                      ><mfrac
+                        ><mrow><mn>2</mn></mrow
+                        ><mrow
+                          ><mi>Δ</mi><mo>(</mo><mi>t</mi><mo>+</mo><mi>C</mi
+                          ><mo>)</mo></mrow
+                        ></mfrac
+                      ><mo>)</mo></math
+                    >
+                  </div>
+                </div>
+                <details class="solution-key" open>
+                  <summary>Symbols</summary>
+                  <div class="sync-notes symbol-notes">
+                    <dl>
+                      <dt>δ(t)</dt>
+                      <dd>Phase difference θ₂ − θ₁ (rad).</dd>
+                      <dt>t</dt>
+                      <dd>Time (s).</dd>
+                      <dt>K = Δ</dt>
+                      <dd>
+                        Critical coupling equals the positive natural-speed
+                        difference (s⁻¹).
+                      </dd>
+                      <dt>C</dt>
+                      <dd>Free integration constant (s).</dd>
+                      <dt>arctan, π</dt>
+                      <dd>Inverse tangent and circle constant.</dd>
+                      <dt>θ₁, θ₂</dt>
+                      <dd>Individual phases (rad).</dd>
+                      <dt>m₀</dt>
+                      <dd>Free starting mean phase (rad).</dd>
+                      <dt>Ω</dt>
+                      <dd>Mean natural speed (ω₁ + ω₂)/2 (rad/s).</dd>
+                    </dl>
+                    <p class="phase-recovery">
+                      Recover θ₁,₂ = m₀ + Ωt ∓ δ(t)/2.
+                    </p>
+                    <p class="key-note">
+                      ω₁, ω₂ are the natural angular speeds. Treat radians as
+                      dimensionless in rate units.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <p class="explanation">
+                Undo u = (K + v)/Δ. Continue across poles with full turns.
+                Restore the fixed gap π/2. C and m₀ are free. Attraction is
+                one-sided.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="slide has-solution-key case-derivation equal-solution working"
+          id="slide-unequal-drifting"
+          data-title="Unequal tempos — drifting"
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Drifting gaps</h2>
+              <p class="aside equation-recall">
+                Recall v = Δu − K and v′ = (v² + Δ² − K²)/2. For 0 ≤ K &lt; Δ,
+                set η = √(Δ² − K²) (eta, s⁻¹).
+              </p>
+              <div class="derivation-with-key compact">
+                <div class="equation-steps compact">
+                  <div>
+                    <p>
+                      1. Separate, then integrate using d/dv arctan(v/η) = η/(v² + η²). Let C be a free constant (s).
+                    </p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd
+                            ><mfrac
+                              ><mrow><mi>d</mi><mi>v</mi></mrow
+                              ><mrow
+                                ><msup
+                                  ><mrow><mi>v</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></msup
+                                ><mo>+</mo
+                                ><msup
+                                  ><mrow><mi>η</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></msup
+                                ></mrow
+                              ></mfrac
+                            ></mtd
+                          ><mtd
+                            ><mo>=</mo
+                            ><mfrac
+                              ><mrow><mi>d</mi><mi>t</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mfrac
+                              ><mrow><mn>1</mn></mrow
+                              ><mrow><mi>η</mi></mrow></mfrac
+                            ><mi mathvariant="normal">arctan</mi><mo>(</mo
+                            ><mfrac
+                              ><mrow><mi>v</mi></mrow
+                              ><mrow><mi>η</mi></mrow></mfrac
+                            ><mo>)</mo></mtd
+                          ><mtd
+                            ><mo>=</mo
+                            ><mfrac
+                              ><mrow><mi>t</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ><mo>+</mo><mi>C</mi></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                  <div>
+                    <p>2. Multiply by η, write B = ηC, and undo tangent.</p>
+                    <math display="block"
+                      ><mtable
+                        rowspacing="0.15em"
+                        columnalign="right left"
+                        columnspacing="0.35em"
+                        ><mtr
+                          ><mtd
+                            ><mi mathvariant="normal">arctan</mi><mo>(</mo
+                            ><mfrac
+                              ><mrow><mi>v</mi></mrow
+                              ><mrow><mi>η</mi></mrow></mfrac
+                            ><mo>)</mo></mtd
+                          ><mtd
+                            ><mo>=</mo
+                            ><mfrac
+                              ><mrow><mi>η</mi><mi>t</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ><mo>+</mo><mi>B</mi></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd><mi>v</mi></mtd
+                          ><mtd
+                            ><mo>=</mo><mi>η</mi
+                            ><mi mathvariant="normal">tan</mi><mo>(</mo
+                            ><mfrac
+                              ><mrow><mi>η</mi><mi>t</mi></mrow
+                              ><mrow><mn>2</mn></mrow></mfrac
+                            ><mo>+</mo><mi>B</mi><mo>)</mo></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                  <div class="solution-box compact">
+                    <math display="block"
+                      ><mtable columnalign="left" rowspacing="0.15em"
+                        ><mtr
+                          ><mtd
+                            ><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo
+                            ><mo>=</mo></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mn>2</mn><mi mathvariant="normal">arctan</mi
+                            ><mo>(</mo
+                            ><mfrac
+                              ><mrow
+                                ><mi>K</mi><mo>+</mo><mi>η</mi
+                                ><mi mathvariant="normal">tan</mi><mo>(</mo
+                                ><mfrac
+                                  ><mrow><mi>η</mi><mi>t</mi></mrow
+                                  ><mrow><mn>2</mn></mrow></mfrac
+                                ><mo>+</mo><mi>B</mi><mo>)</mo></mrow
+                              ><mrow><mi>Δ</mi></mrow></mfrac
+                            ><mo>)</mo></mtd
+                          ></mtr
+                        ></mtable
+                      ></math
+                    >
+                  </div>
+                </div>
+                <details class="solution-key" open>
+                  <summary>Symbols</summary>
+                  <div class="sync-notes symbol-notes">
+                    <dl>
+                      <dt>δ(t)</dt>
+                      <dd>Phase difference θ₂ − θ₁ (rad).</dd>
+                      <dt>t</dt>
+                      <dd>Time (s).</dd>
+                      <dt>K, Δ</dt>
+                      <dd>
+                        Coupling (s⁻¹) and positive natural-speed difference
+                        (rad/s).
+                      </dd>
+                      <dt>η</dt>
+                      <dd>√(Δ² − K²), drift-rate scale (s⁻¹).</dd>
+                      <dt>B</dt>
+                      <dd>Free integration angle (unitless).</dd>
+                      <dt>tan, arctan</dt>
+                      <dd>Tangent and inverse tangent.</dd>
+                      <dt>θ₁, θ₂</dt>
+                      <dd>Individual phases (rad).</dd>
+                      <dt>m₀</dt>
+                      <dd>Free starting mean phase (rad).</dd>
+                      <dt>Ω</dt>
+                      <dd>Mean natural speed (ω₁ + ω₂)/2 (rad/s).</dd>
+                    </dl>
+                    <p class="phase-recovery">
+                      Recover θ₁,₂ = m₀ + Ωt ∓ δ(t)/2.
+                    </p>
+                    <p class="key-note">
+                      ω₁, ω₂ are the natural angular speeds. Treat radians as
+                      dimensionless in rate units.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <p class="explanation">
+                Undo u = (K + v)/Δ. Add full turns across poles to continue the
+                drifting phase.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="slide section-divider tone-ink"
+          id="slide-unique-section"
+          data-part="Unique Solution"
+          data-title="Unique solution"
+        >
+          <div class="slide-content">
+            <h2>Unique solution</h2>
+            <p class="divider-equation">
+              Choose the constants from the starting phases. The smooth sine
+              equation gives each start a unique trajectory.
+            </p>
+          </div>
+        </section>
+        <section
           class="slide equal-solution working"
           id="slide-initial"
           data-title="Apply the starting conditions"
-          ><div class="slide-content"
-            ><div class="stack"
-              ><h2>Apply the starting conditions</h2
-              ><p class="aside"
-                >Use the 60 and 66 BPM pair with K = 1.2 s⁻¹. The starting
-                phases 0 and 1.8 rad fix both constants. The smooth sine law
-                gives one trajectory for each start.</p
-              ><div class="equation-steps compact"
-                ><div
-                  ><p
-                    >1. Average the phases for m₀. Subtract them for the gap.</p
-                  ><math display="block"
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Apply the starting conditions</h2>
+              <p class="aside equation-recall">
+                Recall (u − a)/(u − b) = A exp(−λt) for the locking branch. Use
+                60/66 BPM, K = 1.2 s⁻¹ and starting phases 0 / 1.8 rad to fix m₀
+                and A.
+              </p>
+              <div class="equation-steps compact">
+                <div>
+                  <p>
+                    1. Average the phases for m₀. Subtract them for the gap.
+                  </p>
+                  <math display="block"
                     ><msub><mi>m</mi><mn>0</mn></msub
                     ><mo>=</mo
                     ><mfrac
                       ><mrow><mn>0</mn><mo>+</mo><mn>1.8</mn></mrow
                       ><mrow><mn>2</mn></mrow></mfrac
-                    ><mo>=</mo><mn>0.9</mn></math>
-                  <math display="block"><mi>δ</mi><mo>(</mo
-                    ><mn>0</mn><mo>)</mo><mo>=</mo><mn>1.8</mn><mo>−</mo
-                    ><mn>0</mn><mo>=</mo><mn>1.8</mn></math
-                  ></div
-                ><div
-                  ><p>2. Evaluate the half-angle substitution at t = 0.</p
-                  ><math display="block"
+                    ><mo>=</mo><mn>0.9</mn></math
+                  >
+                  <math display="block"
+                    ><mi>δ</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo
+                    ><mn>1.8</mn><mo>−</mo><mn>0</mn><mo>=</mo
+                    ><mn>1.8</mn></math
+                  >
+                </div>
+                <div>
+                  <p>2. Evaluate the half-angle substitution at t = 0.</p>
+                  <math display="block"
                     ><msub><mi>u</mi><mn>0</mn></msub
                     ><mo>=</mo><mi>tan</mi><mo>(</mo
                     ><mfrac
                       ><mrow><mn>1.8</mn></mrow
                       ><mrow><mn>2</mn></mrow></mfrac
                     ><mo>)</mo><mo>≈</mo><mn>1.2602</mn></math
-                  ></div
-                ><div
-                  ><p
-                    >3. At t = 0 the exponential is 1. The ratio therefore gives
-                    A directly.</p
-                  ><math display="block"
+                  >
+                </div>
+                <div>
+                  <p>
+                    3. At t = 0 the exponential is 1. The ratio therefore gives
+                    A directly.
+                  </p>
+                  <math display="block"
                     ><mi>A</mi><mo>=</mo
                     ><mfrac
                       ><mrow
@@ -1531,31 +2229,34 @@
                         ><mo>−</mo><mi>b</mi></mrow
                       ></mfrac
                     ></math
-                  ></div
-                ></div
-              ></div
-            ></div
-          ></section
-        >
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
         <section
           class="slide equal-solution working"
           id="slide-unique"
           data-title="Unique solution for 60 and 66 BPM"
-          ><div class="slide-content"
-            ><div class="stack"
-              ><h2>Unique solution for 60 and 66 BPM</h2
-              ><p class="aside"
-                >Convert the difference and mean to rad/s. Δ = 6 × 2π/60 = 0.2π and Ω = 63 × 2π/60 = 2.1π. With K = 1.2 s⁻¹, λ = √(1.2² − Δ²) ≈ 1.0224
-                s⁻¹.</p
-              ><p class="aside"
-                >The roots (1.2 ∓ λ)/Δ give a ≈ 0.2827 and b ≈ 3.5370. Then A ≈
-                (1.2602 − 0.2827)/(1.2602 − 3.5370) ≈ −0.4293 and −bA ≈
-                1.5184.</p
-              ><div class="solution-box compact"
-                ><div
-                  ><math class="long-equation" display="block"
-                    ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>≈</mo><mn>2</mn
-                    ><mi>arctan</mi><mo>(</mo
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Unique solution for 60 and 66 BPM</h2>
+              <p class="aside equation-recall">
+                Recall m₀ = 0.9 and A = (tan 0.9 − a)/(tan 0.9 − b). Convert the
+                tempos to Δ = 6 × 2π/60 = 0.2π and Ω = 63 × 2π/60 = 2.1π. Then λ
+                = √(1.2² − Δ²) ≈ 1.0224 s⁻¹.
+              </p>
+              <p class="aside">
+                The roots (1.2 ∓ λ)/Δ give a ≈ 0.2827 and b ≈ 3.5370. Then A ≈
+                (1.2602 − 0.2827)/(1.2602 − 3.5370) ≈ −0.4293 and −bA ≈ 1.5184.
+              </p>
+              <div class="solution-box compact">
+                <div>
+                  <math class="long-equation" display="block"
+                    ><mrow><mi>δ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow
+                    ><mo>≈</mo><mn>2</mn><mi>arctan</mi><mo>(</mo
                     ><mfrac
                       ><mrow
                         ><mn>0.2827</mn><mo>+</mo><mn>1.5184</mn
@@ -1575,15 +2276,17 @@
                         ></mrow
                       ></mfrac
                     ><mo>)</mo></math
-                  ></div
-                ><div
-                  ><math display="block"
+                  >
+                </div>
+                <div>
+                  <math display="block"
                     ><mi>m</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo
                     ><mn>0.9</mn><mo>+</mo><mn>2.1</mn><mi>π</mi
                     ><mi>t</mi></math
-                  ></div
-                ><div
-                  ><math display="block"
+                  >
+                </div>
+                <div>
+                  <math display="block"
                     ><msub><mi>θ</mi><mn>1</mn></msub
                     ><mo>=</mo><mi>m</mi><mo>−</mo
                     ><mfrac
@@ -1595,16 +2298,17 @@
                       ><mrow><mi>δ</mi></mrow
                       ><mrow><mn>2</mn></mrow></mfrac
                     ></math
-                  ></div
-                ></div
-              ><p class="explanation"
-                >At t = 0 the phases are 0 and 1.8 rad. As t grows, the gap
+                  >
+                </div>
+              </div>
+              <p class="explanation">
+                At t = 0 the phases are 0 and 1.8 rad. As t grows, the gap
                 shrinks toward 31.6° while the mean keeps turning at 63 BPM. The
-                coefficients above are rounded.</p
-              ></div
-            ></div
-          ></section
-        >
+                coefficients above are rounded.
+              </p>
+            </div>
+          </div>
+        </section>
         <section
           class="slide has-settling locked-result tone-signal"
           id="slide-10"
@@ -1653,22 +2357,30 @@
           </div>
         </section>
         <section
-          data-part="Numerical methods"
-          class="slide euler"
-          id="slide-11"
-          data-title="Euler’s method"
-          ><div class="slide-content"
-            ><div class="split">
-              <div class="story"
-                ><h2>Euler’s method</h2>
-                <p class="lead"
-                  >Check a numerical estimate against the exact gap.</p
-                >
-                <p class="math-definition"
-                  >g(δ) = δ′ = Δ − K sin δ is the gap rate (rad/s).</p
-                >
-                <div class="formula-block"
-                  ><math
+          class="slide section-divider tone-ink"
+          id="slide-numerical-section"
+          data-part="Numerical Solutions (Euler &amp; RK4)"
+          data-title="Numerical solutions (Euler &amp; RK4)"
+        >
+          <div class="slide-content">
+            <h2>Numerical solutions<br /><span>Euler &amp; RK4</span></h2>
+            <p class="divider-equation">δ′ = Δ − K sin δ</p>
+          </div>
+        </section>
+        <section class="slide euler" id="slide-11" data-title="Euler’s method">
+          <div class="slide-content">
+            <div class="split">
+              <div class="story">
+                <h2>Euler’s method</h2>
+                <p class="lead">
+                  Recall δ′ = Δ − K sin δ. Estimate the gap one step at a time.
+                </p>
+                <p class="math-definition">
+                  Let g(δ) = Δ − K sin δ (rad/s), h the step (s), and n the step
+                  index.
+                </p>
+                <div class="formula-block">
+                  <math
                     display="block"
                     aria-label="Euler: next gap equals current gap plus step size times the current gap rate"
                     ><msub
@@ -1678,52 +2390,62 @@
                     ><mo>+</mo><mi>h</mi><mi>g</mi><mo>(</mo
                     ><msub><mi>δ</mi><mi>n</mi></msub
                     ><mo>)</mo></math
-                  ></div
-                >
-                <p class="aside"
-                  >1. Read the rate. 2. Multiply by h. 3. Add to the gap.<br />h:
-                  seconds per step. n: step number.</p
-                >
+                  >
+                </div>
+                <p class="aside">
+                  Read the rate, multiply by h, and add to the gap.
+                </p>
               </div>
-              <div class="numerical-demo" data-method="euler"
-                ><canvas
+              <div class="numerical-demo" data-method="euler">
+                <canvas
                   data-numerical
                   aria-label="Euler steps compared with the exact changing-gap solution"
-                ></canvas
-                ><div class="transport"
-                  ><button data-numerical-step>Take one step</button
+                ></canvas>
+                <div class="transport">
+                  <button data-numerical-step>Take one step</button
                   ><button data-numerical-reset>Reset</button
                   ><label
                     >h
                     <select
                       data-numerical-h
                       aria-label="Euler demonstration step size"
-                      ><option value="1">1 s</option
-                      ><option value="0.5" selected>0.5 s</option
-                      ><option value="0.2">0.2 s</option></select
-                    ></label
-                  ></div
-                ><p data-numerical-readout class="theory-line"></p
-              ></div> </div></div
-        ></section>
+                    >
+                      <option value="1">1 s</option>
+                      <option value="0.5" selected>0.5 s</option>
+                      <option value="0.2">0.2 s</option>
+                    </select></label
+                  >
+                </div>
+                <p data-numerical-readout class="theory-line"></p>
+              </div>
+            </div>
+          </div>
+        </section>
         <section
           class="slide runge-kutta"
           id="slide-12"
           data-title="Fourth-order Runge–Kutta"
-          ><div class="slide-content"
-            ><div class="stack">
-              <div class="story"
-                ><h2>Fourth-order Runge–Kutta</h2>
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <div class="story">
+                <h2>Fourth-order Runge–Kutta</h2>
+                <p class="equation-recall">
+                  Recall δₙ₊₁ = δₙ + hg(δₙ), with g(δ) = Δ − K sin δ. RK4 uses
+                  rates k₁ to k₄ (rad/s).
+                </p>
                 <div class="rk-equations compact">
-                  <div
-                    ><math display="block" aria-label="First slope at the start"
+                  <div>
+                    <math display="block" aria-label="First slope at the start"
                       ><msub><mi>k</mi><mn>1</mn></msub
                       ><mo>=</mo><mi>g</mi><mo>(</mo
                       ><msub><mi>δ</mi><mi>n</mi></msub
                       ><mo>)</mo></math
-                    ><p>1. Rate at the start.</p></div
-                  ><div class="derivation-step"
-                    ><math
+                    >
+                    <p>1. Rate at the start.</p>
+                  </div>
+                  <div class="derivation-step">
+                    <math
                       display="block"
                       aria-label="Second slope at a halfway estimate"
                       ><msub><mi>k</mi><mn>2</mn></msub
@@ -1735,9 +2457,11 @@
                           ><mi>h</mi><msub><mi>k</mi><mn>1</mn></msub></mrow
                         ><mn>2</mn></mfrac
                       ><mo>)</mo></math
-                    ><p>2. First halfway prediction.</p></div
-                  ><div class="derivation-step"
-                    ><math
+                    >
+                    <p>2. First halfway prediction.</p>
+                  </div>
+                  <div class="derivation-step">
+                    <math
                       display="block"
                       aria-label="Third slope at a second halfway estimate"
                       ><msub><mi>k</mi><mn>3</mn></msub
@@ -1749,9 +2473,11 @@
                           ><mi>h</mi><msub><mi>k</mi><mn>2</mn></msub></mrow
                         ><mn>2</mn></mfrac
                       ><mo>)</mo></math
-                    ><p>3. Improved halfway prediction.</p></div
-                  ><div class="derivation-step"
-                    ><math
+                    >
+                    <p>3. Improved halfway prediction.</p>
+                  </div>
+                  <div class="derivation-step">
+                    <math
                       display="block"
                       aria-label="Fourth slope at an endpoint estimate"
                       ><msub><mi>k</mi><mn>4</mn></msub
@@ -1759,9 +2485,11 @@
                       ><msub><mi>δ</mi><mi>n</mi></msub
                       ><mo>+</mo><mi>h</mi><msub><mi>k</mi><mn>3</mn></msub
                       ><mo>)</mo></math
-                    ><p>4. Rate at the predicted endpoint.</p></div
-                  ><div class="derivation-step"
-                    ><math
+                    >
+                    <p>4. Rate at the predicted endpoint.</p>
+                  </div>
+                  <div class="derivation-step">
+                    <math
                       class="wide-equation"
                       display="block"
                       aria-label="Combine the four slopes with weights one two two one"
@@ -1778,85 +2506,95 @@
                           ><mo>+</mo><msub><mi>k</mi><mn>4</mn></msub></mrow
                         ><mn>6</mn></mfrac
                       ></math
-                    ><p
-                      >5. Use the weighted average rate to advance by h.<br />Each
-                      k is a rate (rad/s); g(δ) = Δ − K sin δ.</p
-                    ></div
-                  >
+                    >
+                    <p>5. Advance by h using the weighted average rate.</p>
+                  </div>
                 </div>
               </div>
-            </div></div
-          ></section
-        >
+            </div>
+          </div>
+        </section>
         <section
           class="slide rk4-step"
           id="slide-rk4-step"
           data-title="Take an RK4 step"
-          ><div class="slide-content"
-            ><div class="stack"
-              ><h2>Take an RK4 step</h2
-              ><div class="numerical-demo" data-method="rk4"
-                ><canvas
+        >
+          <div class="slide-content">
+            <div class="stack">
+              <h2>Take an RK4 step</h2>
+              <p class="equation-recall">
+                Recall δₙ₊₁ = δₙ + (h/6)(k₁ + 2k₂ + 2k₃ + k₄).
+              </p>
+              <div class="numerical-demo" data-method="rk4">
+                <canvas
                   data-numerical
                   aria-label="Four RK4 slope estimates within one time step"
-                ></canvas
-                ><p class="micro-label"
-                  >Next-step rates (rad/s). Take one step advances h seconds.</p
-                ><div class="slope-values" data-slope-values></div
-                ><div class="transport"
-                  ><button data-numerical-step>Take one step</button
+                ></canvas>
+                <p class="micro-label">
+                  Next-step rates (rad/s). Take one step advances h seconds.
+                </p>
+                <div class="slope-values" data-slope-values></div>
+                <div class="transport">
+                  <button data-numerical-step>Take one step</button
                   ><button data-numerical-reset>Reset</button
                   ><label
                     >h
                     <select
                       data-numerical-h
                       aria-label="RK4 demonstration step size"
-                      ><option value="1">1 s</option
-                      ><option value="0.5" selected>0.5 s</option
-                      ><option value="0.2">0.2 s</option></select
-                    ></label
-                  ></div
-                ><p
-                  data-numerical-readout
-                  class="theory-line"
-                ></p></div></div></div
-        ></section>
+                    >
+                      <option value="1">1 s</option>
+                      <option value="0.5" selected>0.5 s</option>
+                      <option value="0.2">0.2 s</option>
+                    </select></label
+                  >
+                </div>
+                <p data-numerical-readout class="theory-line"></p>
+              </div>
+            </div>
+          </div>
+        </section>
         <section
           class="slide accuracy"
           id="slide-13"
           data-title="Compare with the exact solution"
-          ><div class="slide-content"
-            ><div class="split">
-              <div class="story"
-                ><h2>Compare with the exact solution</h2
-                ><p class="lead"
-                  >60/66 BPM; K = 1.2; phases 0 and 1.8 rad. Maximum phase error
-                  in radians over 12 s, across both drummers.</p
-                ><button class="text-button" data-jump="21"
-                  >Review the exact solution</button
-                ></div
-              >
-              <div class="accuracy-visual"
-                ><canvas
+        >
+          <div class="slide-content">
+            <div class="split">
+              <div class="story">
+                <h2>Compare with the exact solution</h2>
+                <p class="lead">
+                  Recall θ₁,₂ = m₀ + Ωt ∓ δ(t)/2 with the exact gap. Use 60/66
+                  BPM, K = 1.2, start 0 / 1.8 rad. Compare the largest phase
+                  error (rad) across both drummers over 12 s.
+                </p>
+                <button class="text-button" data-jump="21">
+                  Review the exact solution
+                </button>
+              </div>
+              <div class="accuracy-visual">
+                <canvas
                   id="accuracy-chart"
                   aria-label="Euler and RK4 maximum phase errors decrease as the step size decreases"
-                ></canvas
-                ><table class="accuracy-table"
-                  ><thead
-                    ><tr
-                      ><th scope="col">Step h</th
-                      ><th scope="col">Euler error</th
-                      ><th scope="col">RK4 error</th></tr
-                    ></thead
-                  ><tbody id="accuracy-rows"></tbody></table
-              ></div>
+                ></canvas>
+                <table class="accuracy-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Step h</th>
+                      <th scope="col">Euler error</th>
+                      <th scope="col">RK4 error</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accuracy-rows"></tbody>
+                </table>
+              </div>
             </div>
-            <p class="explanation"
-              >Halving h roughly halves Euler’s error and divides RK4’s by 16.
-              The graph uses a log scale.</p
-            ></div
-          ></section
-        >
+            <p class="explanation">
+              Halving h roughly halves Euler’s error and divides RK4’s by 16.
+              The graph uses a log scale.
+            </p>
+          </div>
+        </section>
         <section
           data-part="Simulations &amp; findings"
           class="slide laboratory"
