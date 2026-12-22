@@ -1218,6 +1218,11 @@
   const pickerToggle = picker.querySelector(".picker-toggle");
   const pickerButtons = slides.map((slide, index) => {
     const item = document.createElement("li");
+    if (slide.dataset.part) {
+      const heading = document.createElement("h3");
+      heading.textContent = slide.dataset.part;
+      item.append(heading);
+    }
     const button = document.createElement("button");
     const number = document.createElement("span");
     number.textContent = String(index + 1).padStart(2, "0");
