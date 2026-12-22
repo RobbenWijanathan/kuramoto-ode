@@ -56,7 +56,7 @@
           high[i] = Math.max(high[i], gap);
         });
       }
-      const phaseMotion = Math.max(...high.map((gap, i) => gap - low[i]));
+      const phaseMotion = Math.max(0, ...high.map((gap, i) => gap - low[i]));
       const duration = time - this.samples[0].time;
       const passes =
         duration >= RULE.seconds - 1e-8 &&

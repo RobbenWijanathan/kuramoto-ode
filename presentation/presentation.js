@@ -495,36 +495,50 @@
         ? "<"
         : pair.regime === "locked"
           ? ">"
-          : "≈";
+          : pair.regime === "boundary"
+            ? "="
+            : "≈";
       const condition = `K ${comparison} |Δ| = ${pair.critical.toFixed(4)} s⁻¹`;
       if (theory.impossible)
         return {
-          short: `Theory: ${condition}; no fixed gap is possible.`,
+          short: `Theory — ${condition}. The gap keeps drifting.`,
           reason:
             "For a pair, δ′ = Δ − K sin δ. Since |sin δ| ≤ 1, K < |Δ| keeps the gap moving at every angle. A lasting shared tempo is impossible, even when the difference is briefly tiny.",
         };
       if (pair.regime === "neutral")
         return {
           short:
-            "Theory: equal preferred BPM, K = 0; the gap stays fixed without attraction.",
+            "Theory — equal preferred BPM and K = 0. Every gap stays fixed.",
           reason:
             "The preferred tempos are equal and coupling is zero. Both phases move at the same speed from the start. Any initial phase gap stays constant; no interaction brings the beats closer.",
         };
       if (pair.regime === "boundary" || pair.regime === "drifting")
         return {
-          short: `Theory: ${condition}; near-boundary locking can be slow and fragile.`,
+          short: `Theory — ${condition}. Slow approach to a one-sided fixed gap.`,
           reason:
-            "At K = |Δ| a fixed gap exists, but the slope there is zero. Attraction is one-sided, so this is not robust stable locking. A short, nearly motionless interval is not proof that the gap will remain fixed.",
+            "At K = |Δ| > 0, the curve touches zero at δ = sign(Δ)π/2. Its slope there is zero. Near the fixed gap the rate is proportional to the square of the gap error, so approach is slow, roughly 1/t, instead of exponential. Attraction is one-sided on an unwrapped phase line. A perturbation on the other side can cause an extra full turn before approaching the next copy of the fixed gap. At K = Δ = 0 every gap is constant instead.",
+        };
+      const initialGap = config.phases[1] - config.phases[0];
+      if (Math.abs(M.wrap(initialGap - (Math.PI - pair.lag))) < 1e-9)
+        return {
+          short: `Theory — ${condition}. This starting gap is fixed but unstable.`,
+          reason: `This start is the other root of sin δ = Δ/K. Its slope −K cos δ is positive, so small gap errors grow. Exact arithmetic keeps this gap fixed and both tempos at ${commonBpm.toFixed(1)} BPM. Numerical rounding can eventually move it away. A passing observation window does not establish stability.`,
         };
       return {
-        short: `Theory: ${condition}; a stable gap exists.`,
+        short: `Theory — ${condition}. Small gap errors shrink.`,
         reason: `The stable gap is δₛ = arcsin(Δ/K) = ${((pair.lag * 180) / Math.PI).toFixed(1)}°. The slope g′(δₛ) = −K cos δₛ is negative, so small gap errors are corrected. The other fixed gap is unstable; starting exactly there is an exception. If the pair locks, its shared tempo is ${commonBpm.toFixed(1)} BPM.`,
       };
     }
+    if (config.K === 0 && requiredBpm < 1e-10)
+      return {
+        short: "Theory — equal preferred BPM and K = 0. Every gap stays fixed.",
+        reason:
+          "Everyone has the same natural speed, so all relative phases stay constant from the start. There is no attraction toward a common phase.",
+      };
     return {
       short: theory.impossible
-        ? `Theory: needed correction ${requiredBpm.toFixed(2)} > limit ${limitBpm.toFixed(2)} BPM; no shared tempo for all.`
-        : `Theory: needed correction ${requiredBpm.toFixed(2)} ≤ limit ${limitBpm.toFixed(2)} BPM; locking is not guaranteed.`,
+        ? `Theory — needed ${requiredBpm.toFixed(2)} > limit ${limitBpm.toFixed(2)} BPM. Full locking is impossible.`
+        : `Theory — needed ${requiredBpm.toFixed(2)} ≤ limit ${limitBpm.toFixed(2)} BPM. Locking remains unproven.`,
       reason: `If all drummers lock, the shared tempo must be their mean preferred tempo, ${commonBpm.toFixed(1)} BPM: opposite sine responses cancel. Each drummer can change speed by at most 60K(N−1)/(2πN) BPM, because the self-term is zero and every sine is between −1 and 1. The largest needed correction is ${requiredBpm.toFixed(2)} BPM; the limit is ${limitBpm.toFixed(2)} BPM. Exceeding this limit rules out full locking. Passing this necessary check alone does not prove that a group will lock; initial phases also affect its motion.`,
     };
   }
@@ -533,25 +547,27 @@
     const result = demo.sync.result;
     const theory = syncExplanation(demo.config, demo.sync.prediction);
     const { RULE } = window.KuramotoSync;
+    const observedStatus =
+      !demo.playing &&
+      demo.time >= demo.stopAt &&
+      result.status === "Synchronizing"
+        ? "Not Yet Settled"
+        : result.status;
     demo.findAll("[data-sync]").forEach((element) => {
       const status = element.querySelector("[data-sync-status]");
-      if (status.textContent !== result.status)
-        status.textContent = result.status;
-      element.dataset.state = result.status;
+      if (status.textContent !== observedStatus)
+        status.textContent = observedStatus;
+      element.dataset.state = observedStatus;
       element.querySelector("[data-sync-result]").textContent =
         result.status === "Settled"
-          ? `≈${result.since.toFixed(1)} s to settle · shared ≈${result.sharedBpm.toFixed(1)} BPM`
+          ? `≈${result.since.toFixed(1)} s · shared ${result.sharedBpm.toFixed(1)} BPM`
           : "";
-      const observation =
-        result.status === "Not Yet Settled" || result.status === "Synchronizing"
-          ? `no settled window in ${result.time.toFixed(1)} s`
-          : `${result.time.toFixed(1)} s`;
       element.querySelector("[data-sync-observation]").textContent =
-        `Observed: ${observation} · BPM gap ${result.spread.toFixed(3)}.`;
+        `Observed — ${result.time.toFixed(1)} s · BPM gap ${result.spread.toFixed(3)}.`;
       element.querySelector("[data-sync-theory]").textContent = theory.short;
       element.querySelector("[data-sync-reason]").textContent = theory.reason;
       element.querySelector("[data-sync-rule]").textContent =
-        `Settled means the fastest and slowest actual BPMs differ by ≤ ${RULE.bpm.toFixed(2)}, and every unwrapped phase gap varies by ≤ ${RULE.phase.toFixed(2)} rad (about 1.1°), throughout ${RULE.seconds} simulated seconds. We check every 0.02 s. The settling time is the start of the first passing window, confirmed ${RULE.seconds} s later. This finite check is not proof of future behavior.`;
+        `Settled means within tolerance. The fastest and slowest actual BPMs differ by ≤ ${RULE.bpm.toFixed(2)}, and every unwrapped phase gap varies by ≤ ${RULE.phase.toFixed(2)} rad (about 1.1°), throughout ${RULE.seconds} simulated seconds. We check every 0.02 s. The settling time is the start of the current uninterrupted run of passing windows, confirmed ${RULE.seconds} s later. Shared BPM is the mean of the current actual BPMs. A finite observation cannot prove lasting locking. A transient can pass, so we keep checking and remove the label if it fails.`;
       element.querySelector("[data-sync-window]").textContent =
         `Over the last ${Math.min(RULE.seconds, result.duration).toFixed(1)} s: largest BPM gap ${result.maxSpread.toFixed(4)}; largest phase-gap change ${result.phaseMotion.toFixed(4)} rad.`;
     });
@@ -737,12 +753,21 @@
     ctx.textAlign = "left";
     ctx.fillText(compact ? "δ′ (rad/s)" : "Gap speed δ′ (rad/s)", left, 10);
   }
-  document.getElementById("condition-k").addEventListener("input", (event) => {
-    const K = Number(event.target.value);
+  function setConditionCoupling(K) {
     document.getElementById("condition-k-value").textContent =
-      `${K.toFixed(2)} s⁻¹`;
+      `${K.toFixed(4)} s⁻¹`;
     demos.condition.configure({ ...PAIR, K });
+  }
+  document.getElementById("condition-k").addEventListener("input", (event) => {
+    setConditionCoupling(Number(event.target.value));
   });
+  document
+    .getElementById("condition-critical")
+    .addEventListener("click", () => {
+      const K = M.pairTheory(PAIR.bpm, 0).critical;
+      document.getElementById("condition-k").value = String(K);
+      setConditionCoupling(K);
+    });
 
   // One visible Euler/RK4 step, with the exact same pair as the verified benchmark.
   class NumericalDemo {
@@ -1120,7 +1145,7 @@
       cfg.bpm.length,
     );
     document.getElementById("explore-k-value").textContent =
-      `${cfg.K.toFixed(2)} s⁻¹`;
+      `${cfg.K.toFixed(4)} s⁻¹`;
     document.getElementById("explore-bpm-value").textContent =
       `${cfg.bpm[explorer.selected].toFixed(1)} BPM`;
     document.getElementById("explore-phase-value").textContent =
@@ -1177,7 +1202,17 @@
       explorer.configure(
         name === "group"
           ? GROUP
-          : { ...PAIR, K: name === "none" ? 0 : name === "weak" ? 0.3 : 1.2 },
+          : {
+              ...PAIR,
+              K:
+                name === "none"
+                  ? 0
+                  : name === "weak"
+                    ? 0.3
+                    : name === "critical"
+                      ? M.pairTheory(PAIR.bpm, 0).critical
+                      : 1.2,
+            },
       );
       syncExplorer();
       selectedButtons("[data-explore-preset]", (item) => item === button);

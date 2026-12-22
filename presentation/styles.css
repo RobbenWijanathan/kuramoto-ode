@@ -2701,3 +2701,170 @@ figcaption span {
     font-size: 15px;
   }
 }
+
+.settling-footer .sync-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+}
+.settling-footer .sync-heading {
+  grid-column: 1;
+}
+.settling-footer .sync-copy {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.settling-footer .sync-copy > span {
+  display: inline;
+}
+.settling-footer .sync-details {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  align-self: start;
+}
+.settling-footer .sync-notes {
+  left: auto;
+  right: 0;
+}
+.has-settling .slide-content {
+  gap: 12px;
+}
+.working .equation-steps .solution-box {
+  margin-block: 6px 0;
+  padding: 4px 12px;
+}
+.working .equation-steps .solution-box math {
+  margin-block: 4px;
+}
+.threshold .transport {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) and (max-height: 650px) {
+  .cover.has-settling .presenters {
+    position: static;
+    order: 3;
+    margin: 0;
+  }
+  .cover.has-settling h1 {
+    font-size: 48px;
+  }
+  .cover.has-settling .lead {
+    font-size: 14px;
+  }
+  .cover.has-settling .hero-demo canvas[data-circle] {
+    height: 65px;
+  }
+  .cover.has-settling .duet-labels {
+    font-size: 23px;
+  }
+  .has-settling .demo canvas[data-circle] {
+    height: 85px;
+    min-height: 0;
+  }
+  .has-settling .slide-content {
+    gap: 8px;
+  }
+  .has-settling .theory-line,
+  .has-settling .explanation {
+    margin-top: 4px;
+  }
+  .has-settling .chart-stack canvas {
+    height: 52px;
+    min-height: 0;
+  }
+  .has-settling.group-simulation .wide-chart canvas {
+    height: 80px;
+    min-height: 0;
+  }
+  .threshold .equation-steps p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .has-settling .term-lines p {
+    padding-block: 4px;
+  }
+  .threshold .equation-steps > div + div {
+    margin-top: 3px;
+    padding-top: 3px;
+  }
+  .threshold .sync-copy > span {
+    display: inline;
+  }
+  .normalization.has-settling .scenario-buttons {
+    gap: 8px 14px;
+  }
+  .normalization.has-settling .lead {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .normalization.has-settling .aside {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 8px;
+  }
+  .comparison.has-settling h2 {
+    font-size: 23px;
+  }
+  .explorer-plots.has-settling .explorer-charts canvas {
+    height: 65px;
+    min-height: 0;
+  }
+  .threshold .equation-steps {
+    display: contents;
+  }
+  .threshold .equation-steps > div {
+    grid-column: 2;
+  }
+  .threshold .equation-steps > div:first-child {
+    grid-row: 2;
+  }
+  .threshold .equation-steps > div:nth-child(2) {
+    grid-row: 3;
+  }
+  .threshold .equation-steps > div:last-child {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .threshold .equation-steps > div:last-child p {
+    grid-column: 1 / -1;
+  }
+  .threshold .condition-visual {
+    grid-row: 2 / 4;
+  }
+  .threshold .condition-visual > canvas {
+    height: 100px;
+  }
+  .threshold .equation-steps math {
+    margin-block: 3px;
+    font-size: 20px;
+  }
+  .locked-result.has-settling .result-number {
+    font-size: 80px;
+    margin-block: 6px;
+  }
+}
+@media (min-width: 601px) and (max-height: 560px) {
+  .has-settling .slide-content {
+    gap: 8px;
+  }
+  .threshold .equation-steps p {
+    font-size: 11px;
+  }
+  .threshold .sync-copy > span {
+    display: inline;
+  }
+  .group-simulation.has-settling .wide-chart canvas {
+    height: 105px;
+    min-height: 0;
+  }
+  .locked-result.has-settling .result-number {
+    font-size: 80px;
+    margin-block: 4px;
+  }
+  .locked-result.has-settling h2 {
+    font-size: 24px;
+  }
+}

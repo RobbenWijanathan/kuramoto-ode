@@ -91,6 +91,29 @@ test("critical coupling is never incorrectly called impossible", () => {
   assert.ok(result.rows.every((row) => row.status !== "Cannot Synchronize"));
 });
 
+test("critical coupling follows the slow exact approach on either tempo ordering", () => {
+  const critical = M.pairTheory([60, 66], 0).critical;
+  for (const sign of [1, -1]) {
+    const bpm = sign === 1 ? [60, 66] : [66, 60];
+    const result = run(bpm, [0, 0], critical, 90);
+    assert.ok(result.rows.every((row) => row.status !== "Cannot Synchronize"));
+    assert.equal(result.last.status, "Settled");
+    assert.ok(Math.abs(result.last.sharedBpm - 63) < 1e-10);
+    const omega = M.toOmega(bpm);
+    let theta = [0, 0];
+    for (let n = 1; n <= 1000; n++) {
+      theta = M.rk4Step(theta, omega, critical, 0.02);
+      const t = n * 0.02;
+      const exactGap = sign * 2 * Math.atan(1 - 1 / (1 + (critical * t) / 2));
+      assert.ok(Math.abs(theta[1] - theta[0] - exactGap) < 1e-8);
+    }
+    const error = (t) =>
+      Math.PI / 2 - 2 * Math.atan(1 - 1 / (1 + (critical * t) / 2));
+    assert.ok(error(40) / error(80) > 1.9);
+    assert.ok(error(40) / error(80) < 2.1);
+  }
+});
+
 test("equal uncoupled tempos can settle with low phase alignment", () => {
   const result = run(
     [63, 63, 63, 63],
