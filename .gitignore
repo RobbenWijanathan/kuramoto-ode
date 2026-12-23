@@ -11,5 +11,9 @@ tmp/
 .DS_Store
 Thumbs.db
 
-# Local project documents
-/docs/
+# Generated PDFs and presentation-era local guides
+/docs/*.pdf
+/docs/presentation-guide*.typ
+/docs/figures/presenter-guide-id/
+/docs/figures/gap-rate.svg
+/docs/figures/phase.svg

@@ -1,2 +1,7 @@
 numpy
 matplotlib
+
+# Notebook editing and reproducible execution
+nbformat
+nbclient
+ipykernel

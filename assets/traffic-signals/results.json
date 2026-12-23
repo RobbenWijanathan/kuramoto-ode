@@ -1,0 +1,278 @@
+{
+  "topic": "Coordination of two traffic signals at two junctions along one road",
+  "data_status": "Illustrative deterministic simulation; no field observations",
+  "distance_m": 300.0,
+  "assumed_speed_m_per_second": 10.0,
+  "travel_time_seconds": 30.0,
+  "duration_seconds": 1800.0,
+  "step_seconds": 0.2,
+  "probe_warmup_seconds": 900.0,
+  "probe_sample_step_seconds": 1.0,
+  "main_cases": [
+    {
+      "name": "Simultaneous, no feedback",
+      "natural_cycles_seconds": [
+        60,
+        60
+      ],
+      "K_per_second": 0,
+      "initial_phases_rad": [
+        0.0,
+        0.0
+      ],
+      "travel_time_seconds": 30.0,
+      "target_phase_rad": 3.141592653589793,
+      "theory": {
+        "regime": "neutral",
+        "critical_K_per_second": 0.0,
+        "common_cycle_seconds": 60.0,
+        "stable_error_rad": null,
+        "stable_offset_seconds": null
+      },
+      "final_wrapped_error_seconds": -30.0,
+      "late_max_rate_difference_rad_per_second": 0.0,
+      "late_unwrapped_error_range_rad": 0.0,
+      "probes": {
+        "departure_samples": 360,
+        "green_arrivals": 0,
+        "green_arrival_fraction": 0.0,
+        "mean_wait_seconds": 17.999999999943846,
+        "completed_wait_samples": 336,
+        "censored_wait_samples": 24
+      }
+    },
+    {
+      "name": "Arbitrary offset, no feedback",
+      "natural_cycles_seconds": [
+        60,
+        60
+      ],
+      "K_per_second": 0,
+      "initial_phases_rad": [
+        0.0,
+        -1.341592653589793
+      ],
+      "travel_time_seconds": 30.0,
+      "target_phase_rad": 3.141592653589793,
+      "theory": {
+        "regime": "neutral",
+        "critical_K_per_second": 0.0,
+        "common_cycle_seconds": 60.0,
+        "stable_error_rad": null,
+        "stable_offset_seconds": null
+      },
+      "final_wrapped_error_seconds": 17.188733853929794,
+      "late_max_rate_difference_rad_per_second": 0.0,
+      "late_unwrapped_error_range_rad": 9.094947017729282e-13,
+      "probes": {
+        "departure_samples": 360,
+        "green_arrivals": 105,
+        "green_arrival_fraction": 0.2916666666666667,
+        "mean_wait_seconds": 18.950674468666442,
+        "completed_wait_samples": 343,
+        "censored_wait_samples": 17
+      }
+    },
+    {
+      "name": "Travel-time feedback",
+      "natural_cycles_seconds": [
+        60,
+        60
+      ],
+      "K_per_second": 0.04,
+      "initial_phases_rad": [
+        0.0,
+        -1.341592653589793
+      ],
+      "travel_time_seconds": 30.0,
+      "target_phase_rad": 3.141592653589793,
+      "theory": {
+        "regime": "locked",
+        "critical_K_per_second": 0.0,
+        "common_cycle_seconds": 60.0,
+        "stable_error_rad": 0.0,
+        "stable_offset_seconds": 30.0
+      },
+      "final_wrapped_error_seconds": 3.087258410807254e-12,
+      "late_max_rate_difference_rad_per_second": 1.2934098236883074e-14,
+      "late_unwrapped_error_range_rad": 0.0,
+      "probes": {
+        "departure_samples": 351,
+        "green_arrivals": 351,
+        "green_arrival_fraction": 1.0,
+        "mean_wait_seconds": 0.0,
+        "completed_wait_samples": 351,
+        "censored_wait_samples": 0
+      }
+    }
+  ],
+  "mismatch_cases": [
+    {
+      "natural_cycles_seconds": [
+        66,
+        60
+      ],
+      "K_per_second": 0,
+      "initial_phases_rad": [
+        0.0,
+        -1.1987929875175298
+      ],
+      "travel_time_seconds": 30.0,
+      "target_phase_rad": 2.99879298751753,
+      "theory": {
+        "regime": "drifting",
+        "critical_K_per_second": 0.009519977738150887,
+        "common_cycle_seconds": 62.85714285714286,
+        "stable_error_rad": null,
+        "stable_offset_seconds": null
+      },
+      "final_wrapped_error_seconds": 0.8643878468696929,
+      "late_max_rate_difference_rad_per_second": 0.009519977738150887,
+      "late_unwrapped_error_range_rad": 8.567979964321196,
+      "probes": {
+        "departure_samples": 338,
+        "green_arrivals": 149,
+        "green_arrival_fraction": 0.4408284023668639,
+        "mean_wait_seconds": 9.23698825110169,
+        "completed_wait_samples": 338,
+        "censored_wait_samples": 0
+      }
+    },
+    {
+      "natural_cycles_seconds": [
+        66,
+        60
+      ],
+      "K_per_second": 0.005,
+      "initial_phases_rad": [
+        0.0,
+        -1.1987929875175298
+      ],
+      "travel_time_seconds": 30.0,
+      "target_phase_rad": 2.99879298751753,
+      "theory": {
+        "regime": "drifting",
+        "critical_K_per_second": 0.009519977738150887,
+        "common_cycle_seconds": 62.85714285714286,
+        "stable_error_rad": null,
+        "stable_offset_seconds": null
+      },
+      "final_wrapped_error_seconds": -27.572680088580206,
+      "late_max_rate_difference_rad_per_second": 0.014519976325874429,
+      "late_unwrapped_error_range_rad": 7.349159785209295,
+      "probes": {
+        "departure_samples": 343,
+        "green_arrivals": 124,
+        "green_arrival_fraction": 0.36151603498542273,
+        "mean_wait_seconds": 13.772286534782674,
+        "completed_wait_samples": 340,
+        "censored_wait_samples": 3
+      }
+    },
+    {
+      "natural_cycles_seconds": [
+        66,
+        60
+      ],
+      "K_per_second": 0.02,
+      "initial_phases_rad": [
+        0.0,
+        -1.1987929875175298
+      ],
+      "travel_time_seconds": 30.0,
+      "target_phase_rad": 2.99879298751753,
+      "theory": {
+        "regime": "locked",
+        "critical_K_per_second": 0.009519977738150887,
+        "common_cycle_seconds": 62.85714285714286,
+        "stable_error_rad": 0.4960994970071848,
+        "stable_offset_seconds": 25.0370082322568
+      },
+      "final_wrapped_error_seconds": 4.962991767766722,
+      "late_max_rate_difference_rad_per_second": 6.1026710351796964e-09,
+      "late_unwrapped_error_range_rad": 3.469588278903757e-07,
+      "probes": {
+        "departure_samples": 343,
+        "green_arrivals": 280,
+        "green_arrival_fraction": 0.8163265306122449,
+        "mean_wait_seconds": 6.475869548563859,
+        "completed_wait_samples": 343,
+        "censored_wait_samples": 0
+      }
+    }
+  ],
+  "method_benchmark": [
+    {
+      "h_seconds": 4.0,
+      "euler_max_error_rad": 0.003582546971895084,
+      "rk4_max_error_rad": 1.7142905761602378e-08
+    },
+    {
+      "h_seconds": 2.0,
+      "euler_max_error_rad": 0.0017830216468333049,
+      "rk4_max_error_rad": 1.0587903886971617e-09
+    },
+    {
+      "h_seconds": 1.0,
+      "euler_max_error_rad": 0.0008895036363636422,
+      "rk4_max_error_rad": 6.578737554718828e-11
+    },
+    {
+      "h_seconds": 0.5,
+      "euler_max_error_rad": 0.0004442568331803898,
+      "rk4_max_error_rad": 4.101607942175178e-12
+    }
+  ],
+  "travel_time_sensitivity": [
+    {
+      "actual_travel_time_seconds": 20.0,
+      "actual_speed_kmh": 54.0,
+      "departure_samples": 351,
+      "green_arrivals": 210,
+      "green_arrival_fraction": 0.5982905982905983,
+      "mean_wait_seconds": 2.1586731147923146,
+      "completed_wait_samples": 351,
+      "censored_wait_samples": 0
+    },
+    {
+      "actual_travel_time_seconds": 25.0,
+      "actual_speed_kmh": 43.2,
+      "departure_samples": 351,
+      "green_arrivals": 281,
+      "green_arrival_fraction": 0.8005698005698005,
+      "mean_wait_seconds": 0.5794709832181177,
+      "completed_wait_samples": 351,
+      "censored_wait_samples": 0
+    },
+    {
+      "actual_travel_time_seconds": 30.0,
+      "actual_speed_kmh": 36.0,
+      "departure_samples": 351,
+      "green_arrivals": 351,
+      "green_arrival_fraction": 1.0,
+      "mean_wait_seconds": 0.0,
+      "completed_wait_samples": 351,
+      "censored_wait_samples": 0
+    },
+    {
+      "actual_travel_time_seconds": 35.0,
+      "actual_speed_kmh": 30.857142857142858,
+      "departure_samples": 351,
+      "green_arrivals": 276,
+      "green_arrival_fraction": 0.7863247863247863,
+      "mean_wait_seconds": 6.859521141935142,
+      "completed_wait_samples": 346,
+      "censored_wait_samples": 5
+    },
+    {
+      "actual_travel_time_seconds": 40.0,
+      "actual_speed_kmh": 27.0,
+      "departure_samples": 351,
+      "green_arrivals": 201,
+      "green_arrival_fraction": 0.5726495726495726,
+      "mean_wait_seconds": 12.89380829976281,
+      "completed_wait_samples": 341,
+      "censored_wait_samples": 10
+    }
+  ]
+}
