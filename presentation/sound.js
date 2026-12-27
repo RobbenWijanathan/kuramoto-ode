@@ -6,17 +6,17 @@
   // Include arrival at the beat mark, but not departure from it.
   function beatCrossings(before, after, duration) {
     const beats = [];
-    before.forEach((phase, drummer) => {
-      const change = after[drummer] - phase;
+    before.forEach((phase, junction) => {
+      const change = after[junction] - phase;
       if (change === 0) return;
       const direction = Math.sign(change);
       let next =
         direction > 0
           ? Math.floor(phase / turn) + 1
           : Math.ceil(phase / turn) - 1;
-      while (direction * (after[drummer] - next * turn) >= 0) {
+      while (direction * (after[junction] - next * turn) >= 0) {
         beats.push({
-          drummer,
+          junction,
           offset: ((next * turn - phase) / change) * duration,
         });
         next += direction;
@@ -43,7 +43,7 @@
           this.context = new AudioContext({ latencyHint: "interactive" });
           this.output = this.context.createGain();
           this.output.gain.value = this.volume ** 2.5;
-          // Keep simultaneous metronome clicks below full scale.
+          // Keep simultaneous signal clicks below full scale.
           this.limiter = this.context.createWaveShaper();
           this.limiter.curve = Float32Array.from(
             { length: 2049 },
@@ -84,11 +84,11 @@
       )
         return;
       const start = this.context.currentTime + 0.01;
-      for (const { drummer, offset } of beats) {
+      for (const { junction, offset } of beats) {
         const oscillator = this.context.createOscillator();
         const gain = this.context.createGain();
         const time = start + offset;
-        const pitch = 700 * 2 ** (drummer / 8);
+        const pitch = 700 * 2 ** (junction / 8);
         oscillator.type = "triangle";
         oscillator.frequency.setValueAtTime(pitch * 1.6, time);
         oscillator.frequency.exponentialRampToValueAtTime(pitch, time + 0.006);

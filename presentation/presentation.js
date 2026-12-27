@@ -18,16 +18,18 @@
       soundButton.setAttribute("aria-pressed", String(beatSound.enabled));
       soundButton.setAttribute(
         "aria-label",
-        beatSound.enabled ? "Mute beat sounds" : "Enable beat sounds",
+        beatSound.enabled
+          ? "Mute green-start sounds"
+          : "Enable green-start sounds",
       );
       soundButton.title = beatSound.enabled
-        ? "Mute beat clicks"
-        : "Enable metronome clicks; each drummer has a different pitch";
+        ? "Mute signal clicks"
+        : "Enable green-start clicks at A and B";
       soundButton.querySelector(".sound-state").textContent = beatSound.enabled
         ? " on"
         : " off";
     } catch {
-      notice("Beat sounds are unavailable in this browser.");
+      notice("Signal sounds are unavailable in this browser.");
     } finally {
       soundButton.disabled = false;
     }
@@ -35,23 +37,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) beatSound.stop();
   });
-  const COLORS = [
-    "#111111",
-    "#bf2818",
-    "#555555",
-    "#903c2b",
-    "#858585",
-    "#651d13",
-    "#333333",
-    "#b55a47",
-  ];
-  const PAIR = { bpm: [60, 66], phases: [0, 1.8], K: 1.2 };
-  const GROUP_BPM = [54, 57, 60, 62, 64, 66, 69, 72];
-  const GROUP = {
-    bpm: GROUP_BPM,
-    phases: GROUP_BPM.map((_, i) => (M.TAU * i) / 8),
-    K: 2,
-  };
+  const COLORS = ["#111", "#bf2818"];
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
@@ -109,1152 +95,510 @@
     }
   }
 
-  function circle(surface, theta, options = {}) {
-    if (!surface.begin()) return;
-    const { ctx, width: w, height: h } = surface;
-    const COLORS = surface.colors,
-      INK = surface.ink,
-      MUTED = surface.muted;
-    const radius = Math.min(w * 0.35, h * 0.36);
-    const cx = w * 0.48;
-    const cy = h * 0.48;
-    const point = (angle) => [
-      cx + radius * Math.cos(angle),
-      cy - radius * Math.sin(angle),
-    ];
-    ctx.strokeStyle = surface.line;
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, M.TAU);
-    ctx.stroke();
-    ctx.strokeStyle = INK;
-    ctx.beginPath();
-    ctx.moveTo(cx + radius - 4, cy);
-    ctx.lineTo(cx + radius + 5, cy);
-    ctx.stroke();
-    ctx.fillStyle = MUTED;
-    if (!options.phaseLabels || w >= 180)
-      ctx.fillText("beat", cx + radius + 12, cy);
-
-    if (options.gap && theta.length === 2) {
-      const gap = M.wrap(theta[1] - theta[0]);
-      ctx.fillStyle = surface.wash;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, radius * 0.62, -theta[0], -(theta[0] + gap), gap > 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = surface.accent;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 0.62, -theta[0], -(theta[0] + gap), gap > 0);
-      ctx.stroke();
-      ctx.fillStyle = surface.accent;
-      ctx.font = 'italic 23px "Cambria Math", Georgia, serif';
-      ctx.textAlign = "center";
-      const middle = theta[0] + gap / 2;
-      ctx.fillText(
-        "δ",
-        cx + radius * 0.4 * Math.cos(middle),
-        cy - radius * 0.4 * Math.sin(middle),
-      );
-    }
-
-    if (options.order) {
-      const average = M.alignment(theta);
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + radius * average.x, cy - radius * average.y);
-      ctx.stroke();
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 2, 0, M.TAU);
-      ctx.fill();
-    }
-
-    theta.forEach((angle, i) => {
-      const [x, y] = point(angle);
-      const color = COLORS[i % COLORS.length];
-      if (options.phaseLabels) {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1;
-        ctx.globalAlpha = 0.45;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = color;
-        ctx.font = '12px "Commit Mono", monospace';
-        ctx.textAlign = "center";
-        ctx.fillText(i === 0 ? "θ₁" : "θ₂", x, y + (y < cy ? -17 : 19));
-      }
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 3;
-      ctx.globalAlpha = 0.12;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, -angle + 0.32, -angle, true);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      const dotRadius = theta.length === 2 ? (i === 0 ? 10 : 7.5) : 6.5;
-      ctx.fillStyle = color;
-      ctx.strokeStyle = surface.page;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(x, y, dotRadius, 0, M.TAU);
-      ctx.fill();
-      ctx.stroke();
-      if (options.selected === i) {
-        ctx.strokeStyle = INK;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(x, y, dotRadius + 4, 0, M.TAU);
-        ctx.stroke();
-        ctx.fillStyle = INK;
-        ctx.font = '12px "Commit Mono", monospace';
-        ctx.textAlign = "center";
-        ctx.fillText(`D${i + 1}`, x, y - 21);
-      }
-    });
-
-    if (options.angle) {
-      const phase = ((theta[0] % M.TAU) + M.TAU) % M.TAU;
-      ctx.font = '14px "Commit Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.fillStyle = MUTED;
-      ctx.fillText(`θ = ${phase.toFixed(2)} rad`, cx, cy + radius + 35);
-    }
-  }
-
-  function axisNumber(value) {
-    if (Math.abs(value) < 1e-8) return "0";
-    return Math.abs(value) >= 10
-      ? value.toFixed(0)
-      : value.toFixed(1).replace(/\.0$/, "");
-  }
-
-  function chart(surface, history, key, selected = null) {
-    if (!surface.begin() || !history.length) return;
-    const { ctx, width: w, height: h } = surface;
-    const COLORS = surface.colors,
-      INK = surface.ink,
-      MUTED = surface.muted;
-    const left = 38,
-      right = w - 9,
-      top = 12,
-      bottom = h - 21;
-    const end = Math.max(20, history[history.length - 1].t);
-    const start = Math.max(0, end - 30);
-    const rows = history.filter((row) => row.t >= start);
-    let values;
-    if (key === "tempo") values = rows.flatMap((row) => row.bpm);
-    else values = rows.map((row) => row[key]);
-    let min = Math.min(...values),
-      max = Math.max(...values);
-    if (key === "alignment") {
-      min = 0;
-      max = 1;
-    } else if (key === "tempo") {
-      min = Math.floor((min - 1) / 2) * 2;
-      max = Math.ceil((max + 1) / 2) * 2;
-    } else {
-      const pad = Math.max(0.15, (max - min) * 0.12);
-      min -= pad;
-      max += pad;
-    }
-    if (max - min < 0.001) max = min + 1;
-    const x = (t) => left + ((t - start) / (end - start)) * (right - left);
-    const y = (value) =>
-      bottom - ((value - min) / (max - min)) * (bottom - top);
-    ctx.font = '12px "Commit Mono", monospace';
-    for (let i = 0; i < 3; i++) {
-      const value = min + ((max - min) * i) / 2;
-      const yy = y(value);
-      ctx.strokeStyle = surface.line;
-      ctx.lineWidth = 0.7;
-      ctx.beginPath();
-      ctx.moveTo(left, yy);
-      ctx.lineTo(right, yy);
-      ctx.stroke();
-      ctx.fillStyle = MUTED;
-      ctx.textAlign = "right";
-      ctx.fillText(axisNumber(value), left - 7, yy);
-    }
-    ctx.textAlign = "left";
-    ctx.fillStyle = MUTED;
-    ctx.fillText(`${start.toFixed(0)}s`, left, h - 6);
-    ctx.textAlign = "right";
-    ctx.fillText(`${end.toFixed(0)}s`, right, h - 6);
-    const count = key === "tempo" ? rows[0].bpm.length : 1;
-    for (let i = 0; i < count; i++) {
-      ctx.strokeStyle =
-        key === "alignment" ? surface.accent : COLORS[i % COLORS.length];
-      ctx.globalAlpha =
-        selected !== null && count > 2 && selected !== i ? 0.28 : 0.95;
-      ctx.lineWidth = selected === i ? 2 : 1.5;
-      ctx.setLineDash(count === 2 && i === 1 ? [5, 3] : []);
-      ctx.beginPath();
-      rows.forEach((row, index) => {
-        const value = key === "tempo" ? row.bpm[i] : row[key];
-        if (index === 0) ctx.moveTo(x(row.t), y(value));
-        else ctx.lineTo(x(row.t), y(value));
-      });
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    ctx.setLineDash([]);
-  }
-
-  document.querySelectorAll("[data-sync]").forEach((element) => {
-    element.append(
-      document.getElementById("sync-template").content.cloneNode(true),
-    );
-  });
-
-  // A demo owns its settings, phases, time, and recent plot history.
-  class Demo {
-    constructor(element, config) {
-      this.element = element;
-      this.views = [
-        element,
-        ...document.querySelectorAll(`[data-view="${element.dataset.demo}"]`),
-      ];
-      this.options = {
-        order: element.querySelector("[data-order]") !== null,
-        gap: element.querySelector("[data-gap]") !== null,
-        angle: element.querySelector("[data-angle]") !== null,
-      };
-      this.selectable = element.querySelector("[data-selectable]") !== null;
-      this.selected = 0;
-      this.defaultPlaying = config.playing !== false && !reducedMotion;
-      this.stopAt = config.stopAt || 60;
-      this.drawDiagram = config.draw || circle;
-      this.monitored = this.findAll("[data-sync]").length > 0;
-      this.circle = new Surface(
-        element.querySelector("[data-circle]"),
-        (surface) => this.drawCircle(surface),
-      );
-      this.charts = this.findAll("[data-chart]").map((canvas) => ({
-        key: canvas.dataset.chart,
-        surface: new Surface(canvas, (surface) =>
-          chart(
-            surface,
-            this.history || [],
-            canvas.dataset.chart,
-            this.selectable ? this.selected : null,
-          ),
-        ),
-      }));
-      this.findAll("[data-play]").forEach((button) =>
-        button.addEventListener("click", () => {
-          beatSound.stop();
-          if (this.time >= this.stopAt) this.reset(false);
-          this.playing = !this.playing;
-          this.updateLabels();
-        }),
-      );
-      this.findAll("[data-reset]").forEach((button) =>
-        button.addEventListener("click", () => this.reset(false)),
-      );
-      this.configure(config, this.defaultPlaying);
-    }
-
-    findAll(selector) {
-      return this.views.flatMap((view) =>
-        Array.from(view.querySelectorAll(selector)),
-      );
-    }
-
-    configure(config, playing = this.playing) {
-      this.config = {
-        bpm: config.bpm.slice(),
-        phases: config.phases.slice(),
-        K: config.K,
-      };
-      this.omega = M.toOmega(this.config.bpm);
-      this.selected = Math.min(this.selected, this.config.bpm.length - 1);
-      this.views.forEach((view) =>
-        view.classList.toggle("is-group", this.config.bpm.length > 2),
-      );
-      this.reset(playing);
-    }
-
-    reset(playing = this.defaultPlaying) {
-      beatSound.stop();
-      this.theta = this.config.phases.slice();
-      this.time = 0;
-      this.accumulator = 0;
-      this.lastSample = 0;
-      this.history = [];
-      this.playing = playing;
-      if (this.monitored) {
-        this.sync = new window.KuramotoSync.SyncMonitor(
-          this.config.bpm,
-          this.config.K,
-        );
-        this.sync.observe(0, this.theta);
-      }
-      this.record();
-      this.render(true);
-    }
-
-    record() {
-      const bpm = M.toBpm(M.rates(this.theta, this.omega, this.config.K));
-      this.history.push({
-        t: this.time,
-        bpm,
-        gap: this.theta.length === 2 ? this.theta[1] - this.theta[0] : 0,
-        alignment: M.alignment(this.theta).r,
-      });
-      if (this.history.length > 601) this.history.shift();
-    }
-
-    tick(elapsed) {
-      this.accumulator += elapsed;
-      const beats = [];
-      let offset = 0;
-      let sampled = false;
-      while (this.accumulator >= 0.02 && this.time < this.stopAt) {
-        const previous = this.theta;
-        this.theta = M.rk4Step(this.theta, this.omega, this.config.K, 0.02);
-        if (beatSound.enabled) {
-          beats.push(
-            ...beatCrossings(previous, this.theta, 0.02).map((beat) => ({
-              drummer: beat.drummer,
-              offset: offset + beat.offset,
-            })),
-          );
-        }
-        offset += 0.02;
-        this.time += 0.02;
-        this.accumulator -= 0.02;
-        if (this.sync) this.sync.observe(this.time, this.theta);
-        if (this.time - this.lastSample >= 0.099) {
-          this.lastSample = this.time;
-          this.record();
-          sampled = true;
-        }
-      }
-      beatSound.play(beats, this.theta.length);
-      if (this.time >= this.stopAt) {
-        this.playing = false;
-        sampled = true;
-      }
-      this.render(sampled);
-    }
-
-    drawCircle(surface) {
-      if (!this.theta) return;
-      this.drawDiagram(surface, this.theta, {
-        ...this.options,
-        selected: this.selectable ? this.selected : null,
-        config: this.config,
-      });
-    }
-
-    render(charts = true) {
-      this.drawCircle(this.circle);
-      if (charts) {
-        this.charts.forEach((item) =>
-          chart(
-            item.surface,
-            this.history,
-            item.key,
-            this.selectable ? this.selected : null,
-          ),
-        );
-        this.updateLabels();
-      }
-    }
-
-    resize() {
-      this.circle.resize();
-      this.charts.forEach((item) => item.surface.resize());
-    }
-
-    updateLabels() {
-      this.findAll("[data-play]").forEach((button) => {
-        button.textContent = this.playing
-          ? "Pause"
-          : this.time >= this.stopAt
-            ? "Replay"
-            : "Play";
-        button.setAttribute(
-          "aria-label",
-          `${this.playing ? "Pause" : "Play"} simulation`,
-        );
-        button.setAttribute("aria-pressed", String(this.playing));
-      });
-      this.findAll("[data-time]").forEach((label) => {
-        label.textContent = `${this.time.toFixed(1)} s`;
-      });
-      const current = M.toBpm(M.rates(this.theta, this.omega, this.config.K));
-      this.findAll("[data-current-bpm]").forEach((label) => {
-        label.textContent =
-          current.length === 2
-            ? `${current[0].toFixed(1)} / ${current[1].toFixed(1)}`
-            : `${Math.min(...current).toFixed(1)}–${Math.max(...current).toFixed(1)} BPM`;
-      });
-      this.findAll("[data-theory]").forEach((label) => {
-        label.textContent = theoryText(this.config);
-      });
-      if (this.sync) updateSync(this);
-    }
-  }
-
-  function syncExplanation(config, theory) {
-    const { pair, commonBpm, requiredBpm, limitBpm } = theory;
-    if (pair) {
-      const comparison = theory.impossible
-        ? "<"
-        : pair.regime === "locked"
-          ? ">"
-          : pair.regime === "boundary"
-            ? "="
-            : "≈";
-      const condition = `K ${comparison} |Δ| = ${pair.critical.toFixed(4)} s⁻¹`;
-      if (theory.impossible)
-        return {
-          short: `Theory — ${condition}. The gap keeps drifting.`,
-          reason:
-            "For a pair, δ′ = Δ − K sin δ. Since |sin δ| ≤ 1, K < |Δ| keeps the gap moving at every angle. A lasting shared tempo is impossible, even when the difference is briefly tiny.",
-        };
-      if (pair.regime === "neutral")
-        return {
-          short:
-            "Theory — equal preferred BPM and K = 0. Every gap stays fixed.",
-          reason:
-            "The preferred tempos are equal and coupling is zero. Both phases move at the same speed from the start. Any initial phase gap stays constant; no interaction brings the beats closer.",
-        };
-      if (pair.regime === "boundary" || pair.regime === "drifting")
-        return {
-          short: `Theory — ${condition}. Slow approach to a one-sided fixed gap.`,
-          reason:
-            "At K = |Δ| > 0, the curve touches zero at δ = sign(Δ)π/2. Its slope there is zero. Near the fixed gap the rate is proportional to the square of the gap error, so approach is slow, roughly 1/t, instead of exponential. Attraction is one-sided on an unwrapped phase line. A perturbation on the other side can cause an extra full turn before approaching the next copy of the fixed gap. At K = Δ = 0 every gap is constant instead.",
-        };
-      const initialGap = config.phases[1] - config.phases[0];
-      if (Math.abs(M.wrap(initialGap - (Math.PI - pair.lag))) < 1e-9)
-        return {
-          short: `Theory — ${condition}. This starting gap is fixed but unstable.`,
-          reason: `This start is the other root of sin δ = Δ/K. Its slope −K cos δ is positive, so small gap errors grow. Exact arithmetic keeps this gap fixed and both tempos at ${commonBpm.toFixed(1)} BPM. Numerical rounding can eventually move it away. A passing observation window does not establish stability.`,
-        };
-      return {
-        short: `Theory — ${condition}. Small gap errors shrink.`,
-        reason: `The stable gap is δₛ = arcsin(Δ/K) = ${((pair.lag * 180) / Math.PI).toFixed(1)}°. The slope g′(δₛ) = −K cos δₛ is negative, so small gap errors are corrected. The other fixed gap is unstable; starting exactly there is an exception. If the pair locks, its shared tempo is ${commonBpm.toFixed(1)} BPM.`,
-      };
-    }
-    if (config.K === 0 && requiredBpm < 1e-10)
-      return {
-        short: "Theory — equal preferred BPM and K = 0. Every gap stays fixed.",
-        reason:
-          "Everyone has the same natural speed, so all relative phases stay constant from the start. There is no attraction toward a common phase.",
-      };
-    return {
-      short: theory.impossible
-        ? `Theory — needed ${requiredBpm.toFixed(2)} > limit ${limitBpm.toFixed(2)} BPM. Full locking is impossible.`
-        : `Theory — needed ${requiredBpm.toFixed(2)} ≤ limit ${limitBpm.toFixed(2)} BPM. Locking remains unproven.`,
-      reason: `If all drummers lock, the shared tempo must be their mean preferred tempo, ${commonBpm.toFixed(1)} BPM: opposite sine responses cancel. Each drummer can change speed by at most 60K(N−1)/(2πN) BPM, because the self-term is zero and every sine is between −1 and 1. The largest needed correction is ${requiredBpm.toFixed(2)} BPM; the limit is ${limitBpm.toFixed(2)} BPM. Exceeding this limit rules out full locking. Passing this necessary check alone does not prove that a group will lock; initial phases also affect its motion.`,
-    };
-  }
-
-  function updateSync(demo) {
-    const result = demo.sync.result;
-    const theory = syncExplanation(demo.config, demo.sync.prediction);
-    const { RULE } = window.KuramotoSync;
-    const observedStatus =
-      !demo.playing &&
-      demo.time >= demo.stopAt &&
-      result.status === "Synchronizing"
-        ? "Not Yet Settled"
-        : result.status;
-    demo.findAll("[data-sync]").forEach((element) => {
-      const status = element.querySelector("[data-sync-status]");
-      if (status.textContent !== observedStatus)
-        status.textContent = observedStatus;
-      element.dataset.state = observedStatus;
-      element.querySelector("[data-sync-result]").textContent =
-        result.status === "Settled"
-          ? `≈${result.since.toFixed(1)} s · shared ${result.sharedBpm.toFixed(1)} BPM`
-          : "";
-      element.querySelector("[data-sync-observation]").textContent =
-        `Observed — ${result.time.toFixed(1)} s · BPM gap ${result.spread.toFixed(3)}.`;
-      element.querySelector("[data-sync-theory]").textContent = theory.short;
-      element.querySelector("[data-sync-reason]").textContent = theory.reason;
-      element.querySelector("[data-sync-rule]").textContent =
-        `Settled means within tolerance. The fastest and slowest actual BPMs differ by ≤ ${RULE.bpm.toFixed(2)}, and every unwrapped phase gap varies by ≤ ${RULE.phase.toFixed(2)} rad (about 1.1°), throughout ${RULE.seconds} simulated seconds. We check every 0.02 s. The settling time is the start of the current uninterrupted run of passing windows, confirmed ${RULE.seconds} s later. Shared BPM is the mean of the current actual BPMs. A finite observation cannot prove lasting locking. A transient can pass, so we keep checking and remove the label if it fails.`;
-      element.querySelector("[data-sync-window]").textContent =
-        `Over the last ${Math.min(RULE.seconds, result.duration).toFixed(1)} s: largest BPM gap ${result.maxSpread.toFixed(4)}; largest phase-gap change ${result.phaseMotion.toFixed(4)} rad.`;
-    });
-  }
-
-  function theoryText(config) {
-    if (config.bpm.length !== 2)
-      return `If everyone locks, the shared tempo is ${M.mean(config.bpm).toFixed(1)} BPM. The pair threshold does not predict every group.`;
-    const theory = M.pairTheory(config.bpm, config.K);
-    if (theory.regime === "drifting")
-      return `Prediction: the gap keeps drifting. K must exceed ${theory.critical.toFixed(3)} s⁻¹ for stable locking.`;
-    if (theory.regime === "neutral")
-      return "Equal preferred tempos, no interaction: the starting phase gap stays unchanged.";
-    if (theory.regime === "boundary")
-      return "At the boundary: slow, one-sided attraction, not robust stable locking.";
-    const gap = M.wrap(config.phases[1] - config.phases[0]);
-    if (theory.critical < 1e-12 && Math.abs(Math.abs(gap) - Math.PI) < 1e-9)
-      return "Exact opposite phase is an unstable exception. Numerical rounding can perturb it.";
-    return `Expected stable state: ${theory.commonBpm.toFixed(1)} BPM; phase gap ${((theory.lag * 180) / Math.PI).toFixed(1)}° around the circle.`;
-  }
-
-  let conditionCircle;
-  const lag = M.pairTheory(PAIR.bpm, PAIR.K).lag;
-  const configs = {
-    hero: { ...PAIR, K: 0, stopAt: Infinity },
-    condition: { ...PAIR, draw: conditionDiagram, stopAt: Infinity },
-    phase: { bpm: [60], phases: [0], K: 0, stopAt: Infinity },
-    listening: PAIR,
-    gap: { ...PAIR, playing: false },
-    warmup: { bpm: [63, 63], phases: [0, Math.PI / 2], K: 1, playing: false },
-    locked: { ...PAIR, phases: [0, lag], stopAt: Infinity },
-    pair: PAIR,
-    group: GROUP,
-    explorer: { ...PAIR, stopAt: Infinity },
+  const { turn, mod, signal, parameters, sample, step } = M;
+  const { regime, status } = window.Coordination;
+  const h = 0.2;
+  const palette = {
+    green: "#138454",
+    yellow: "#e6a619",
+    red: "#bf2818",
+    "all-red": "#78190f",
   };
+  const presets = {
+    free: [60, 60, 0, Math.PI],
+    fixed: [60, 60, 0, 1.8],
+    equal: [60, 60, 0.04, 1.8],
+    target: [60, 60, 0.04, 0],
+    mismatch: [66, 60, 0, 1.8],
+    weak: [66, 60, 0.005, 1.8],
+    critical: [66, 60, turn / 60 - turn / 66, 1.8],
+    strong: [66, 60, 0.02, 1.8],
+  };
+  function preset(name) {
+    const [a, b, K, e] = presets[name];
+    const p = parameters({ cycles: [a, b], distance: 300, speed: 10, K });
+    return [a, b, 0, e - p.phi, K, 300, 10];
+  }
+  const fmt = (x) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(2);
+  const label = (c, text, x, y, color, align = "center") => {
+    c.fillStyle = color;
+    c.textAlign = align;
+    c.fillText(text, x, y);
+  };
+  function line(c, x, y, X, Y, color, width = 1) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(X, Y);
+    c.lineWidth = width;
+    c.strokeStyle = color;
+    c.stroke();
+  }
+  function dot(c, x, y, r, color) {
+    c.beginPath();
+    c.arc(x, y, r, 0, turn);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function road(s, d) {
+    const { ctx: c, width: w, height: H, ink, page, muted } = s;
+    const y = H * 0.68,
+      left = 24,
+      right = w - 24;
+    line(c, left, y, right, y, ink, 32);
+    c.setLineDash([10, 10]);
+    line(c, left, y + 8, right, y + 8, page);
+    c.setLineDash([]);
+    [left, right].forEach((x, i) => {
+      const state = signal(d.now.theta[i]);
+      line(c, x, y - 16, x, y + 16, page, 2);
+      c.fillStyle = ink;
+      c.fillRect(x - 10, y - 65, 20, 46);
+      ["red", "yellow", "green"].forEach((color, j) => {
+        dot(
+          c,
+          x,
+          y - 56 + 14 * j,
+          5,
+          state.includes(color) ? palette[color] : "#666",
+        );
+      });
+      label(
+        c,
+        (i ? "B" : "A") + (w < 245 ? "" : "  " + state),
+        x + (i ? -16 : 16),
+        y - 31,
+        ink,
+        i ? "right" : "left",
+      );
+    });
+    label(c, d.values[5] + " m", w / 2, y - 52, muted);
+    for (const t of d.trips) {
+      const f = (d.now.t - t) / d.p.travel;
+      if (f < 0 || f > 1) continue;
+      const x = left + f * (right - left);
+      c.fillStyle = page;
+      c.fillRect(x - 9, y - 9, 18, 11);
+      c.fillStyle = ink;
+      c.fillRect(x + 2, y - 8, 3, 9);
+    }
+  }
+  function timing(s, d) {
+    const { ctx: c, width: w, height: H, ink, muted } = s;
+    const span = Math.max(100, 2 * d.p.travel + 30);
+    const start = Math.max(0, d.now.t - span * 0.55);
+    const x = (t) => 22 + ((w - 28) * (t - start)) / span;
+    const a = 16,
+      b = H - 30;
+    c.save();
+    c.beginPath();
+    c.rect(22, 0, w - 28, H);
+    c.clip();
+    for (const t of d.trips) {
+      if (t + d.p.travel < start || t > start + span) continue;
+      line(
+        c,
+        x(t),
+        a,
+        x(t + d.p.travel),
+        b,
+        t <= d.now.t && t + d.p.travel >= d.now.t ? ink : s.line,
+        1.4,
+      );
+    }
+    [a, b].forEach((y, i) => {
+      for (
+        let j = Math.floor(start / h);
+        j <= Math.ceil((start + span) / h);
+        j++
+      ) {
+        const row = d.rows[j];
+        c.fillStyle = palette[signal(row.theta[i])];
+        c.fillRect(
+          Math.floor(x(row.t)),
+          y - 7,
+          Math.ceil(((w - 28) * h) / span) + 1,
+          14,
+        );
+      }
+    });
+    for (let t = Math.ceil(start / 30) * 30; t < start + span; t += 30)
+      label(
+        c,
+        t + "s",
+        x(t),
+        H - 9,
+        muted,
+        x(t) < 40 ? "left" : x(t) > w - 26 ? "right" : "center",
+      );
+    line(c, x(d.now.t), 1, x(d.now.t), b + 10, ink, 2);
+    c.restore();
+    label(c, "A", 8, a, ink);
+    label(c, "B", 8, b, ink);
+  }
+  function cycles(s, d) {
+    const { ctx: c, width: w, height: H, ink } = s;
+    const r = Math.max(1, Math.min(w * 0.21, H * 0.38, H / 2 - 15));
+    d.now.theta.forEach((phase, i) => {
+      const x = w * (i ? 0.75 : 0.25),
+        y = H / 2;
+      const arc = (f) => turn * (f - 0.25);
+      const cuts = [0, 0.4, 0.45, 0.45 + 1 / 30, 1];
+
+      ["green", "yellow", "all-red", "red"].forEach((color, j) => {
+        c.beginPath();
+        c.arc(x, y, r, arc(cuts[j]), arc(cuts[j + 1]));
+        c.strokeStyle = palette[color];
+        c.lineWidth = 7;
+        c.stroke();
+      });
+      if (i === 1) {
+        const goal = d.now.theta[0] - d.p.phi;
+        const tx = x + (r + 9) * Math.sin(goal),
+          ty = y - (r + 9) * Math.cos(goal);
+        dot(c, tx, ty, 5, ink);
+        dot(c, tx, ty, 3, s.page);
+      }
+      const X = x + r * Math.sin(phase),
+        Y = y - r * Math.cos(phase);
+      line(
+        c,
+        x + 0.58 * r * Math.sin(phase),
+        y - 0.58 * r * Math.cos(phase),
+        X,
+        Y,
+        ink,
+        1.5,
+      );
+      dot(c, X, Y, 8, s.page);
+      dot(c, X, Y, 6, ink);
+      label(c, i ? "B" : "A", x, y - 10, ink);
+      label(c, fmt(mod(phase)), x, y + 10, ink);
+    });
+  }
+
+  function graph(s, d, key) {
+    const { ctx: c, width: w, height: H, ink, accent, muted } = s;
+    const field = key === "field",
+      rates = key === "rates";
+    const { delta, K, omega, period } = d.p;
+    const span = field ? turn : 180,
+      start = field ? -Math.PI : Math.max(0, d.now.t - span);
+    const center = rates ? d.p.mean : 0;
+    const range = field
+      ? Math.abs(delta) + K
+      : rates
+        ? Math.max(0.005, (Math.abs(delta) + K) / 2)
+        : period / 2;
+    const x = (t) => 52 + ((w - 64) * (t - start)) / span;
+    const y = (v) => 25 + (H - 49) * (0.5 - (v - center) / (2 * range));
+    label(
+      c,
+      field
+        ? "e′ (rad/s)"
+        : " " + (rates ? "A rate (rad/s)" : "Timing error (s)"),
+      6,
+      9,
+      ink,
+      "left",
+    );
+    if (rates) label(c, "B rate (rad/s)", w - 8, 9, accent, "right");
+    for (const v of [center - range, center, center + range]) {
+      line(c, 52, y(v), w - 12, y(v), s.line);
+      label(c, v.toFixed(rates || field ? 3 : 1), 48, y(v), muted, "right");
+    }
+    label(c, field ? "−π" : Math.round(start) + "s", 52, H - 8, muted, "left");
+    label(
+      c,
+      field ? "e (rad)" : Math.round(start + 90) + "s",
+      x(start + span / 2),
+      H - 8,
+      muted,
+    );
+    label(
+      c,
+      field ? "+π" : Math.round(start + span) + "s",
+      w - 10,
+      H - 8,
+      muted,
+      "right",
+    );
+    if (field) {
+      let prev;
+      for (let i = 0; i <= 240; i++) {
+        const e = start + (span * i) / 240,
+          v = delta - K * Math.sin(e);
+        if (prev) line(c, ...prev, x(e), y(v), ink, 2);
+        prev = [x(e), y(v)];
+      }
+      dot(c, x(M.wrap(d.now.e)), y(d.now.slope), 5, accent);
+      label(
+        c,
+        Math.abs(d.now.slope) < 1e-6
+          ? "≈ 0"
+          : d.now.slope > 0
+            ? "increasing"
+            : "decreasing",
+        w - 8,
+        9,
+        accent,
+        "right",
+      );
+      return;
+    }
+    for (let i = 0; i < (rates ? 2 : 1); i++) {
+      const value = (row) => (rates ? row.rate[i] : row.error);
+      const color = i ? accent : ink;
+      c.beginPath();
+      for (let j = Math.ceil(start / h); j <= d.index; j++) {
+        const row = d.rows[j];
+        if (
+          !rates &&
+          j &&
+          Math.abs(row.error - d.rows[j - 1].error) > period / 2
+        )
+          c.moveTo(x(row.t), y(value(row)));
+        else c.lineTo(x(row.t), y(value(row)));
+      }
+      c.strokeStyle = color;
+      c.lineWidth = 2;
+      c.stroke();
+      dot(c, x(d.now.t), y(value(d.now)), 4, color);
+    }
+  }
+
   const demos = {};
-  document.querySelectorAll("[data-demo]").forEach((element) => {
-    const name = element.dataset.demo;
-    demos[name] = new Demo(element, configs[name]);
-  });
-  conditionCircle = new Surface(
-    document.getElementById("condition-circle"),
-    (surface) =>
-      circle(surface, demos.condition.theta, { gap: true, phaseLabels: true }),
-  );
-  const conditionDerivation = document.querySelector(".condition-derivation");
-  const narrowCondition = window.matchMedia("(max-width: 600px)");
-  function conditionLayout() {
-    conditionDerivation.classList.toggle(
-      "sync-details",
-      narrowCondition.matches,
-    );
-    conditionDerivation.open = !narrowCondition.matches;
-  }
-  narrowCondition.addEventListener("change", conditionLayout);
-  conditionLayout();
-  const solutionKeys = [...document.querySelectorAll(".solution-key")];
-  const narrowKeys = window.matchMedia("(max-width: 900px)");
-  function solutionKeyLayout() {
-    solutionKeys.forEach((key) => {
-      key.classList.toggle("sync-details", narrowKeys.matches);
-      key
-        .querySelector(".symbol-notes")
-        .classList.toggle("sync-notes", narrowKeys.matches);
-      key.open = !narrowKeys.matches;
-    });
-  }
-  narrowKeys.addEventListener("change", solutionKeyLayout);
-  solutionKeyLayout();
-
-  // Beat grid and the gap's phase line.
-  const beats = new Surface(
-    document.getElementById("beat-timeline"),
-    (surface) => {
-      if (!surface.begin()) return;
-      const { ctx, width: w, height: h } = surface;
-      const COLORS = surface.colors,
-        INK = surface.ink,
-        MUTED = surface.muted;
-      const left = Math.min(100, w * 0.18),
-        right = w - 35;
-      [60, 66].forEach((bpm, i) => {
-        const y = h * (i === 0 ? 0.3 : 0.7);
-        ctx.font = '14px "Commit Mono", monospace';
-        ctx.fillStyle = COLORS[i];
-        ctx.textAlign = "left";
-        ctx.fillText(`${bpm} BPM`, 0, y);
-        ctx.strokeStyle = surface.line;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(left, y);
-        ctx.lineTo(right, y);
-        ctx.stroke();
-        for (let beat = 0; beat <= bpm / 6; beat++) {
-          const x = left + ((beat * 60) / bpm / 10) * (right - left);
-          ctx.beginPath();
-          ctx.arc(x, y, beat === 0 ? 5 : 5.5, 0, M.TAU);
-          if (beat === 0) {
-            ctx.strokeStyle = COLORS[i];
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          } else {
-            ctx.fillStyle = COLORS[i];
-            ctx.fill();
-          }
-        }
-        ctx.fillStyle = MUTED;
-        ctx.font = '12px "Commit Mono", monospace';
-        ctx.textAlign = "right";
-        ctx.fillText(`${bpm / 6} new beats`, right, y + 27);
-      });
-      ctx.textAlign = "left";
-      ctx.fillText("0 s", left, h - 8);
-      ctx.textAlign = "right";
-      ctx.fillText("10 s", right, h - 8);
-    },
-  );
-
-  function conditionDiagram(surface, theta, { config }) {
-    if (conditionCircle)
-      circle(conditionCircle, theta, { gap: true, phaseLabels: true });
-    const conditionK = config.K;
-    if (!surface.begin()) return;
-    const { ctx, width: w, height: h } = surface;
-    const COLORS = surface.colors,
-      INK = surface.ink,
-      MUTED = surface.muted;
-    const compact = w < 260;
-    ctx.font = `${compact ? 10 : 12}px "Commit Mono", monospace`;
-    const left = compact ? 28 : 43,
-      right = w - 15,
-      top = 25,
-      bottom = h - 43;
-    const omega = M.toOmega(config.bpm);
-    const delta = omega[1] - omega[0];
-    const x = (angle) => left + ((angle + Math.PI) / M.TAU) * (right - left);
-    const y = (value) => bottom - ((value + 1.1) / 3.4) * (bottom - top);
-    ctx.strokeStyle = surface.line;
-    for (const value of [-1, 0, 1, 2]) {
-      ctx.beginPath();
-      ctx.moveTo(left, y(value));
-      ctx.lineTo(right, y(value));
-      ctx.stroke();
-      ctx.fillStyle = MUTED;
-      ctx.textAlign = "right";
-      ctx.fillText(String(value), left - 9, y(value));
-    }
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(left, y(0));
-    ctx.lineTo(right, y(0));
-    ctx.stroke();
-    ctx.strokeStyle = COLORS[0];
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= 300; i++) {
-      const angle = -Math.PI + (M.TAU * i) / 300;
-      if (i === 0)
-        ctx.moveTo(x(angle), y(delta - conditionK * Math.sin(angle)));
-      else ctx.lineTo(x(angle), y(delta - conditionK * Math.sin(angle)));
-    }
-    ctx.stroke();
-    if (conditionK >= delta) {
-      const stable = Math.asin(Math.min(1, delta / conditionK));
-      const unstable = Math.PI - stable;
-      [stable, unstable].forEach((angle, i) => {
-        ctx.beginPath();
-        ctx.arc(x(angle), y(0), 5, 0, M.TAU);
-        ctx.fillStyle = i === 0 ? surface.accent : surface.page;
-        ctx.fill();
-        ctx.strokeStyle = surface.accent;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      });
-      ctx.fillStyle = surface.accent;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        conditionK === delta ? "boundary" : "stable",
-        x(stable),
-        y(0) + 23,
-      );
-    }
-    const gap = M.wrap(theta[1] - theta[0]);
-    const speed = delta - conditionK * Math.sin(gap);
-    const almostZero = Math.abs(speed) < 1e-6;
-    document.getElementById("condition-motion").textContent =
-      `δ = ${gap.toFixed(2)} rad · δ′ ${almostZero ? "≈ 0" : `= ${speed > 0 ? "+" : ""}${Math.abs(speed) >= 0.001 ? speed.toFixed(3) : speed.toExponential(1)}`} rad/s — ${almostZero ? "nearly fixed" : speed > 0 ? "gap increasing →" : "← gap decreasing"}`;
-    ctx.strokeStyle = surface.accent;
-    ctx.setLineDash([3, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x(gap), y(0));
-    ctx.lineTo(x(gap), y(speed));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.arc(x(gap), y(speed), 5, 0, M.TAU);
-    ctx.fillStyle = surface.accent;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(x(gap), y(0), 3, 0, M.TAU);
-    ctx.fill();
-    if (!almostZero) {
-      const direction = Math.sign(speed);
-      const start = Math.max(left + 22, Math.min(right - 22, x(gap)));
-      const end = start + direction * 17;
-      const arrowY = y(0) - 9;
-      ctx.strokeStyle = surface.accent;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(start, arrowY);
-      ctx.lineTo(end, arrowY);
-      ctx.moveTo(end - direction * 4, arrowY - 4);
-      ctx.lineTo(end, arrowY);
-      ctx.lineTo(end - direction * 4, arrowY + 4);
-      ctx.stroke();
-    }
-    ctx.textAlign = "center";
-    ctx.fillText(
-      "now",
-      Math.max(left + 15, Math.min(right - 15, x(gap))),
-      y(speed) - 14,
-    );
-    ctx.fillStyle = MUTED;
-    ctx.font = `${compact ? 10 : 12}px "Commit Mono", monospace`;
-    ctx.textAlign = "center";
-    ctx.fillText("−π", x(-Math.PI), bottom + 20);
-    ctx.fillText("0", x(0), bottom + 20);
-    ctx.fillText("π", x(Math.PI), bottom + 20);
-    ctx.fillText(
-      compact ? "δ (rad)" : "Phase gap δ (rad)",
-      (left + right) / 2,
-      h - 8,
-    );
-    ctx.textAlign = "left";
-    ctx.fillText(compact ? "δ′ (rad/s)" : "Gap speed δ′ (rad/s)", left, 10);
-  }
-  function setConditionCoupling(K) {
-    document.getElementById("condition-k-value").textContent =
-      `${K.toFixed(4)} s⁻¹`;
-    demos.condition.configure({ ...PAIR, K });
-  }
-  document.getElementById("condition-k").addEventListener("input", (event) => {
-    setConditionCoupling(Number(event.target.value));
-  });
-  document
-    .getElementById("condition-critical")
-    .addEventListener("click", () => {
-      const K = M.pairTheory(PAIR.bpm, 0).critical;
-      document.getElementById("condition-k").value = String(K);
-      setConditionCoupling(K);
-    });
-
-  // One visible Euler/RK4 step, with the exact same pair as the verified benchmark.
-  class NumericalDemo {
-    constructor(element) {
-      this.element = element;
-      this.method = element.dataset.method;
-      this.h = 0.5;
-      this.surface = new Surface(element.querySelector("canvas"), (surface) =>
-        this.draw(surface),
-      );
-      element
-        .querySelector("[data-numerical-step]")
-        .addEventListener("click", () => this.step());
-      element
-        .querySelector("[data-numerical-reset]")
-        .addEventListener("click", () => this.reset());
-      element
-        .querySelector("[data-numerical-h]")
-        .addEventListener("change", (event) => {
-          this.h = Number(event.target.value);
-          this.reset();
-        });
-      this.reset();
-    }
-    reset() {
-      this.theta = [0, 1.8];
-      this.time = 0;
-      this.points = [[0, 1.8]];
-      this.draw(this.surface);
-      this.labels();
-    }
-    slopes() {
-      const initial = this.theta[1] - this.theta[0];
-      const delta = M.toOmega([60, 66])[1] - M.toOmega([60, 66])[0];
-      const g = (value) => delta - 1.2 * Math.sin(value);
-      const k1 = g(initial),
-        k2 = g(initial + (this.h * k1) / 2),
-        k3 = g(initial + (this.h * k2) / 2),
-        k4 = g(initial + this.h * k3);
-      return {
-        values: [k1, k2, k3, k4],
-        phases: [
-          initial,
-          initial + (this.h * k1) / 2,
-          initial + (this.h * k2) / 2,
-          initial + this.h * k3,
-        ],
+  class Demo {
+    constructor(node) {
+      this.node = node;
+      this.slide = node.closest(".slide");
+      this.inputs = [...this.slide.querySelectorAll("input")];
+      this.playing = !reducedMotion;
+      const [play, reset] = node.querySelectorAll("button");
+      this.play = play;
+      play.onclick = () => {
+        if (this.index === 9000) this.restart();
+        this.playing = !this.playing;
+        this.render();
       };
-    }
-    step() {
-      if (this.time + this.h > 12 + 1e-8) this.reset();
-      const method = this.method === "euler" ? M.eulerStep : M.rk4Step;
-      this.theta = method(this.theta, M.toOmega([60, 66]), 1.2, this.h);
-      this.time += this.h;
-      this.points.push([this.time, this.theta[1] - this.theta[0]]);
-      this.draw(this.surface);
-      this.labels();
-    }
-    labels() {
-      const exact = M.exactPair(this.time, M.toOmega([60, 66]), 1.2, [0, 1.8]);
-      const error = Math.abs(
-        this.theta[1] - this.theta[0] - (exact[1] - exact[0]),
-      );
-      this.element.querySelector("[data-numerical-readout]").textContent =
-        `t = ${this.time.toFixed(1)} s · gap = ${(this.theta[1] - this.theta[0]).toFixed(4)} rad · gap error = ${error.toExponential(2)} rad`;
-      const values = this.element.querySelector("[data-slope-values]");
-      if (values) {
-        values.replaceChildren();
-        this.slopes().values.forEach((value, i) => {
-          const span = document.createElement("span");
-          span.style.color = COLORS[i];
-          span.textContent = `k${i + 1} = ${value.toFixed(3)}`;
-          values.append(span);
-        });
-      }
-    }
-    draw(surface) {
-      if (!surface.begin() || !this.theta) return;
-      const { ctx, width: w, height: h } = surface;
-      const COLORS = surface.colors,
-        INK = surface.ink,
-        MUTED = surface.muted;
-      const left = 43,
-        right = w - 14,
-        top = 25,
-        bottom = h - 35;
-      const local = this.method === "rk4";
-      const from = local ? this.time : 0,
-        to = local ? this.time + this.h * 1.3 : 12;
-      const values = this.slopes();
-      const upcoming = values.phases;
-      const min = local
-        ? Math.min(...upcoming, this.theta[1] - this.theta[0]) - 0.08
-        : 0.45;
-      const max = local
-        ? Math.max(...upcoming, this.theta[1] - this.theta[0]) + 0.08
-        : 1.85;
-      const x = (t) => left + ((t - from) / (to - from)) * (right - left);
-      const y = (v) => bottom - ((v - min) / (max - min)) * (bottom - top);
-      ctx.font = '12px "Commit Mono", monospace';
-      for (let i = 0; i < 4; i++) {
-        const v = min + ((max - min) * i) / 3;
-        ctx.strokeStyle = surface.line;
-        ctx.beginPath();
-        ctx.moveTo(left, y(v));
-        ctx.lineTo(right, y(v));
-        ctx.stroke();
-        ctx.fillStyle = MUTED;
-        ctx.textAlign = "right";
-        ctx.fillText(v.toFixed(2), left - 8, y(v));
-      }
-      ctx.strokeStyle = surface.muted;
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      for (let i = 0; i <= 120; i++) {
-        const t = from + ((to - from) * i) / 120;
-        const exact = M.exactPair(t, M.toOmega([60, 66]), 1.2, [0, 1.8]);
-        if (i === 0) ctx.moveTo(x(t), y(exact[1] - exact[0]));
-        else ctx.lineTo(x(t), y(exact[1] - exact[0]));
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-      if (local) {
-        const times = [
-          this.time,
-          this.time + this.h / 2,
-          this.time + this.h / 2,
-          this.time + this.h,
-        ];
-        values.values.forEach((slope, i) => {
-          const t = times[i],
-            v = upcoming[i],
-            length = this.h * 0.18;
-          ctx.strokeStyle = COLORS[i];
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(x(t), y(v));
-          ctx.lineTo(x(t + length), y(v + slope * length));
-          ctx.stroke();
-          ctx.fillStyle = COLORS[i];
-          ctx.beginPath();
-          ctx.arc(x(t), y(v), 4.5, 0, M.TAU);
-          ctx.fill();
-        });
-      } else {
-        ctx.strokeStyle = COLORS[0];
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        this.points.forEach(([t, v], i) => {
-          if (i === 0) ctx.moveTo(x(t), y(v));
-          else ctx.lineTo(x(t), y(v));
-        });
-        ctx.stroke();
-        this.points.forEach(([t, v]) => {
-          ctx.fillStyle = COLORS[0];
-          ctx.beginPath();
-          ctx.arc(x(t), y(v), 4, 0, M.TAU);
-          ctx.fill();
-        });
-      }
-      ctx.fillStyle = MUTED;
-      ctx.textAlign = "left";
-      ctx.fillText("Gap δ (rad)", left, 10);
-      ctx.fillText(`${from.toFixed(1)}s`, left, h - 13);
-      ctx.textAlign = "right";
-      ctx.fillText(`${to.toFixed(1)}s`, right, h - 13);
-      ctx.fillText("dashed: exact", right, 10);
-    }
-  }
-  const numerical = Array.from(document.querySelectorAll("[data-method]")).map(
-    (element) => new NumericalDemo(element),
-  );
-
-  const benchmark = [0.2, 0.1, 0.05, 0.025].map(M.benchmark);
-  function scientificCell(value) {
-    const cell = document.createElement("td");
-    const [mantissa, power] = value.toExponential(2).split("e");
-    cell.append(`${mantissa} × 10`);
-    const exponent = document.createElement("sup");
-    exponent.textContent = String(Number(power));
-    cell.append(exponent);
-    return cell;
-  }
-  const accuracyRows = document.getElementById("accuracy-rows");
-  benchmark.forEach((row) => {
-    const tr = document.createElement("tr");
-    const h = document.createElement("td");
-    h.textContent = `${row.h} s`;
-    tr.append(h, scientificCell(row.eulerError), scientificCell(row.rk4Error));
-    accuracyRows.append(tr);
-  });
-  const accuracy = new Surface(
-    document.getElementById("accuracy-chart"),
-    (surface) => {
-      if (!surface.begin()) return;
-      const { ctx, width: w, height: h } = surface;
-      const COLORS = surface.colors,
-        INK = surface.ink,
-        MUTED = surface.muted;
-      const left = 48,
-        right = w - 12,
-        top = 28,
-        bottom = h - 31;
-      const x = (value) =>
-        left + ((Math.log2(value) - Math.log2(0.025)) / 3) * (right - left);
-      const y = (value) =>
-        bottom - ((Math.log10(value) + 10) / 8.5) * (bottom - top);
-      ctx.font = '12px "Commit Mono", monospace';
-      for (const exponent of [-2, -4, -6, -8, -10]) {
-        ctx.strokeStyle = surface.line;
-        ctx.beginPath();
-        ctx.moveTo(left, y(10 ** exponent));
-        ctx.lineTo(right, y(10 ** exponent));
-        ctx.stroke();
-        ctx.fillStyle = MUTED;
-        ctx.textAlign = "right";
-        ctx.fillText(`10^${exponent}`, left - 7, y(10 ** exponent));
-      }
-      for (const [key, color, label] of [
-        ["eulerError", COLORS[0], "Euler"],
-        ["rk4Error", COLORS[1], "RK4"],
-      ]) {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        benchmark.forEach((row, i) => {
-          if (i === 0) ctx.moveTo(x(row.h), y(row[key]));
-          else ctx.lineTo(x(row.h), y(row[key]));
-        });
-        ctx.stroke();
-        benchmark.forEach((row) => {
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(x(row.h), y(row[key]), 4, 0, M.TAU);
-          ctx.fill();
-        });
-        ctx.fillStyle = color;
-        ctx.textAlign = "left";
-        ctx.fillText(label, left + (label === "Euler" ? 0 : 70), 10);
-      }
-      benchmark.forEach((row) => {
-        ctx.fillStyle = MUTED;
-        ctx.textAlign = "center";
-        ctx.fillText(String(row.h), x(row.h), bottom + 16);
+      reset.onclick = () => {
+        this.playing = false;
+        this.restart();
+      };
+      this.slide.querySelectorAll("[data-case]").forEach((button) => {
+        button.onclick = () => this.configure(preset(button.dataset.case));
       });
-      ctx.textAlign = "center";
-      ctx.fillText("Step h (s)", (left + right) / 2, h - 7);
-    },
-  );
-
-  // Story controls and the small live laboratory.
-  function phaseConversion(bpm) {
-    document.querySelector('[data-value="phase-bpm"]').textContent =
-      `${bpm} BPM`;
-    for (const [selector, value, label] of [
-      ["data-phase-b", String(bpm), `Preferred tempo: ${bpm} BPM`],
-      [
-        "data-phase-f",
-        (bpm / 60).toFixed(2),
-        `Frequency: ${bpm} divided by sixty, ${(bpm / 60).toFixed(2)} hertz`,
-      ],
-      [
-        "data-phase-omega",
-        M.toOmega([bpm])[0].toFixed(3),
-        `Angular velocity: ${M.toOmega([bpm])[0].toFixed(3)} radians per second`,
-      ],
-    ]) {
-      const element = document.querySelector(`[${selector}]`);
-      element.textContent = value;
-      element.closest("math").setAttribute("aria-label", label);
+      this.inputs.forEach(
+        (input, i) =>
+          (input.oninput = () => {
+            const values = this.values.slice();
+            values[name === "condition" ? 4 : i] = Number(input.value);
+            this.configure(values);
+          }),
+      );
+      this.plots = [...node.querySelectorAll("canvas")].map(
+        (canvas) =>
+          new Surface(canvas, (s) => {
+            if (!s.begin() || !this.now) return;
+            const key = canvas.className;
+            (({ road, cycles, timing })[key] || graph)(s, this, key);
+          }),
+      );
+      const name = node.dataset.demo;
+      demos[name] = this;
+      this.configure(
+        preset(
+          {
+            intro: "target",
+            target2: "target",
+            target3: "target",
+            condition: "strong",
+            lab: "equal",
+            history: "equal",
+            finish: "target",
+          }[name] || name,
+        ),
+      );
     }
-    requestAnimationFrame(() =>
-      fitEquations(document.getElementById("slide-3")),
-    );
+    configure(values) {
+      this.values = values;
+      const [a, b, A, B, K, distance, speed] = values;
+      const p = (this.p = parameters({ cycles: [a, b], K, distance, speed }));
+      this.inputs.forEach((input, i) => {
+        if (this.node.dataset.demo === "condition") {
+          input.value = K;
+          return;
+        }
+        input.value = values[i];
+        input.previousElementSibling.textContent = Number(
+          values[i].toFixed(i === 4 ? 6 : 4),
+        );
+      });
+      this.slide.querySelectorAll("[data-case]").forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(preset(button.dataset.case).every((x, i) => x === values[i])),
+        );
+      });
+      this.rows = [sample([A, B], p, 0)];
+      this.trips = [];
+      this.restart();
+    }
+    restart() {
+      this.index = 0;
+      this.time = 0;
+      this.now = this.rows[0];
+      this.ensure(300);
+      this.render();
+    }
+    ensure(end) {
+      const { rows, p } = this;
+      while (rows.length <= Math.ceil(end / h)) {
+        const last = rows.at(-1);
+        if ((rows.length - 1) % 30 === 0 && signal(last.theta[0]) === "green")
+          this.trips.push(last.t);
+        rows.push(sample(step(last.theta, p, h), p, rows.length * h));
+        rows.at(-1).status = status(rows, p);
+      }
+    }
+    tick(dt) {
+      this.time += dt * 12;
+      const next = Math.min(9000, Math.floor(this.time / h));
+      if (next === this.index) return;
+      this.ensure(next * h + 300);
+      const row = this.rows[next];
+      if (beatSound.enabled)
+        beatSound.play(beatCrossings(this.now.theta, row.theta, dt), 2);
+      this.now = row;
+      this.index = next;
+      if (next === 9000) this.playing = false;
+      this.render();
+    }
+    resize() {
+      this.plots.forEach((s) => s.resize());
+    }
+    render() {
+      const { now, p, slide } = this;
+      this.play.textContent = this.playing
+        ? "Pause"
+        : this.index === 9000
+          ? "Replay"
+          : "Play";
+      this.node.querySelector("output").textContent =
+        (this.node.querySelector(".timing")
+          ? "Trip " + fmt(p.travel) + " s · "
+          : "") +
+        now.t.toFixed(1) +
+        " s · 12×";
+      this.plots.forEach((s) => s.draw(s));
+      const panel = slide.querySelector(".metrics");
+      if (!panel) return;
+      const cycle = now.settled == null ? "—" : fmt(p.period) + " s";
+      const lag = now.offset >= p.period - 0.005 ? 0 : now.offset;
+      const items = [
+        [
+          "Observed",
+          regime(p) === "drifting"
+            ? "Drifting"
+            : now.status || status([now], p),
+        ],
+        [
+          "Settled at",
+          now.settled == null ? "—" : now.settled.toFixed(1) + " s",
+        ],
+        ["Shared cycle", cycle],
+        ["Actual lag*", fmt(lag) + " s"],
+        ["Target lag", fmt(mod(p.travel, p.period)) + " s"],
+        ["Error (+early)", fmt(now.error) + " s"],
+      ];
+      panel.innerHTML = items
+        .map(
+          ([key, val]) => "<div>" + key + "<strong>" + val + "</strong></div>",
+        )
+        .join("");
+      const theory = {
+        neutral: "No feedback. The starting lag persists.",
+        boundary: "At threshold. One-sided approach can be slow.",
+        drifting: "Mismatch exceeds K. Cannot lock.",
+        locked:
+          "Stable lag " +
+          fmt(mod(p.phi - Math.asin(p.delta / p.K)) / p.mean) +
+          " s.",
+      };
+      slide.querySelector(".prediction").textContent =
+        "Theory · K = " +
+        Number(p.K.toFixed(6)) +
+        ", |Δ| = " +
+        Math.abs(p.delta).toFixed(5) +
+        " /s. " +
+        theory[regime(p)] +
+        "  *Phase lag ÷ Ω, modulo one cycle. Settled after 30 s with |e′| ≤ 0.0001 rad/s and error range ≤ 0.003 rad.";
+    }
   }
-  document.getElementById("phase-bpm").addEventListener("input", (event) => {
-    const bpm = Number(event.target.value);
-    phaseConversion(bpm);
-    demos.phase.configure({ bpm: [bpm], phases: [0], K: 0 });
+  document.querySelectorAll("[data-demo]").forEach((node) => new Demo(node));
+
+  let lastExperiment = demos.lab;
+  const initial = preset("strong").slice(2, 4);
+  const reference = parameters({
+    cycles: [66, 60],
+    K: 0.02,
+    distance: 300,
+    speed: 10,
   });
-  phaseConversion(60);
-  document.getElementById("listening-k").addEventListener("input", (event) => {
-    const K = Number(event.target.value);
-    document.querySelector('[data-value="listening-k"]').textContent =
-      `${K.toFixed(2)} s⁻¹`;
-    demos.listening.configure({ ...PAIR, K });
-  });
-  function selectedButtons(selector, match) {
-    document.querySelectorAll(selector).forEach((button) => {
-      const selected = match(button);
-      button.classList.toggle("selected", selected);
-      button.setAttribute("aria-pressed", String(selected));
+  function errors(method, dt) {
+    let theta = initial;
+    const data = [0];
+    for (let i = 1; i <= 120 / dt; i++) {
+      theta = step(theta, reference, dt, method);
+      const exact = M.exact(initial, reference, i * dt);
+      data.push(Math.max(...theta.map((x, j) => Math.abs(x - exact[j]))));
+    }
+    return data;
+  }
+  for (const dt of [4, 2, 1, 0.5]) {
+    const tr = document.getElementById("accuracy").insertRow();
+    tr.insertCell().textContent = dt;
+    for (const method of ["euler", "rk4"])
+      tr.insertCell().textContent = Math.max(
+        ...errors(method, dt),
+      ).toExponential(4);
+  }
+  document.querySelectorAll("[data-method]").forEach((node) => {
+    node.innerHTML =
+      '<canvas aria-label="Phase error in radians"></canvas><label>Step h (s) <select><option>4</option><option>2</option><option>1</option><option>0.5</option></select></label> <button>Next step</button> <button>Reset</button><p></p>';
+    let n = 0;
+    const select = node.querySelector("select");
+    const [next, reset] = node.querySelectorAll("button");
+    const plot = new Surface(node.querySelector("canvas"), (s) => {
+      if (!s.begin()) return;
+      const dt = Number(select.value),
+        data = errors(node.dataset.method, dt);
+      const { ctx: c, width: w, height: H } = s;
+      const max = Math.max(...data);
+      const x = (i) => 10 + ((w - 20) * i * dt) / 120,
+        y = (v) => H - 28 - ((H - 60) * v) / max;
+      label(c, max.toExponential(3) + " rad", 10, 10, s.muted, "left");
+      line(c, 10, y(0), w - 10, y(0), s.line);
+      for (let j = 1; j < data.length; j++)
+        line(c, x(j - 1), y(data[j - 1]), x(j), y(data[j]), s.ink, 2);
+      dot(c, x(n), y(data[n]), 6, s.accent);
+      label(c, "0", 10, H - 10, s.ink);
+      label(c, "120 s", w - 8, H - 10, s.ink, "right");
+      node.querySelector("p").textContent =
+        "t = " + n * dt + " s · " + data[n].toExponential(3) + " rad";
+      next.disabled = n === data.length - 1;
     });
-  }
-  document.querySelectorAll("[data-pair-preset]").forEach((button) =>
-    button.addEventListener("click", () => {
-      const K = Number(button.dataset.pairPreset);
-      demos.pair.configure({ ...PAIR, K });
-      selectedButtons(
-        "[data-pair-preset]",
-        (item) => Number(item.dataset.pairPreset) === K,
-      );
-    }),
-  );
-  const explorer = demos.explorer;
-  const controls = {
-    count: document.getElementById("explore-count"),
-    K: document.getElementById("explore-k"),
-    drummer: document.getElementById("explore-drummer"),
-    bpm: document.getElementById("explore-bpm"),
-    phase: document.getElementById("explore-phase"),
-  };
-  function syncExplorer() {
-    const cfg = explorer.config;
-    controls.count.value = String(cfg.bpm.length);
-    controls.K.value = String(cfg.K);
-    if (controls.drummer.options.length !== cfg.bpm.length) {
-      controls.drummer.replaceChildren();
-      cfg.bpm.forEach((_, i) => {
-        const option = document.createElement("option");
-        option.value = String(i);
-        option.textContent = `Drummer ${i + 1}`;
-        controls.drummer.append(option);
-      });
-    }
-    controls.drummer.value = String(explorer.selected);
-    controls.bpm.value = String(cfg.bpm[explorer.selected]);
-    const degrees =
-      ((((cfg.phases[explorer.selected] * 180) / Math.PI) % 360) + 360) % 360;
-    controls.phase.value = String(degrees);
-    document.getElementById("explore-count-value").textContent = String(
-      cfg.bpm.length,
-    );
-    document.getElementById("explore-k-value").textContent =
-      `${cfg.K.toFixed(4)} s⁻¹`;
-    document.getElementById("explore-bpm-value").textContent =
-      `${cfg.bpm[explorer.selected].toFixed(1)} BPM`;
-    document.getElementById("explore-phase-value").textContent =
-      `${degrees.toFixed(1)}°`;
-    explorer.render(true);
-  }
-  function editExplorer(change) {
-    const cfg = {
-      bpm: explorer.config.bpm.slice(),
-      phases: explorer.config.phases.slice(),
-      K: explorer.config.K,
+    next.onclick = () => {
+      n++;
+      plot.draw(plot);
     };
-    change(cfg);
-    explorer.configure(cfg);
-    syncExplorer();
-    selectedButtons("[data-explore-preset]", () => false);
-  }
-  controls.count.addEventListener("input", (event) =>
-    editExplorer((cfg) => {
-      const count = Number(event.target.value);
-      while (cfg.bpm.length < count) {
-        const i = cfg.bpm.length;
-        cfg.bpm.push(Math.round((54 + (18 * i) / (count - 1)) * 10) / 10);
-        cfg.phases.push((M.TAU * i) / count);
-      }
-      cfg.bpm.length = count;
-      cfg.phases.length = count;
-    }),
-  );
-  controls.K.addEventListener("input", (event) =>
-    editExplorer((cfg) => {
-      cfg.K = Number(event.target.value);
-    }),
-  );
-  controls.bpm.addEventListener("input", (event) =>
-    editExplorer((cfg) => {
-      cfg.bpm[explorer.selected] = Number(event.target.value);
-    }),
-  );
-  controls.phase.addEventListener("input", (event) =>
-    editExplorer((cfg) => {
-      cfg.phases[explorer.selected] =
-        (Number(event.target.value) * Math.PI) / 180;
-    }),
-  );
-  controls.drummer.addEventListener("change", (event) => {
-    explorer.selected = Number(event.target.value);
-    syncExplorer();
+    select.onchange = reset.onclick = () => {
+      n = 0;
+      plot.draw(plot);
+    };
   });
-  document.querySelectorAll("[data-explore-preset]").forEach((button) =>
-    button.addEventListener("click", () => {
-      const name = button.dataset.explorePreset;
-      explorer.selected = 0;
-      explorer.configure(
-        name === "group"
-          ? GROUP
-          : {
-              ...PAIR,
-              K:
-                name === "none"
-                  ? 0
-                  : name === "weak"
-                    ? 0.3
-                    : name === "critical"
-                      ? M.pairTheory(PAIR.bpm, 0).critical
-                      : 1.2,
-            },
-      );
-      syncExplorer();
-      selectedButtons("[data-explore-preset]", (item) => item === button);
-    }),
-  );
-  syncExplorer();
 
-  // The track moves by one viewport. Simulation state stays with each demo.
   const track = document.querySelector(".slide-track");
   const deck = document.getElementById("deck");
-  document.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest(".sync-details")) {
-      document.querySelectorAll(".sync-details[open]").forEach((details) => {
-        details.open = false;
-      });
-    }
-  });
   const navigation = document.querySelector(".navigation-reveal");
   const navigationToggle = navigation.querySelector(".navigation-toggle");
   function showNavigation(open) {
@@ -1340,6 +684,8 @@
   function goToSection(index, { instant = false, force = false } = {}) {
     const now = performance.now();
     if (!force && now < busyUntil) return;
+    const previousView =
+      slides[slideIndex].querySelector("[data-demo]")?.dataset.demo;
     const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
     if (initialized && nextIndex === slideIndex && !force) return;
     const jump = Math.abs(nextIndex - slideIndex) > 1;
@@ -1348,9 +694,6 @@
     beatSound.stop();
     showNavigation(false);
     showPicker(false);
-    document.querySelectorAll(".sync-details[open]").forEach((details) => {
-      details.open = false;
-    });
     pickerButtons.forEach((button, i) => {
       if (i === slideIndex) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
@@ -1381,6 +724,25 @@
     const view = current.querySelector("[data-demo],[data-view]");
     if (view) {
       const demo = demos[view.dataset.demo || view.dataset.view];
+      // The experiment and history slides are two views of one run.
+      if (demo === demos.lab || demo === demos.history) {
+        const source =
+          previousView === "history"
+            ? demos.history
+            : previousView === "lab"
+              ? demos.lab
+              : lastExperiment;
+        if (source !== demo) {
+          demo.configure(source.values);
+          demo.ensure(source.now.t + 300);
+          demo.index = source.index;
+          demo.time = source.time;
+          demo.now = demo.rows[demo.index];
+          demo.playing = source.playing;
+          demo.render();
+        }
+        lastExperiment = demo;
+      }
       activeDemos.add(demo);
       demo.resize();
     }
@@ -1401,9 +763,6 @@
       event.preventDefault();
       goToKey(link.getAttribute("href").slice(1));
     });
-  });
-  document.querySelectorAll("[data-jump]").forEach((button) => {
-    button.addEventListener("click", () => goToKey(button.dataset.jump));
   });
   document
     .getElementById("previous")
@@ -1522,16 +881,6 @@
     button.querySelector("span").textContent = on ? "Exit" : "Fullscreen";
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      const details = document.querySelector(
-        ".slide.active .sync-details[open]",
-      );
-      if (details) {
-        details.open = false;
-        details.querySelector("summary").focus();
-        return;
-      }
-    }
     if (event.target.closest(".slide-picker")) {
       if (event.key === "Escape") {
         slides[slideIndex]
@@ -1545,7 +894,7 @@
       event.ctrlKey ||
       event.metaKey ||
       event.altKey ||
-      event.target.closest("input,select,textarea,.sync-details[open]")
+      event.target.closest("input,select,textarea")
     )
       return;
     const forward = ["ArrowRight", "ArrowDown", "PageDown"].includes(event.key);

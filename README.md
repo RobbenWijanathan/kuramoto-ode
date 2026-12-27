@@ -55,9 +55,17 @@ typst compile --root . docs/report.typ docs/report.pdf
 typst compile --root . docs/derivation-sheet.typ docs/derivation-sheet.pdf
 ```
 
-## Presentation status
+## Interactive presentation
 
-The [existing presentation](https://kuramoto-ode-presentation.vercel.app/) and everything in `presentation/` remain at the previous drummer topic, pending a separate revision. Its linked `kuramoto_drummers.ipynb`, the older files directly under `assets/`, and the local `docs/presentation-guide*` files are preserved with that presentation. They are legacy material and are not the results of the traffic-signal study. Use `traffic_signals.ipynb` for the current analysis. See [documentation status](docs/README.md).
+Open [the 40-slide presentation](presentation/index.html) in a browser. It works offline. Use the arrow keys, one scroll gesture or a swipe per slide. Move to the left edge for the slide picker or the top for sound, volume and fullscreen. Press **F** for fullscreen.
+
+- **1–12** follow a vehicle, build the ODE and explore the locking threshold.
+- **13–28** solve for the mean phase and offset error, including critical and drifting cases.
+- **29–32** apply the initial phases to the equal and unequal examples.
+- **33–36** step through Euler and RK4 and compare both with the analytical reference.
+- **37–40** change the road and clocks, follow the same run on the graphs and interpret the saved experiments.
+
+Animated cars illustrate A-green departures every six seconds when eligible. The reported counts use the notebook’s separate one-second sampling schedule. See the [presentation notes](docs/README.md) for controls and definitions. Run the browser model tests with <code>node --test presentation/*.test.cjs</code>.
 
 ## Project structure
 
@@ -68,7 +76,7 @@ traffic_signals.ipynb       executed explanation and analysis
 tests/                     physical conventions and numerical correctness checks
 assets/traffic-signals/     current figures, animation, and results
 docs/                      model, paper proposal, editable report and derivation
-presentation/              existing presentation, pending revision
+presentation/              offline interactive slides and browser model tests
 ```
 
 ## References

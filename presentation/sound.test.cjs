@@ -6,26 +6,26 @@ const turn = 2 * Math.PI;
 test("a beat fires at a full turn, not when starting on the mark", () => {
   assert.deepEqual(beatCrossings([0], [0.1], 0.02), []);
   assert.deepEqual(beatCrossings([turn - 0.1], [turn], 0.02), [
-    { drummer: 0, offset: 0.02 },
+    { junction: 0, offset: 0.02 },
   ]);
   assert.deepEqual(beatCrossings([turn], [turn + 0.1], 0.02), []);
 });
 
-test("each drummer keeps its own pitch index and crossing time", () => {
+test("each junction keeps its own pitch index and crossing time", () => {
   const beats = beatCrossings(
     [turn - 1, turn - 3, 0],
     [turn + 1, turn + 1, 0.1],
     0.02,
   );
   assert.deepEqual(
-    beats.map((beat) => beat.drummer),
+    beats.map((beat) => beat.junction),
     [0, 1],
   );
   assert.ok(Math.abs(beats[0].offset - 0.01) < 1e-12);
   assert.ok(Math.abs(beats[1].offset - 0.015) < 1e-12);
 });
 
-test("coincident beats retain separate drummer identities", () => {
+test("coincident beats retain separate junction identities", () => {
   assert.equal(
     beatCrossings([turn - 1, turn - 1], [turn + 1, turn + 1], 0.02).length,
     2,
@@ -34,10 +34,10 @@ test("coincident beats retain separate drummer identities", () => {
 
 test("negative phases and backward motion cross the mark correctly", () => {
   assert.deepEqual(beatCrossings([-0.1], [0.1], 0.02), [
-    { drummer: 0, offset: 0.01 },
+    { junction: 0, offset: 0.01 },
   ]);
   assert.deepEqual(beatCrossings([0.1], [-0.1], 0.02), [
-    { drummer: 0, offset: 0.01 },
+    { junction: 0, offset: 0.01 },
   ]);
   assert.deepEqual(beatCrossings([0], [-0.1], 0.02), []);
   assert.deepEqual(beatCrossings([1], [1], 0.02), []);
@@ -52,7 +52,7 @@ test("unwrapped phases retain every full-turn crossing", () => {
   );
 });
 
-test("volume changes apply to every drummer, and zero or mute stops sound", async () => {
+test("volume changes apply to every junction, and zero or mute stops sound", async () => {
   const original = globalThis.AudioContext;
   const voices = [];
   globalThis.AudioContext = class {
@@ -115,8 +115,8 @@ test("volume changes apply to every drummer, and zero or mute stops sound", asyn
   try {
     const sound = new BeatSound();
     const beats = [
-      { drummer: 0, offset: 0 },
-      { drummer: 1, offset: 0 },
+      { junction: 0, offset: 0 },
+      { junction: 1, offset: 0 },
     ];
     assert.equal(sound.context, null);
     assert.equal(sound.volume, 0.35);
