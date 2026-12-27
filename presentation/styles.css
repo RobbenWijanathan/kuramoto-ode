@@ -758,7 +758,7 @@ th {
 th {
   color: var(--accent);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   :root {
     --gutter: 18px;
   }
@@ -851,7 +851,7 @@ th {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .lab .transport {
     font-size: 12px;
     gap: 0.6em;
@@ -872,7 +872,7 @@ th {
     font-size: 17px;
   }
 }
-@media (max-width: 760px) and (max-height: 740px) {
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 740px) {
   .slide {
     padding-block: 30px 10px;
   }
@@ -900,7 +900,7 @@ th {
     height: 15vh;
   }
 }
-@media (min-width: 761px) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 550px) {
   .slide {
     padding-block: 18px 8px;
   }
@@ -931,10 +931,109 @@ th {
     font-size: 48px;
   }
   .cover .presenters {
-    bottom: 3px;
+    bottom: 7px;
   }
 }
 .options input {
   accent-color: var(--accent);
   vertical-align: middle;
+}
+
+.split > *,
+.settings label,
+.metrics > *,
+.answer {
+  min-width: 0;
+  max-width: 100%;
+}
+.slide-content math {
+  max-width: 100%;
+}
+.slide-content .road {
+  min-height: 92px;
+}
+.settings input,
+.options input {
+  touch-action: none;
+}
+.transport output {
+  white-space: nowrap;
+}
+.metrics strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (orientation: landscape) and (max-width: 800px) {
+  :root {
+    --gutter: 16px;
+  }
+  .split {
+    gap: 2.5vw;
+  }
+  .slide {
+    padding-block: 20px 8px;
+  }
+  .slide.cover {
+    padding-bottom: 46px;
+  }
+  .cover h1 {
+    margin-bottom: 10px;
+  }
+  .presenters {
+    font-size: 10px;
+  }
+  .transport,
+  .options,
+  [data-method] {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .slide-content {
+    line-height: 1.22;
+  }
+  .slide-content p + p {
+    margin-top: 6px;
+  }
+  .lab .slide-content {
+    gap: 4px;
+  }
+  .settings,
+  .metrics {
+    gap: 3px 8px;
+    padding-top: 4px;
+  }
+  .metrics strong {
+    font-size: 1em;
+  }
+  .experiment [data-demo] {
+    gap: 0 1vw;
+  }
+  .lab .transport {
+    margin-top: 0;
+  }
+  .slide-content .formula {
+    font-size: 17px;
+  }
+  .lab .prediction {
+    line-height: 1.2;
+  }
+  .settings label {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .transport,
+  .options {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .metrics,
+  .settings {
+    font-size: 11px;
+  }
+  .slide-content .formula {
+    font-size: 18px;
+  }
+  .experiment .road {
+    min-height: 96px;
+  }
 }

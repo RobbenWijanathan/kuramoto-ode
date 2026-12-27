@@ -60,7 +60,10 @@
     }
 
     resize() {
-      const bounds = this.canvas.getBoundingClientRect();
+      const bounds = {
+        width: this.canvas.clientWidth,
+        height: this.canvas.clientHeight,
+      };
       this.width = bounds.width;
       this.height = bounds.height;
       if (!this.width || !this.height) return;
@@ -141,7 +144,7 @@
   }
   function road(s, d) {
     const { ctx: c, width: w, height: H, ink, page, muted } = s;
-    const y = H * 0.68,
+    const y = Math.max(67, H * 0.68),
       left = 24,
       right = w - 24;
     line(c, left, y, right, y, ink, 32);
@@ -177,9 +180,10 @@
       if (f < 0 || f > 1) continue;
       const x = left + f * (right - left);
       c.fillStyle = page;
-      c.fillRect(x - 9, y - 9, 18, 11);
+      const length = Math.min(18, ((right - left) * 5) / d.p.travel);
+      c.fillRect(x - length / 2, y - 9, length, 11);
       c.fillStyle = ink;
-      c.fillRect(x + 2, y - 8, 3, 9);
+      if (length >= 9) c.fillRect(x + 1, y - 8, 2, 9);
     }
   }
   function timing(s, d) {
@@ -221,15 +225,22 @@
         );
       }
     });
-    for (let t = Math.ceil(start / 30) * 30; t < start + span; t += 30)
+    const interval = 30 * Math.ceil((span * 64) / (30 * (w - 28)));
+    for (
+      let t = Math.ceil(start / interval) * interval;
+      t < start + span;
+      t += interval
+    ) {
+      const text = t + "s";
+      const half = c.measureText(text).width / 2;
       label(
         c,
-        t + "s",
-        x(t),
+        text,
+        Math.max(23 + half, Math.min(w - 7 - half, x(t))),
         H - 9,
         muted,
-        x(t) < 40 ? "left" : x(t) > w - 26 ? "right" : "center",
       );
+    }
     line(c, x(d.now.t), 1, x(d.now.t), b + 10, ink, 2);
     c.restore();
     label(c, "A", 8, a, ink);
@@ -237,7 +248,7 @@
   }
   function cycles(s, d) {
     const { ctx: c, width: w, height: H, ink } = s;
-    const r = Math.max(1, Math.min(w * 0.21, H * 0.38, H / 2 - 15));
+    const r = Math.max(1, Math.min(w / 4 - 15, H * 0.38, H / 2 - 15));
     d.now.theta.forEach((phase, i) => {
       const x = w * (i ? 0.75 : 0.25),
         y = H / 2;
@@ -271,7 +282,8 @@
       );
       dot(c, X, Y, 8, s.page);
       dot(c, X, Y, 6, ink);
-      label(c, i ? "B" : "A", x, y - 10, ink);
+      if (r < 30) c.font = '10px "Commit Mono", monospace';
+      label(c, i ? "B" : "A", x, y - 9, ink);
       label(c, fmt(mod(phase)), x, y + 10, ink);
     });
   }
@@ -293,15 +305,13 @@
     const y = (v) => 25 + (H - 49) * (0.5 - (v - center) / (2 * range));
     label(
       c,
-      field
-        ? "e′ (rad/s)"
-        : " " + (rates ? "A rate (rad/s)" : "Timing error (s)"),
+      field ? "e′ (rad/s)" : rates ? "A (rad/s)" : "Timing error (s)",
       6,
       9,
       ink,
       "left",
     );
-    if (rates) label(c, "B rate (rad/s)", w - 8, 9, accent, "right");
+    if (rates) label(c, "B (rad/s)", w - 8, 9, accent, "right");
     for (const v of [center - range, center, center + range]) {
       line(c, 52, y(v), w - 12, y(v), s.line);
       label(c, v.toFixed(rates || field ? 3 : 1), 48, y(v), muted, "right");
@@ -372,6 +382,8 @@
       this.node = node;
       this.slide = node.closest(".slide");
       this.inputs = [...this.slide.querySelectorAll("input")];
+      this.hasTiming = !!node.querySelector(".timing");
+      this.panel = this.slide.querySelector(".metrics");
       this.playing = !reducedMotion;
       const [play, reset] = node.querySelectorAll("button");
       this.play = play;
@@ -419,7 +431,7 @@
         ),
       );
     }
-    configure(values) {
+    configure(values, source) {
       this.values = values;
       const [a, b, A, B, K, distance, speed] = values;
       const p = (this.p = parameters({ cycles: [a, b], K, distance, speed }));
@@ -439,6 +451,18 @@
           String(preset(button.dataset.case).every((x, i) => x === values[i])),
         );
       });
+      if (source) {
+        // Reuse the RK4 trajectory and its settling history across both slides.
+        this.rows = source.rows;
+        this.trips = source.trips;
+        this.index = source.index;
+        this.time = source.time;
+        this.now = source.now;
+        this.playing = source.playing;
+        this.ensure();
+        this.render();
+        return;
+      }
       this.rows = [sample([A, B], p, 0)];
       this.trips = [];
       this.restart();
@@ -447,10 +471,13 @@
       this.index = 0;
       this.time = 0;
       this.now = this.rows[0];
-      this.ensure(300);
+      this.ensure();
       this.render();
     }
-    ensure(end) {
+    ensure() {
+      // Only the timing diagram needs a forecast beyond the current sample.
+      const span = this.hasTiming ? Math.max(100, 2 * this.p.travel + 30) : 0;
+      const end = this.index * h + span;
       const { rows, p } = this;
       while (rows.length <= Math.ceil(end / h)) {
         const last = rows.at(-1);
@@ -464,12 +491,12 @@
       this.time += dt * 12;
       const next = Math.min(9000, Math.floor(this.time / h));
       if (next === this.index) return;
-      this.ensure(next * h + 300);
+      this.index = next;
+      this.ensure();
       const row = this.rows[next];
       if (beatSound.enabled)
         beatSound.play(beatCrossings(this.now.theta, row.theta, dt), 2);
       this.now = row;
-      this.index = next;
       if (next === 9000) this.playing = false;
       this.render();
     }
@@ -484,13 +511,11 @@
           ? "Replay"
           : "Play";
       this.node.querySelector("output").textContent =
-        (this.node.querySelector(".timing")
-          ? "Trip " + fmt(p.travel) + " s · "
-          : "") +
+        (this.hasTiming ? "Trip " + fmt(p.travel) + " s · " : "") +
         now.t.toFixed(1) +
         " s · 12×";
       this.plots.forEach((s) => s.draw(s));
-      const panel = slide.querySelector(".metrics");
+      const panel = this.panel;
       if (!panel) return;
       const cycle = now.settled == null ? "—" : fmt(p.period) + " s";
       const lag = now.offset >= p.period - 0.005 ? 0 : now.offset;
@@ -510,11 +535,22 @@
         ["Target lag", fmt(mod(p.travel, p.period)) + " s"],
         ["Error (+early)", fmt(now.error) + " s"],
       ];
-      panel.innerHTML = items
-        .map(
-          ([key, val]) => "<div>" + key + "<strong>" + val + "</strong></div>",
-        )
-        .join("");
+      if (!this.readings) {
+        this.readings = items.map(([key]) => {
+          const cell = document.createElement("div");
+          cell.textContent = key;
+          const value = document.createElement("strong");
+          cell.append(value);
+          panel.append(cell);
+          return value;
+        });
+      }
+      items.forEach(([, value], i) => {
+        if (this.readings[i].textContent !== value)
+          this.readings[i].textContent = value;
+      });
+      if (this.predictedFor === p) return;
+      this.predictedFor = p;
       const theory = {
         neutral: "No feedback. The starting lag persists.",
         boundary: "At threshold. One-sided approach can be slow.",
@@ -528,7 +564,7 @@
         "Theory · K = " +
         Number(p.K.toFixed(6)) +
         ", |Δ| = " +
-        Math.abs(p.delta).toFixed(5) +
+        Number(Math.abs(p.delta).toFixed(6)) +
         " /s. " +
         theory[regime(p)] +
         "  *Phase lag ÷ Ω, modulo one cycle. Settled after 30 s with |e′| ≤ 0.0001 rad/s and error range ≤ 0.003 rad.";
@@ -609,9 +645,11 @@
       open ? "Hide navigation" : "Show navigation",
     );
   }
-  navigationToggle.addEventListener("click", () => {
-    showNavigation(!navigation.classList.contains("is-open"));
+  // A swipe can suppress the next synthesized click on touchscreens.
+  navigationToggle.addEventListener("pointerup", (event) => {
+    if (event.pointerType === "touch") showNavigation(true);
   });
+  navigationToggle.addEventListener("click", () => showNavigation(true));
   document.addEventListener("pointerdown", (event) => {
     if (!navigation.contains(event.target)) showNavigation(false);
   });
@@ -658,6 +696,9 @@
   picker.addEventListener("focusout", (event) => {
     if (!picker.contains(event.relatedTarget)) showPicker(false);
   });
+  pickerToggle.addEventListener("pointerup", (event) => {
+    if (event.pointerType === "touch") showPicker(true);
+  });
   pickerToggle.addEventListener("click", () => showPicker(true));
   picker.querySelector(".picker-close").addEventListener("click", () => {
     slides[slideIndex].querySelector("h1,h2").focus({ preventScroll: true });
@@ -669,16 +710,32 @@
   let busyUntil = 0;
   let initialized = false;
 
-  function fitEquations(scope = document) {
-    scope.querySelectorAll("math").forEach((equation) => {
-      equation.style.fontSize = "";
-      for (let pass = 0; pass < 4; pass++) {
-        if (equation.scrollWidth <= equation.clientWidth + 1) break;
-        const size = parseFloat(getComputedStyle(equation).fontSize);
-        if (size <= 18) break;
-        equation.style.fontSize = `${Math.max(18, ((size * equation.clientWidth) / equation.scrollWidth) * 0.98)}px`;
+  function fitEquations() {
+    const contents = slides.map((slide) =>
+      slide.querySelector(".slide-content"),
+    );
+    const equations = document.querySelectorAll("math");
+    contents.forEach((content) => (content.style.zoom = ""));
+    equations.forEach((eq) => (eq.style.fontSize = ""));
+    for (const eq of equations) {
+      const available = eq.parentElement.clientWidth;
+      const width = Math.max(eq.scrollWidth, eq.getBoundingClientRect().width);
+      if (width > available + 1 && available > 0) {
+        eq.style.fontSize =
+          ((parseFloat(getComputedStyle(eq).fontSize) * available) / width) *
+            0.98 +
+          "px";
       }
-    });
+    }
+    // On short screens, fit only the slides whose contents need more room.
+    for (const content of contents) {
+      const first = content.firstElementChild.getBoundingClientRect();
+      const last = content.lastElementChild.getBoundingClientRect();
+      const need = last.bottom - first.top;
+      if (need > content.clientHeight + 1) {
+        content.style.zoom = Math.min(1, (0.98 * content.clientHeight) / need);
+      }
+    }
   }
 
   function goToSection(index, { instant = false, force = false } = {}) {
@@ -733,13 +790,7 @@
               ? demos.lab
               : lastExperiment;
         if (source !== demo) {
-          demo.configure(source.values);
-          demo.ensure(source.now.t + 300);
-          demo.index = source.index;
-          demo.time = source.time;
-          demo.now = demo.rows[demo.index];
-          demo.playing = source.playing;
-          demo.render();
+          demo.configure(source.values, source);
         }
         lastExperiment = demo;
       }
@@ -843,7 +894,7 @@
     resizeFrame = requestAnimationFrame(() => {
       fitEquations();
       surfaces.forEach((surface) => surface.resize());
-      goToSection(slideIndex, { instant: true, force: true });
+      // Keep focus, playback and the current gesture intact during resize.
     });
   });
 
